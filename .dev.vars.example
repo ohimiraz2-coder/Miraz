@@ -1,0 +1,4 @@
+# Copy this file to .dev.vars to try the inbox on your own computer
+ADMIN_PASSWORD=choose-a-long-password
+# Optional: a Resend key sends you an email for every new message or review
+RESEND_API_KEY=

@@ -1,0 +1,9 @@
+import { About } from './about.jsx';
+import { Contact, Reviews } from './forms.jsx';
+import { Hero } from './hero.jsx';
+import { Awards, Certificates, Photos, Record } from './record.jsx';
+import { Work } from './work.jsx';
+
+export function HomePage() {
+  return <><Hero /><Work /><Awards /><About /><Record /><Certificates /><Photos /><Reviews /><Contact /></>;
+}

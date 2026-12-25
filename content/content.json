@@ -1,0 +1,1050 @@
+{
+  "updated": "2026-12-26",
+  "person": {
+    "name": "Miraz Ibn Amin",
+    "headline": "Plant breeding researcher working on barley for hotter, drier seasons",
+    "intro": "I am completing an M.Sc. in Genetics and Plant Breeding at Sher-e-Bangla Agricultural University, Dhaka. I compare barley lines, cross selected parents into new hybrids, and look for crops that keep farms productive as Bangladesh warms.",
+    "status": "Open to PhD positions and research collaborations",
+    "email": "ohimiraz2@gmail.com",
+    "place": "Dhaka, Bangladesh",
+    "cv": "miraz-ibn-amin-cv.pdf",
+    "cvName": "Miraz Ibn Amin CV.pdf",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/miraz-ibn-amin-830012261"
+      },
+      {
+        "label": "ORCID",
+        "url": "https://orcid.org/0009-0005-9124-7141"
+      }
+    ],
+    "description": "Portfolio of Miraz Ibn Amin, postgraduate researcher in Genetics and Plant Breeding in Dhaka, Bangladesh. Barley genetics, climate and crops, awards, conferences and certificates.",
+    "role": "Researcher in Genetics and Plant Breeding"
+  },
+  "stages": [
+    {
+      "id": "plant",
+      "label": "Plant",
+      "caption": "Barley spikes of three different types. Breeding starts with the differences you can see."
+    },
+    {
+      "id": "gene",
+      "label": "Gene",
+      "caption": "The DNA behind those differences, passed on in every grain."
+    },
+    {
+      "id": "cross",
+      "label": "Cross",
+      "caption": "A full diallel table. Every parent is crossed with every other one, in both directions."
+    },
+    {
+      "id": "field",
+      "label": "Field",
+      "caption": "The trial plot, where every new hybrid has to prove itself."
+    }
+  ],
+  "filters": [
+    "Plant breeding",
+    "Climate and crops",
+    "Cities and waste"
+  ],
+  "projects": [
+    {
+      "slug": "barley-diallel",
+      "scene": "diallel",
+      "title": "Barley diversity and new F1 hybrids",
+      "fullTitle": "Multivariate Characterization of Barley (*Hordeum vulgare* L.) Germplasm and Development of F1 Hybrids through Full Diallel Hybridization",
+      "category": "Plant breeding",
+      "tags": [
+        "Plant breeding"
+      ],
+      "year": "2025 to 2026",
+      "summary": "A field trial of 46 barley genotypes: 25 parents and 21 new F1 hybrids, made by crossing selected lines.",
+      "status": "M.Sc. thesis, defended December 2026",
+      "facts": [
+        {
+          "label": "Role",
+          "value": "M.Sc. thesis researcher"
+        },
+        {
+          "label": "Where",
+          "value": "Sher-e-Bangla Agricultural University, Dhaka"
+        },
+        {
+          "label": "Supervisor",
+          "value": "Prof. Dr. Kazi Md. Kamrul Huda"
+        },
+        {
+          "label": "Design",
+          "value": "RCBD on a 200 square meter plot, with parents in three replications"
+        }
+      ],
+      "story": [
+        {
+          "heading": "Why barley",
+          "text": [
+            "Barley gets little attention in Bangladesh, yet I believe it has real potential here, especially in the north. Before farmers can benefit, breeders need to know what the available lines can do and which ones make good parents."
+          ]
+        },
+        {
+          "heading": "What I did",
+          "text": [
+            "I compared barley lines in the field and used multivariate analysis to see how they group together. That pointed me to the parents worth crossing, and I turned them into F1 hybrids through diallel hybridization, a design that pairs the parents with one another.",
+            "The trial plot holds 46 genotypes on 200 square meters: 25 parents, each in three replications, and 21 of the F1 hybrids."
+          ]
+        },
+        {
+          "heading": "Where it stands",
+          "text": [
+            "I defended the thesis in December 2026. The next step is a journal paper built on the full data."
+          ]
+        }
+      ],
+      "photo": {
+        "image": "barley-trial",
+        "ratio": "1448/1086",
+        "alt": "Green and white signboard of the barley trial in front of netted field plots at Sher-e-Bangla Agricultural University",
+        "caption": "The trial plot and its signboard at Sher-e-Bangla Agricultural University, Dhaka"
+      }
+    },
+    {
+      "slug": "early-barley",
+      "scene": "earlyBarley",
+      "title": "Early barley and the late season heat",
+      "fullTitle": "Early Maturing Barley Escapes Terminal Heat More Often than Wheat and Needs a Quarter of the Irrigation Water of Boro Rice in Northern Bangladesh",
+      "category": "Climate and crops",
+      "tags": [
+        "Climate and crops",
+        "Plant breeding"
+      ],
+      "year": "2026",
+      "summary": "Makes the case that early barley escapes terminal heat more often than wheat, on a quarter of the irrigation water of Boro rice.",
+      "status": "Under review, International Journal of Climate Science and Policy",
+      "facts": [
+        {
+          "label": "Role",
+          "value": "First author"
+        },
+        {
+          "label": "Region",
+          "value": "Northern Bangladesh"
+        },
+        {
+          "label": "Crops",
+          "value": "Barley, wheat and Boro rice"
+        },
+        {
+          "label": "Status",
+          "value": "Under review at the International Journal of Climate Science and Policy (IJCSP)"
+        }
+      ],
+      "story": [
+        {
+          "heading": "The question",
+          "text": [
+            "Winter crops in northern Bangladesh race against the heat that arrives while grain is still filling. Boro rice, the main dry season crop, also leans heavily on irrigation. Could barley that matures early be a safer choice for some of those fields?"
+          ]
+        },
+        {
+          "heading": "What the paper argues",
+          "text": [
+            "Early maturing barley escapes terminal heat more often than wheat does, and it needs about a quarter of the irrigation water that Boro rice uses. That makes it worth a second look where heat and water are the limits."
+          ]
+        },
+        {
+          "heading": "Where it stands",
+          "text": [
+            "The paper is under review. I am the first author, and it grew out of the same interest in barley that drives my thesis."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "heat-and-rain",
+      "scene": "weatherRisk",
+      "title": "Heat at flowering, rain at harvest",
+      "fullTitle": "Heat at Flowering and Rain at Harvest: Contrasting Weather Risks for Boro Rice (*Oryza sativa* L.) and Maize (*Zea mays* L.) in Northern Bangladesh",
+      "category": "Climate and crops",
+      "tags": [
+        "Climate and crops"
+      ],
+      "year": "2026",
+      "summary": "Sets the weather risks of Boro rice and maize side by side, using station records and interviews with agriculture officers.",
+      "status": "Under review, Journal of Agricultural Sciences, Sri Lanka",
+      "facts": [
+        {
+          "label": "Role",
+          "value": "First author"
+        },
+        {
+          "label": "Where",
+          "value": "Dimla, Nilphamari, northern Bangladesh"
+        },
+        {
+          "label": "Data",
+          "value": "Weather station records and interviews with local agriculture officers"
+        },
+        {
+          "label": "Status",
+          "value": "Under review at the Journal of Agricultural Sciences, Sri Lanka"
+        }
+      ],
+      "story": [
+        {
+          "heading": "The question",
+          "text": [
+            "Boro rice and maize share the same northern fields, but bad weather can reach them at very different moments. Heat during flowering can cost a crop its grain. Rain at harvest can spoil what is already grown. The paper compares those two risks for the two crops."
+          ]
+        },
+        {
+          "heading": "How it was done",
+          "text": [
+            "The study uses Bangladesh Meteorological Department records for Dimla in Nilphamari district. I added interviews with local agriculture officers, so the numbers could be read next to what people see in the field."
+          ]
+        },
+        {
+          "heading": "Where it stands",
+          "text": [
+            "The paper is under review, with me as first author."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "solar-pumps",
+      "scene": "solarPump",
+      "title": "Solar pumps for Boro rice",
+      "fullTitle": "Matching Solar Pump Hours to Boro Rice Irrigation Demand: Evidence from Field Irradiance and a Farmer Survey in Patgram, Bangladesh",
+      "category": "Climate and crops",
+      "tags": [
+        "Climate and crops"
+      ],
+      "year": "2026",
+      "summary": "Checks whether the hours a solar pump can run line up with the water Boro rice needs.",
+      "status": "Under review, Journal of Bangladesh Academy of Sciences",
+      "facts": [
+        {
+          "label": "Role",
+          "value": "First author"
+        },
+        {
+          "label": "Where",
+          "value": "Patgram, Lalmonirhat, northern Bangladesh"
+        },
+        {
+          "label": "Data",
+          "value": "Field irradiance readings and a farmer survey"
+        },
+        {
+          "label": "Status",
+          "value": "Under review at the Journal of Bangladesh Academy of Sciences (JBAS)"
+        }
+      ],
+      "story": [
+        {
+          "heading": "The question",
+          "text": [
+            "A solar pump works only when the sun does, while Boro rice asks for water on its own schedule through the dry season. How well do the two line up?"
+          ]
+        },
+        {
+          "heading": "How it was done",
+          "text": [
+            "The paper brings together field readings of solar irradiance from Patgram and a survey of farmers there about how they irrigate their Boro crop."
+          ]
+        },
+        {
+          "heading": "Where it stands",
+          "text": [
+            "The paper is under review, with me as first author."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "miyawaki-forests",
+      "scene": "miyawaki",
+      "title": "Miyawaki forests in Greater Dhaka",
+      "fullTitle": "Miyawaki Forests for Urban Climate Adaptation in Greater Dhaka, Bangladesh: A GIS and Knowledge, Attitude and Practice (KAP) Assessment",
+      "category": "Cities and waste",
+      "tags": [
+        "Cities and waste"
+      ],
+      "year": "2026",
+      "summary": "Pairs land cover maps with a resident survey to ask what small, dense native forests could do for a crowded city.",
+      "status": "Under review, Environment and Urbanization ASIA",
+      "facts": [
+        {
+          "label": "Role",
+          "value": "First author and team leader"
+        },
+        {
+          "label": "With",
+          "value": "Mission Green Bangladesh"
+        },
+        {
+          "label": "Where",
+          "value": "Dhaka, Gazipur and Narayanganj"
+        },
+        {
+          "label": "Methods",
+          "value": "GIS mapping and a knowledge, attitude and practice survey"
+        }
+      ],
+      "story": [
+        {
+          "heading": "The idea",
+          "text": [
+            "The Miyawaki method packs many native species into a very small plot so that a young forest closes quickly. In Greater Dhaka, a patch that small may be all the land there is."
+          ]
+        },
+        {
+          "heading": "What I did",
+          "text": [
+            "I led the research team at Mission Green Bangladesh. We designed the survey tools, collected data in the field and analyzed the answers together with GIS maps of the three cities.",
+            "I also supported the planning, monitoring and community outreach of the Miyawaki Urban Forest project itself."
+          ]
+        },
+        {
+          "heading": "Where it stands",
+          "text": [
+            "On 29 August 2026 I presented a survey of 310 residents of Dhaka North and Dhaka South at the JURS International Conference. The published abstract reports strong support for green infrastructure in new buildings, with lack of space named as the main barrier (47.4%).",
+            "A related abstract went to the International Conference on Rigvedic Himalaya in December 2026, and the full paper is under review."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "bokashi-bd",
+      "scene": "bokashi",
+      "title": "Bokashi BD: Zero Waste Alchemy",
+      "fullTitle": "Bokashi BD: Zero Waste Alchemy",
+      "category": "Cities and waste",
+      "tags": [
+        "Cities and waste"
+      ],
+      "year": "2026",
+      "summary": "Turns kitchen scraps into food for the soil by fermenting them at home in a sealed bucket.",
+      "status": "Presented at Jawaharlal Nehru University, November 2026",
+      "facts": [
+        {
+          "label": "Role",
+          "value": "Author and team leader"
+        },
+        {
+          "label": "Where",
+          "value": "Dhaka"
+        },
+        {
+          "label": "Method",
+          "value": "Home composting by Bokashi fermentation"
+        },
+        {
+          "label": "Presented at",
+          "value": "The Multiple Faces of Entrepreneurship, Jawaharlal Nehru University"
+        }
+      ],
+      "story": [
+        {
+          "heading": "The idea",
+          "text": [
+            "Kitchen scraps are wet, heavy and quick to rot, which makes them one of the hardest parts of city waste to handle. Bokashi ferments them in a sealed bucket with an inoculated bran, so a household can deal with them at home and give the result back to the soil."
+          ]
+        },
+        {
+          "heading": "What we did",
+          "text": [
+            "I lead the project as its author. We tried the method with households in Dhaka and worked on a bran recipe made from local ingredients, so that people do not depend on an imported product."
+          ]
+        },
+        {
+          "heading": "Where it stands",
+          "text": [
+            "In November 2026 I presented the project online at Jawaharlal Nehru University, New Delhi, under the title “From Kitchen Scraps to Black Gold: Bokashi BD as a Youth Led Social Enterprise for Urban Organic Waste in Bangladesh”."
+          ]
+        }
+      ]
+    }
+  ],
+  "about": {
+    "photo": "media/miraz-ibn-amin.webp",
+    "photoAlt": "Portrait of Miraz Ibn Amin in a navy jacket and white shirt",
+    "bio": [
+      "I took my B.Sc. in Agriculture at Sher-e-Bangla Agricultural University and stayed for the M.Sc. in Genetics and Plant Breeding. My thesis characterized a set of barley lines and turned selected parents into new F1 hybrids.",
+      "Around the thesis I led a research team at Mission Green Bangladesh, visited farmers with Grameen Bank to follow how farm loans are used, and wrote about climate for readers outside the lab. I am now looking for a PhD where plant genetics meets real growing conditions."
+    ],
+    "interestsTitle": "What I want to work on next",
+    "interests": [
+      "Genetics and improvement of barley and other cereals",
+      "Tolerance to heat, drought and salinity",
+      "Crop choice and irrigation under climate change"
+    ],
+    "skillsTitle": "Skills, in the order a season runs",
+    "skills": [
+      {
+        "stage": "Grow",
+        "items": [
+          "Crop production and management",
+          "Field surveying and sampling",
+          "Agricultural machinery"
+        ]
+      },
+      {
+        "stage": "Test",
+        "items": [
+          "Basic laboratory skills",
+          "Genomic DNA extraction and PCR",
+          "Agricultural biotechnology basics"
+        ]
+      },
+      {
+        "stage": "Analyze",
+        "items": [
+          "ArcGIS",
+          "Microsoft Excel",
+          "Survey design",
+          "Data collection and analysis"
+        ]
+      },
+      {
+        "stage": "Share",
+        "items": [
+          "Report writing",
+          "Presentation",
+          "BioRender",
+          "Microsoft Word and PowerPoint"
+        ]
+      }
+    ],
+    "languages": [
+      {
+        "name": "Bangla",
+        "level": "Mother tongue"
+      },
+      {
+        "name": "English",
+        "level": "IELTS Academic 6.5, reading at C1 and all other skills at B2"
+      }
+    ],
+    "field": {
+      "image": "barley-trial-tall",
+      "ratio": "1328/1660",
+      "alt": "Signboard of Miraz Ibn Amin’s barley trial in front of the netted plots, with trees behind",
+      "caption": "My barley trial at Sher-e-Bangla Agricultural University"
+    }
+  },
+  "education": [
+    {
+      "when": "Aug 2025 to present",
+      "title": "M.Sc. in Genetics and Plant Breeding",
+      "place": "Sher-e-Bangla Agricultural University",
+      "note": "Result 3.60 out of 4.00"
+    },
+    {
+      "when": "Jan 2020 to Apr 2025",
+      "title": "B.Sc. in Agriculture",
+      "place": "Sher-e-Bangla Agricultural University",
+      "note": "CGPA 3.61 out of 4.00"
+    },
+    {
+      "when": "Jul 2017 to Aug 2019",
+      "title": "Higher Secondary Certificate, Science",
+      "place": "Dhaka Residential Model College",
+      "note": "GPA 5.00 out of 5.00"
+    },
+    {
+      "when": "Jan 2007 to Apr 2017",
+      "title": "Secondary School Certificate, Science",
+      "place": "Monipur High School & College",
+      "note": "GPA 5.00 out of 5.00"
+    }
+  ],
+  "experience": [
+    {
+      "when": "Mar 2026 to 15 Dec 2026",
+      "title": "Research Assistant, Coordinator and Team Leader",
+      "place": "Mission Green Bangladesh",
+      "note": "Led the team behind a KAP and GIS study of Miyawaki forests, from survey design and field data to analysis and reports. Organized awareness campaigns and youth activities."
+    },
+    {
+      "when": "Jan 2026 to Jun 2026",
+      "title": "Research Associate",
+      "place": "Bangladesh Society for Human Rights Law Studies",
+      "note": "Coordinated and took part in human rights research, with data collection, field research, case studies and documentation.",
+      "certificate": "bshrls"
+    },
+    {
+      "when": "Oct 2025 to Feb 2026",
+      "title": "Intern",
+      "place": "Mission Green Bangladesh",
+      "note": "Helped with tree plantation, climate awareness and community outreach.",
+      "certificate": "mission-green"
+    },
+    {
+      "when": "Feb 2025 to May 2025",
+      "title": "Intern",
+      "place": "Grameen Bank",
+      "note": "Followed how agricultural loans were used, joined farmer field visits and supported branch officers with loan applications.",
+      "certificate": "grameen"
+    },
+    {
+      "when": "Jan 2026 to present",
+      "title": "Campus Ambassador",
+      "place": "Easy IELTS",
+      "note": "Promotes IELTS preparation on campus through events, outreach and peer guidance."
+    },
+    {
+      "when": "Jan 2020 to present",
+      "title": "Volunteer",
+      "place": "BADHAN, Sher-e-Bangla Agricultural University",
+      "note": "Helps organize blood donation and blood grouping campaigns, thalassemia awareness and other social health programs."
+    }
+  ],
+  "prizes": [
+    {
+      "rank": "First Prize",
+      "title": "BIMSTEC Essay Competition 2026",
+      "when": "25 Nov 2026",
+      "note": "Theme: Climate Change and Regional Cooperation. Organized by the BIMSTEC Secretariat with the Bangladesh Youth Leadership Center (BYLC)."
+    },
+    {
+      "rank": "Champion",
+      "title": "Environmental Essay Writing, Nature Fest 2.0",
+      "when": "Nov 2026",
+      "note": "Organized by Nature Conservation Initiative (NCI) and presented by PHP Family.",
+      "certificate": "nature-fest"
+    }
+  ],
+  "prizePhoto": {
+    "image": "bimstec-award",
+    "alt": "Award ceremony on stage at the BIMSTEC Youth Forum, with three winners holding certificates between two officials",
+    "caption": "Essay prize ceremony at the BIMSTEC Youth Forum, Dhaka, 25 November 2026"
+  },
+  "fellowships": [
+    {
+      "title": "CoalitionWILD EXCELerator LIVE Program 2027",
+      "when": "Selected Dec 2026",
+      "note": "A six month program to develop a conservation project. Selected from 203 applications.",
+      "image": "coalition-wild",
+      "alt": "CoalitionWILD logo"
+    },
+    {
+      "title": "South Asian Climate Justice Fellowship",
+      "when": "2026 to 2027",
+      "note": "Top 2% of applicants. Organized by World’s Youth for Climate Justice and Youth Action for Sustainable and Eco Nepal (YASEN).",
+      "image": "climate-justice-fellows",
+      "alt": "Poster introducing six South Asian Climate Justice fellows, including Miraz Ibn Amin of Bangladesh"
+    },
+    {
+      "title": "One Million Leaders Asia (OMLAS) Fellowship",
+      "when": "Aug to Oct 2026",
+      "note": "Completed the 2026 program for Champions. Certificate awarded on 30 October 2026.",
+      "certificate": "omlas",
+      "alt": "OMLAS Fellowship certificate"
+    },
+    {
+      "title": "Coastal Youth Fellowship",
+      "when": "2026",
+      "note": "Representing Lakshmipur. Organized by BRAC University and Greenman.",
+      "image": "coastal-youth-fellows",
+      "alt": "Poster introducing forty Coastal Youth fellows, including Miraz Ibn Amin for Lakshmipur"
+    },
+    {
+      "title": "Youth4Nature Fellowship",
+      "when": "2026",
+      "note": "With the Department of Mass Communication and Journalism at the University of Dhaka, Water Watch Penang and INSHA Agro & Research Center.",
+      "image": "youth4nature",
+      "alt": "Youth4Nature Fellowship Program banner with the logos of its partners"
+    }
+  ],
+  "records": [
+    {
+      "id": "conferences",
+      "label": "Conferences",
+      "items": [
+        {
+          "when": "15 Dec 2026",
+          "title": "International Research Symposium on Co-operative Development (IRSCD 2026)",
+          "role": "Author and presenter, online",
+          "place": "National Institute of Co-operative Development, Polgolla, Sri Lanka",
+          "paper": "From Scrap to Saplings: Vangari Mama and the Case for Student Recycling Cooperatives in Bangladesh"
+        },
+        {
+          "when": "9 Dec 2026",
+          "title": "ESPERIDTA Final International Conference, Digital Europe: Interdisciplinary Perspectives on Education and Research",
+          "role": "Coauthor, online",
+          "place": "VIZJA University, Warsaw, Poland",
+          "paper": "Passport to the Single Market or Digital Gatekeeper? A Critical Legal Analysis of the EU Digital Product Passport for Textiles and Bangladeshi Garment Suppliers",
+          "certificate": "esperidta"
+        },
+        {
+          "when": "7 to 9 Dec 2026",
+          "title": "International Conference on Rigvedic Himalaya (ICRH-2026)",
+          "role": "Coauthor",
+          "place": "Theme: Himalayan Biodiversity and Climate Change",
+          "paper": "Cooling the Himalayan Foreland: A KAP and GIS Assessment of Miyawaki Urban Forests as a Nature Based Response to Rising Urban Heat in Dhaka, Gazipur and Narayanganj, Bangladesh"
+        },
+        {
+          "when": "25 Nov 2026",
+          "title": "BIMSTEC Youth Forum 2026",
+          "role": "Participant and First Prize winner in the essay competition",
+          "place": "Dhaka"
+        },
+        {
+          "when": "4 to 5 Nov 2026",
+          "title": "The Multiple Faces of Entrepreneurship: From Idea to Commercialisation",
+          "role": "Online presentation",
+          "place": "Atal Bihari Vajpayee School of Management and Entrepreneurship, Jawaharlal Nehru University, New Delhi",
+          "paper": "From Kitchen Scraps to Black Gold: Bokashi BD as a Youth Led Social Enterprise for Urban Organic Waste in Bangladesh",
+          "certificate": "jnu"
+        },
+        {
+          "when": "Oct 2026",
+          "title": "Just Urban Transition Conference: Where Urban Ideas Meet Action",
+          "role": "Participant",
+          "place": "University of Dhaka",
+          "certificate": "just-urban"
+        },
+        {
+          "when": "29 Aug 2026",
+          "title": "JURS International Conference on Interdisciplinary Research for Sustainability, Innovation & Global Challenges 2026",
+          "role": "Presenting author",
+          "place": "Jahangirnagar University",
+          "paper": "Knowledge, Attitude and Practices regarding Nature-based Solutions for Urban Climate Change Adaptation in Dhaka, Bangladesh",
+          "certificate": "jurs"
+        },
+        {
+          "when": "14 Dec 2025",
+          "title": "IAAS International Climate Conference 2025",
+          "role": "Took part in the video making competition",
+          "place": "IAAS Bangladesh SAU-Dhaka. Theme: From Fields to Future: Youth-Driven Agricultural Climate Solutions",
+          "certificate": "iaas"
+        }
+      ]
+    },
+    {
+      "id": "training",
+      "label": "Training and certification",
+      "items": [
+        {
+          "when": "6 Aug to 14 Sep 2026",
+          "title": "Fundamentals of Research Methodology",
+          "place": "Department of Agricultural Chemistry, Sher-e-Bangla Agricultural University, supported by the Social Science Research Council (SSRC), Ministry of Planning",
+          "certificate": "methodology"
+        },
+        {
+          "when": "Sep 2026",
+          "title": "Aspire Leaders Program 2026",
+          "place": "Aspire Institute, 40 hours of coursework",
+          "certificate": "aspire"
+        },
+        {
+          "when": "7 to 8 Aug 2026",
+          "title": "2-Day Workshop on BioRender",
+          "place": "Association of Coding, Technology and Genomics (ACTG)"
+        },
+        {
+          "when": "2026",
+          "title": "Global Youth Climate Training (GYCT)",
+          "place": "Smith School of Enterprise and the Environment and Oxford Net Zero, University of Oxford, with the Global Youth Coalition",
+          "certificate": "gyct"
+        },
+        {
+          "when": "27 Jan 2026",
+          "title": "Green Skills for Climate Change Adaptation",
+          "place": "Professional Development Certificate, University of Liberal Arts Bangladesh (ULAB)",
+          "certificate": "green-skills"
+        },
+        {
+          "when": "26 Jan 2026",
+          "title": "Building Climate Resilience Through Ecosystem-based Adaptation Planning",
+          "place": "UN CC:Learn, United Nations Institute for Training and Research (UNITAR)",
+          "certificate": "unitar"
+        },
+        {
+          "when": "15 Jul 2025",
+          "title": "Reducing Pesticide Risk: Foundation Level",
+          "place": "CABI Academy, grade 80%",
+          "certificate": "cabi"
+        },
+        {
+          "when": "13 Jul 2025",
+          "title": "AI in Agriculture: Practical Introductory Course",
+          "place": "Petiole Pro Academy on Udemy",
+          "certificate": "ai-agriculture"
+        },
+        {
+          "when": "30 May 2025",
+          "title": "Fungal Genomic DNA Extraction and Polymerase Chain Reaction (PCR)",
+          "place": "Department of Plant Pathology, Sher-e-Bangla Agricultural University",
+          "certificate": "dna-pcr"
+        },
+        {
+          "when": "",
+          "title": "Climate-Smart Agriculture in South Africa",
+          "place": "UN CC:Learn, United Nations Institute for Training and Research (UNITAR)"
+        },
+        {
+          "when": "",
+          "title": "2-Day GIS Training Course",
+          "place": "Department of Agricultural Engineering, Sher-e-Bangla Agricultural University"
+        },
+        {
+          "when": "",
+          "title": "Training on Green Leadership & Youth Action",
+          "place": "Bangladesh Youth Climate School, Brighters Society of Bangladesh",
+          "certificate": "green-leadership"
+        }
+      ]
+    },
+    {
+      "id": "workshops",
+      "label": "Workshops and seminars",
+      "items": [
+        {
+          "when": "15 Dec 2026",
+          "title": "International Seminar on Development & Commercialization of Biofortified Wheat",
+          "role": "Online participant",
+          "place": "Wheat Research Institute (AARI), Faisalabad, Pakistan",
+          "certificate": "wheat"
+        },
+        {
+          "when": "8 Dec 2026",
+          "title": "Environmental Sustainability and Resilience: Connecting Science, Policy and Practice in Borneo and Beyond",
+          "role": "Webinar attendee",
+          "place": "Emerald Publishing, Malaysia",
+          "certificate": "emerald"
+        },
+        {
+          "when": "2 Dec 2026",
+          "title": "Seminar on joint action by industry and Sher-e-Bangla Agricultural University for food security and the climate challenge",
+          "role": "Attendee",
+          "place": "TSC Auditorium, Sher-e-Bangla Agricultural University"
+        },
+        {
+          "when": "3 to 5 Oct 2026",
+          "title": "Bay of Bengal Conversation 2026",
+          "role": "Selected delegate",
+          "place": "Centre for Governance Studies (CGS), Bangladesh"
+        },
+        {
+          "when": "21 Aug 2026",
+          "title": "Communication and Leadership Accelerator 1.0",
+          "place": "Youth School for Social Entrepreneurs (YSSE)",
+          "certificate": "accelerator"
+        },
+        {
+          "when": "21 to 22 May 2026",
+          "title": "Sundarbans Summit 2026",
+          "role": "Organizer and delegate",
+          "place": ""
+        },
+        {
+          "when": "5 Feb 2026",
+          "title": "Turning Forecasts into Action: Strengthening Early Warning Systems to Save Lives",
+          "role": "Webinar participant",
+          "place": "Environment Key Global, with a keynote from the World Meteorological Organization",
+          "certificate": "early-warning"
+        },
+        {
+          "when": "",
+          "title": "Grow with Data: Learn Analytics for Smarter Agriculture",
+          "place": "Interactive Cares"
+        },
+        {
+          "when": "",
+          "title": "Understanding Australian Human Rights: An International Perspective for Researchers",
+          "role": "Seminar participant",
+          "place": "Bangladesh Society for Human Rights Law Studies",
+          "certificate": "australian-rights"
+        }
+      ]
+    }
+  ],
+  "certificates": [
+    {
+      "id": "nature-fest",
+      "image": "nature-fest-champion",
+      "ratio": "1491/1055",
+      "title": "Champion, Environmental Essay Writing, Nature Fest 2.0",
+      "issuer": "Nature Conservation Initiative (NCI)",
+      "when": "Nov 2026"
+    },
+    {
+      "id": "jnu",
+      "image": "jnu-presentation",
+      "ratio": "1178/827",
+      "title": "Certificate of Presentation, The Multiple Faces of Entrepreneurship",
+      "issuer": "Jawaharlal Nehru University, New Delhi",
+      "when": "4 to 5 Nov 2026"
+    },
+    {
+      "id": "jurs",
+      "image": "jurs-presenting-author",
+      "ratio": "1500/1048",
+      "title": "Presenting Author, 1st JURS International Conference",
+      "issuer": "Jahangirnagar University Research Society",
+      "when": "29 Aug 2026"
+    },
+    {
+      "id": "esperidta",
+      "image": "esperidta-presentation",
+      "ratio": "1061/1500",
+      "title": "Certificate of Presentation, ESPERIDTA Final International Conference",
+      "issuer": "VIZJA University, Warsaw",
+      "when": "9 Dec 2026"
+    },
+    {
+      "id": "omlas",
+      "image": "omlas-fellowship",
+      "ratio": "1063/1500",
+      "title": "One Million Leaders Asia Fellowship Program 2026",
+      "issuer": "OMLAS and NELIS",
+      "when": "30 Oct 2026"
+    },
+    {
+      "id": "methodology",
+      "image": "research-methodology",
+      "ratio": "1500/999",
+      "title": "Fundamentals of Research Methodology",
+      "issuer": "Department of Agricultural Chemistry, SAU, and SSRC, Ministry of Planning",
+      "when": "6 Aug to 14 Sep 2026"
+    },
+    {
+      "id": "dna-pcr",
+      "image": "dna-pcr",
+      "ratio": "1138/797",
+      "title": "Fungal Genomic DNA Extraction and Polymerase Chain Reaction (PCR)",
+      "issuer": "Department of Plant Pathology, Sher-e-Bangla Agricultural University",
+      "when": "30 May 2025"
+    },
+    {
+      "id": "wheat",
+      "image": "wheat-seminar",
+      "ratio": "1453/1083",
+      "title": "International Seminar on Development & Commercialization of Biofortified Wheat",
+      "issuer": "Wheat Research Institute (AARI), Faisalabad",
+      "when": "15 Dec 2026"
+    },
+    {
+      "id": "gyct",
+      "image": "gyct-trainee",
+      "ratio": "1160/1441",
+      "title": "Global Youth Climate Training, 2026 trainee",
+      "issuer": "University of Oxford and Global Youth Coalition",
+      "when": "2026"
+    },
+    {
+      "id": "aspire",
+      "image": "aspire-leaders",
+      "ratio": "1160/934",
+      "title": "Aspire Leaders Program 2026",
+      "issuer": "Aspire Institute",
+      "when": "Sep 2026"
+    },
+    {
+      "id": "just-urban",
+      "image": "just-urban-transition",
+      "ratio": "1160/811",
+      "title": "Certificate of Recognition, Just Urban Transition Conference 2026",
+      "issuer": "Brighters Society of Bangladesh and YEDO Bangladesh",
+      "when": "Oct 2026"
+    },
+    {
+      "id": "ai-agriculture",
+      "image": "ai-agriculture",
+      "ratio": "1130/762",
+      "title": "AI in Agriculture: Practical Introductory Course",
+      "issuer": "Petiole Pro Academy on Udemy",
+      "when": "13 Jul 2025"
+    },
+    {
+      "id": "green-skills",
+      "image": "green-skills",
+      "ratio": "1126/778",
+      "title": "Professional Development Certificate: Green Skills for Climate Change Adaptation",
+      "issuer": "University of Liberal Arts Bangladesh (ULAB)",
+      "when": "27 Jan 2026"
+    },
+    {
+      "id": "accelerator",
+      "image": "leadership-accelerator",
+      "ratio": "1160/800",
+      "title": "Communication and Leadership Accelerator 1.0",
+      "issuer": "Youth School for Social Entrepreneurs (YSSE)",
+      "when": "21 Aug 2026"
+    },
+    {
+      "id": "iaas",
+      "image": "iaas-climate",
+      "ratio": "1146/797",
+      "title": "Certificate of Participation, IAAS International Climate Conference 2025",
+      "issuer": "IAAS Bangladesh SAU-Dhaka",
+      "when": "14 Dec 2025"
+    },
+    {
+      "id": "emerald",
+      "image": "emerald-webinar",
+      "ratio": "1059/1500",
+      "title": "Environmental Sustainability and Resilience webinar",
+      "issuer": "Emerald Publishing, Malaysia",
+      "when": "8 Dec 2026"
+    },
+    {
+      "id": "jurs-abstract",
+      "image": "jurs-abstract",
+      "ratio": "960/696",
+      "title": "Published abstract, JURS International Conference",
+      "issuer": "Jahangirnagar University Research Society",
+      "when": "Aug 2026"
+    },
+    {
+      "id": "bshrls",
+      "image": "bshrls-research-associate",
+      "ratio": "1500/1060",
+      "title": "Certificate of Experience, Research Associate",
+      "issuer": "Bangladesh Society for Human Rights Law Studies",
+      "when": "Jan to Jun 2026"
+    },
+    {
+      "id": "mission-green",
+      "image": "mission-green-internship",
+      "ratio": "1500/1060",
+      "title": "Certificate of Appreciation, Internship Program",
+      "issuer": "Mission Green Bangladesh",
+      "when": "Oct 2025 to Feb 2026"
+    },
+    {
+      "id": "unitar",
+      "image": "unitar-ecosystem-adaptation",
+      "ratio": "1118/766",
+      "title": "Building Climate Resilience Through Ecosystem-Based Adaptation Planning",
+      "issuer": "UNITAR and UN CC:Learn",
+      "when": "26 Jan 2026"
+    },
+    {
+      "id": "cabi",
+      "image": "cabi-pesticide-risk",
+      "ratio": "1061/1500",
+      "title": "Reducing Pesticide Risk: Foundation Level",
+      "issuer": "CABI Academy",
+      "when": "15 Jul 2025"
+    },
+    {
+      "id": "grameen",
+      "image": "grameen-bank-internship",
+      "ratio": "1500/1058",
+      "title": "Certificate of Participation, Internship",
+      "issuer": "Grameen Bank, International Program Department",
+      "when": "Feb to May 2025"
+    },
+    {
+      "id": "early-warning",
+      "image": "early-warning",
+      "ratio": "1160/815",
+      "title": "Turning Forecasts into Action: Strengthening Early Warning Systems to Save Lives",
+      "issuer": "Environment Key Global",
+      "when": "5 Feb 2026"
+    },
+    {
+      "id": "green-leadership",
+      "image": "green-leadership",
+      "ratio": "1160/817",
+      "title": "Training on Green Leadership & Youth Action",
+      "issuer": "Bangladesh Youth Climate School, Brighters Society of Bangladesh",
+      "when": ""
+    },
+    {
+      "id": "australian-rights",
+      "image": "australian-rights",
+      "ratio": "1160/815",
+      "title": "Understanding Australian Human Rights: An International Perspective for Researchers",
+      "issuer": "Bangladesh Society for Human Rights Law Studies",
+      "when": ""
+    }
+  ],
+  "gallery": [
+    {
+      "image": "jurs-conference",
+      "ratio": "1160/915",
+      "caption": "At the 1st JURS International Conference, 29 August 2026",
+      "alt": "Miraz Ibn Amin standing in front of the JICIRSIGC 2026 conference banner"
+    },
+    {
+      "image": "bimstec-forum",
+      "ratio": "1440/960",
+      "caption": "BIMSTEC Youth Forum 2026, Dhaka, November 2026",
+      "alt": "Participants and officials lined up on stage in front of the BIMSTEC and BYLC backdrop with member state flags"
+    },
+    {
+      "image": "rcoy-2026",
+      "ratio": "1800/1181",
+      "caption": "Regional Conference of Youth, Asia and the Pacific, Bangladesh 2026",
+      "alt": "A large group of young people waving on stage below the RCOY Asia and the Pacific screen"
+    },
+    {
+      "image": "lcoy-2026-outdoors",
+      "ratio": "1800/1200",
+      "caption": "Local Conference of Youth, LCOY Bangladesh 2026",
+      "alt": "A large group of participants sitting and standing on a lawn behind the LCOY Bangladesh 2026 sign"
+    },
+    {
+      "image": "youth-cop-2026",
+      "ratio": "1800/1350",
+      "caption": "Bangladesh Youth COP 2026",
+      "alt": "Participants gathered in a brick hall below the Bangladesh Youth COP 2026 screens"
+    },
+    {
+      "image": "mangrove-convention",
+      "ratio": "1280/960",
+      "caption": "Mangrove Convention 2026, organized by Youth4Ocean",
+      "alt": "Participants holding the Mangrove Convention 2026 banner by the sea"
+    },
+    {
+      "image": "project-management-awards",
+      "ratio": "1800/1350",
+      "caption": "Mission Green Bangladesh named Second Runner Up, Project of the Year (Social Impact, Small), Bangladesh Project Management Awards, 26 September 2026",
+      "alt": "Mission Green Bangladesh receiving an award on stage at the Bangladesh Project Management Awards 2026"
+    },
+    {
+      "image": "sau-seminar",
+      "ratio": "1440/1800",
+      "caption": "Seminar on food security and climate, Sher-e-Bangla Agricultural University, 2 December 2026",
+      "alt": "A seminar folder from Sher-e-Bangla Agricultural University held up in the TSC Auditorium"
+    },
+    {
+      "image": "lcoy-2026-group",
+      "ratio": "995/560",
+      "caption": "Local Conference of Youth, LCOY Bangladesh 2026",
+      "alt": "Participants in two rows beside the LCOY Bangladesh sign in front of a red brick building"
+    }
+  ],
+  "contact": {
+    "title": "Work with me",
+    "text": "Tell me about a PhD position, a research idea or an event. If you prefer email, my address is below.",
+    "types": [
+      "PhD position",
+      "Research collaboration",
+      "Conference or talk",
+      "Writing or editing",
+      "Something else"
+    ]
+  },
+  "reviews": {
+    "title": "What people say",
+    "text": "If you have worked, studied or volunteered with me, a few honest words from you help people who have not met me yet.",
+    "relations": [
+      "Fellow in a program",
+      "Classmate",
+      "Colleague",
+      "Coauthor",
+      "Teacher or supervisor",
+      "Friend"
+    ],
+    "minWords": 20,
+    "maxWords": 200,
+    "items": [],
+    "askTitle": "Have we worked together?"
+  }
+}

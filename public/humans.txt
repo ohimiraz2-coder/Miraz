@@ -1,0 +1,5 @@
+Site of Miraz Ibn Amin, Dhaka, Bangladesh.
+Built with React, React Router (the successor of Remix), Three.js and Motion.
+Runs on Cloudflare Workers with a KV store.
+Architecture inspired by the open source portfolio of Hamish Williams, hamishw.com.
+Set in Archivo.
