@@ -15,11 +15,13 @@ const base = { root, configFile: false, publicDir: false, base: './', logLevel: 
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 await build({ ...base, build: { ssr: `${root}preview/server.jsx`, outDir: tmp, emptyOutDir: true, assetsInlineLimit: 0 } });
-await build({
+// the website gets new file names for every version, so nobody sees an old copy
+const h = site ? '-[hash]' : '';
+const made = await build({
   ...base,
   build: {
     outDir: out, emptyOutDir: true, assetsInlineLimit: 0, cssCodeSplit: false, modulePreload: false, chunkSizeWarningLimit: 900,
-    rolldownOptions: { input: `${root}preview/client.jsx`, output: { entryFileNames: 'app.js', chunkFileNames: '[name].js', assetFileNames: a => (a.names?.[0]?.endsWith('.css') ? 'app.css' : '[name][extname]') } },
+    rolldownOptions: { input: `${root}preview/client.jsx`, output: { entryFileNames: `app${h}.js`, chunkFileNames: `[name]${h}.js`, assetFileNames: a => (a.names?.[0]?.endsWith('.css') ? `app${h}.css` : `[name]${h}[extname]`) } },
   },
 });
 await cp(`${root}public/media`, `${out}/media`, { recursive: true });
@@ -38,6 +40,12 @@ if (site) {
     }).replace(/</g, '\\u003c'),
   };
   page = page.replace(/\{\{(\w+)\}\}/g, (_, k) => fill[k]);
+  const files = [made].flat().flatMap(r => r.output).map(o => o.fileName);
+  for (const [name, kind] of [['app.js', /^app-.*\.js$/], ['app.css', /^app-.*\.css$/], ['archivo-latin-standard-normal.woff2', /^archivo-.*\.woff2$/]]) {
+    const real = files.find(f => kind.test(f));
+    if (!real) throw new Error(`No file for ${name}`);
+    page = page.replaceAll(`"${name}"`, `"${real}"`);
+  }
   for (const f of ['favicon.svg', 'icon-256.png', 'icon-512.png', 'og.jpg', 'humans.txt']) await cp(`${root}public/${f}`, `${out}/${f}`);
   await writeFile(`${out}/.nojekyll`, '');
   await writeFile(`${out}/404.html`, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Page not found</title><meta http-equiv="refresh" content="0; url=${address}"><p>This page does not exist. <a href="${address}">Go to the home page</a></p></html>\n`);
