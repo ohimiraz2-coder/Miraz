@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import content, { person } from '~/lib/content.js';
 import { useSection } from '~/lib/hooks.js';
 import { Go, usePlatform } from '~/lib/platform.jsx';
+import { useVisitors } from '~/lib/visitors.js';
 import { Decoder, Icon, Mark } from './bits.jsx';
 
 const NAV = [['work', 'Work'], ['awards', 'Awards'], ['about', 'About'], ['reviews', 'Reviews'], ['contact', 'Contact']];
@@ -40,16 +41,25 @@ export function Header({ home }) {
 
 const nice = iso => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
+function Visitors() {
+  const number = useVisitors();
+  if (number === null) return null;
+  return <p className="visitors"><b>{number.toLocaleString('en-GB')} {number === 1 ? 'visitor' : 'visitors'}</b> since {nice(content.visitors.since)}</p>;
+}
+
 export function Footer() {
   return (
-    <footer className="foot">
+    <footer className="foot" id="visitors">
       <div className="wrap foot-row">
         <p><b>{person.name}</b><span>{person.place}</span></p>
         <ul>
           {person.links.map(l => <li key={l.url}><a href={l.url} target="_blank" rel="noopener">{l.label}</a></li>)}
           <li><a href={`mailto:${person.email}`}>{person.email}</a></li>
         </ul>
-        <p className="quiet">Updated {nice(content.updated)}</p>
+        <div className="foot-facts quiet">
+          <Visitors />
+          <p>Updated {nice(content.updated)}</p>
+        </div>
       </div>
     </footer>
   );

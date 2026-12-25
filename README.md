@@ -47,7 +47,16 @@ Send Claude the new photo, certificate or news and mention this repository. All 
 * Reviews approved on the server show by themselves. For the versions without a server, add them to `reviews.items` as `{ "name", "relation", "work", "review" }`.
 * Write plain sentences without dashes.
 
-## 4. How it is built
+## 4. The visitor number
+
+The bottom of every page shows how many visitors have come since 26 December 2026. This link goes straight to it: https://ohimiraz2-coder.github.io/Miraz/#visitors
+
+* Every phone or computer is counted once for each browser, so a refresh adds nothing. Search engines are not counted.
+* The number is kept by Abacus (abacus.jasoncameron.dev), a free counting service that needs no account. It receives no name, email or cookie.
+* If the service does not answer, the number is not shown and the rest of the page works as usual. Whoever came in that time is counted on the next visit.
+* Notes for Claude: the settings are under `visitors` in `content/content.json` and the code is `app/lib/visitors.js`. At every update, read the number and write it in the commit message. If the service ever stops for good, connect another one and put the last known number in `before`, so the count goes on from there.
+
+## 5. How it is built
 
 The architecture follows the open source portfolio hamishw.com by Hamish Williams (MIT license). The design, the scenes and the code here were written for this site.
 

@@ -55,7 +55,7 @@ const toggleTheme = () => {
 };
 
 // __SITE__ is true for the public website, where a plain download link works
-const value = { Link, media: p => p, useSender, toggleTheme, reviews: [], CvLink: __SITE__ ? undefined : CvLink };
+const value = { Link, media: p => p, useSender, toggleTheme, reviews: [], counts: __SITE__, CvLink: __SITE__ ? undefined : CvLink };
 
 export function App() {
   const [slug, setSlug] = useState(null);
