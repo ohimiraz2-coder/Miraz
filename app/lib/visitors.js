@@ -11,7 +11,7 @@ const MARK = 'visitor-counted';
 
 /** Search engines, test browsers and previews on a computer are not visitors. */
 const notAVisitor = () => navigator.webdriver
-  || /bot|crawl|spider|slurp|headless|lighthouse/i.test(navigator.userAgent.replace(/cubot/i, '')) // Cubot is a phone
+  || /bot|crawl|spider|slurp|headless|lighthouse|screenshot|vercel/i.test(navigator.userAgent.replace(/cubot/i, '')) // Cubot is a phone
   || /^(localhost|127\.|\[)/.test(location.hostname);
 
 /** True the first time a browser comes. Where nothing can be remembered, nobody is counted twice. */

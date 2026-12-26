@@ -1,12 +1,14 @@
 // npm run preview:page  ->  dist/page, the page for Claude
-// npm run preview:site  ->  dist/site, the public website for GitHub Pages
+// npm run preview:site  ->  dist/site, the public website for Vercel and GitHub Pages
 // Both work without a server.
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from 'vite';
 
 const site = process.argv.includes('--site');
-const address = process.env.SITE_URL ?? 'https://ohimiraz2-coder.github.io/Miraz/';
+// Vercel names the main address itself, also after a new domain is added there
+const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const address = process.env.SITE_URL ?? (vercel ? `https://${vercel}/` : 'https://ohimiraz2-coder.github.io/Miraz/');
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const out = `${root}dist/${site ? 'site' : 'page'}`, tmp = `${root}dist/tmp`;
@@ -48,6 +50,7 @@ if (site) {
   }
   for (const f of ['favicon.svg', 'icon-256.png', 'icon-512.png', 'og.jpg', 'humans.txt']) await cp(`${root}public/${f}`, `${out}/${f}`);
   await writeFile(`${out}/.nojekyll`, '');
+  await writeFile(`${out}/robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${address}sitemap.xml\n`);
   await writeFile(`${out}/404.html`, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Page not found</title><meta http-equiv="refresh" content="0; url=${address}"><p>This page does not exist. <a href="${address}">Go to the home page</a></p></html>\n`);
   await writeFile(`${out}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${address}</loc><lastmod>${updated}</lastmod></url></urlset>\n`);
 }
