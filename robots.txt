@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ohimiraz2-coder.github.io/Miraz/sitemap.xml
