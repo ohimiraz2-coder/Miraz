@@ -1,11 +1,11 @@
-// Six small dioramas, one per project. Each returns { scene, view, update(time) }.
+// Small dioramas for the projects that have no photo yet. Each returns { scene, view, update(time) }.
 import {
   BoxGeometry, CatmullRomCurve3, Color, ConeGeometry, CylinderGeometry, DoubleSide, Group, IcosahedronGeometry, InstancedMesh,
   Matrix4, Mesh, MeshBasicMaterial, Quaternion, Scene, SphereGeometry, TorusGeometry, TubeGeometry, Vector3,
 } from 'three';
 import {
-  addLight, blade, bladeGeometry, clamp01, dye, facing, grains, groundShadow, kernelGeometry, matte, merge, random, scatter,
-  slabGeometry, smooth, solid, spikeGeometry, tone,
+  addLight, blade, bladeGeometry, clamp01, dye, facing, groundShadow, kernelGeometry, matte, merge, random, scatter,
+  slabGeometry, smooth, solid, tone,
 } from './kit.js';
 
 const V = (x = 0, y = 0, z = 0) => new Vector3(x, y, z);
@@ -34,16 +34,6 @@ function water(w, d, color = tone.water) {
 
 const stalk = (h, r = 0.02) => { const g = new CylinderGeometry(r * 0.75, r, h, 6, 4, true); g.translate(0, h / 2, 0); return g; };
 const turned = (g, y, x = 0, z = 0) => g.applyMatrix4(m4.makeRotationFromQuaternion(q0.setFromAxisAngle(V(0, 1, 0), y)).setPosition(x, 0, z));
-
-/** Stem and leaves of one cereal plant, without its head. */
-function cerealBody(h = 1.4, leaf = 0.95, color = tone.leaf) {
-  const parts = [dye(stalk(h, 0.026), color)];
-  [[0.16, 0.4], [0.36, 3.3], [0.58, 1.9]].forEach(([y, a], i) => {
-    const b = dye(bladeGeometry(leaf * (1 - i * 0.12), 0.045, 0.72, 0.66, 7), mix(color, tone.lime, 0.12 * i));
-    b.rotateY(a); b.translate(0, h * y, 0); parts.push(b);
-  });
-  return merge(parts);
-}
 
 /** A rice hill: arching leaves and drooping panicles. */
 function rice({ ripe = 0.5, h = 1 } = {}) {
@@ -91,83 +81,7 @@ function cloud() {
   return m;
 }
 
-/* ---------- 1. crossing block: spikes of many colors, some under crossing bags ---------- */
-function crossingBlock() {
-  const S = start({ box: [8.0, 6.2], at: [0, 1.12, 0], elev: 0.3, azim: 0.5 });
-  ground(S.world, 6.2, 4.2);
-  const rnd = random(8), bodies = [], heads = [], bags = [], folds = [], tags = [], pegs = [], tops = [];
-  const cols = 6, rows = 3, H = 1.62;
-  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-    const n = r * cols + c, x = (c - 2.5) * 0.94 + (r % 2) * 0.2 - 0.1, z = (r - 1) * 1.22, h = H * (0.9 + rnd() * 0.2);
-    const color = grains[(n * 5 + 2) % 12];
-    bodies.push({ p: [x, 0, z], r: rnd() * 6, s: [1, h / H, 1], c: '#ffffff' });
-    const bagged = [1, 4, 8, 12, 15].includes(n);
-    tops.push({ x, z, h, bagged, color });
-    if (bagged) {
-      bags.push({ p: [x, h + 0.52, z], r: 0.3 + rnd() * 0.5, s: 1, c: '#fffdf6' });
-      folds.push({ p: [x, h + 1.08, z], r: bags.at(-1).r, s: [0.44, 0.09, 0.05], c: tone.blue });
-    } else heads.push({ p: [x, h - 0.03, z], q: facing(V((rnd() - 0.5) * 0.3, 1, (rnd() - 0.5) * 0.2), V(1, 0, 0)), s: 1.02, c: color });
-    tags.push({ p: [x + 0.26, 0.27, z + 0.36], r: 0.35, s: [0.24, 0.17, 0.02], c: '#ffffff' });
-    pegs.push({ p: [x + 0.26, 0.1, z + 0.35], r: 0.35, s: [0.025, 0.26, 0.02], c: '#a98a63' });
-  }
-  const wind = S.wind; wind.force.value = 0.012;
-  const cube = dye(new BoxGeometry(1, 1, 1), '#ffffff');
-  const bag = dye(new CylinderGeometry(0.2, 0.15, 1.12, 4, 6), '#ffffff'); bag.rotateY(Math.PI / 4); bag.scale(1.15, 1, 0.72);
-  S.world.add(
-    scatter(cerealBody(H, 1), blade({ wind }), bodies),
-    scatter(spikeGeometry({ nodes: 10, awn: 0.95, grain: 0.3, around: 8, along: 6 }), matte({ wind }), heads),
-    scatter(bag, matte({ wind, roughness: 0.95 }), bags), scatter(cube, matte({ wind }), folds),
-    scatter(cube, matte({ roughness: 0.95 }), tags), scatter(cube, matte({ roughness: 1 }), pegs),
-  );
-  // pollen on its way from open spikes to bagged ones
-  const dust = new InstancedMesh(new SphereGeometry(0.036, 6, 5), new MeshBasicMaterial({ color: '#ffc93d', toneMapped: false }), 34);
-  dust.frustumCulled = false; S.world.add(dust);
-  const pairs = [[6, 1], [14, 8], [9, 15], [5, 4], [7, 12]].map(([a, b]) => [tops[a], tops[b]]);
-  S.update = t => {
-    for (let i = 0; i < 34; i++) {
-      const k = Math.floor(t / 2.6) % pairs.length, [a, b] = pairs[k];
-      const u = clamp01(((t % 2.6) / 2.6) * 1.55 - (i / 34) * 0.55), arc = Math.sin(Math.PI * u);
-      pv.set(a.x + (b.x - a.x) * u + Math.sin(i * 5.1) * 0.13 * arc, a.h + 0.55 + (b.h - a.h) * u + arc * 0.95 + Math.cos(i * 3.7) * 0.12 * arc, a.z + (b.z - a.z) * u + Math.cos(i * 2.3) * 0.13 * arc);
-      sv.setScalar(u > 0 && u < 1 ? 0.5 + arc : 0.0001);
-      dust.setMatrixAt(i, m4.compose(pv, q0.identity(), sv));
-    }
-    dust.instanceMatrix.needsUpdate = true;
-  };
-  return S;
-}
-
-/* ---------- 2. ripe early barley beside Boro rice, with their irrigation water at 1 to 4 ---------- */
-function earlyBarley() {
-  const S = start({ box: [8.5, 6.9], at: [0.05, 0.95, 0.45], elev: 0.34, azim: 0.42 });
-  ground(S.world, 6.6, 4.3);
-  const rnd = random(2), stems = [], heads = [], hills = [];
-  for (let r = 0; r < 7; r++) for (let c = 0; c < 9; c++) {
-    const x = -2.86 + r * 0.34, z = -1.6 + c * 0.36, h = 0.95 + rnd() * 0.12;
-    stems.push({ p: [x, 0, z], r: rnd() * 6, s: [0.72, h / 1.4, 0.72], c: '#e9d79a' });
-    heads.push({ p: [x, h - 0.03, z], q: facing(V((rnd() - 0.5) * 0.5, 1, (rnd() - 0.5) * 0.5), V(1, 0, 0)), s: 0.62, c: mix(tone.gold, tone.straw, rnd()) });
-  }
-  for (let r = 0; r < 5; r++) for (let c = 0; c < 6; c++) hills.push({ p: [0.62 + r * 0.5, 0.05, -1.48 + c * 0.55], r: rnd() * 6, s: 0.82 + rnd() * 0.15, c: '#ffffff' });
-  const wind = S.wind; wind.force.value = 0.03;
-  const pad = water(3.05, 3.95); pad.position.x = 1.66;
-  const dry = dye(cerealBody(1.4, 0.8, '#d9c27a'), '#ffffff');
-  S.world.add(pad, scatter(dry, blade({ wind }), stems), scatter(spikeGeometry({ nodes: 7, awn: 0.8, grain: 0.36 }), matte({ wind }), heads), scatter(rice({ ripe: 0.15 }), blade({ wind }), hills));
-  // the water each crop needs, as two columns, one unit against four
-  const glass = matte({ color: '#5b9df0', roughness: 0.08, transparent: true, opacity: 0.86 });
-  const unit = 0.62, tiles = [];
-  for (const [x, n] of [[-1.72, 1], [1.72, 4]]) for (let i = 0; i < n; i++) {
-    const g = solid(slabGeometry(0.62, 0.62, unit - 0.05, 0.1), '#ffffff', { cast: true }); g.material = glass;
-    g.position.set(x, unit * (i + 1), 2.62); S.world.add(g); tiles.push(g);
-  }
-  for (const x of [-1.72, 1.72]) { const plate = solid(slabGeometry(0.92, 0.92, 0.62, 0.14), '#ffffff', { roughness: 0.95 }); plate.position.set(x, -0.0, 2.62); S.world.add(plate); }
-  const sun = sunOrb(0.46); S.world.add(sun);
-  S.update = t => {
-    tiles.forEach((g, i) => { g.scale.y = 1 + 0.03 * Math.sin(t * 1.6 + i * 0.9); });
-    sun.position.set(-1.5 + 0.15 * Math.sin(t * 0.5), 3.15 + 0.1 * Math.sin(t * 0.8), -1.6);
-  };
-  return S;
-}
-
-/* ---------- 3. maize and rice under a sun and a rain cloud that trade places ---------- */
+/* ---------- maize and rice under a sun and a rain cloud that trade places ---------- */
 function weatherRisk() {
   const S = start({ box: [8.3, 6.6], at: [0.1, 1.45, 0], elev: 0.27, azim: 0.4 });
   ground(S.world, 6.6, 4.1);
@@ -197,7 +111,7 @@ function weatherRisk() {
   return S;
 }
 
-/* ---------- 4. solar panel, pump and flooded Boro rice ---------- */
+/* ---------- solar panel, pump and flooded Boro rice ---------- */
 function solarPump() {
   const S = start({ box: [8.7, 6.5], at: [0.05, 0.95, 0], elev: 0.36, azim: 0.5 });
   ground(S.world, 6.8, 4.4);
@@ -235,7 +149,7 @@ function solarPump() {
   return S;
 }
 
-/* ---------- 5. a Miyawaki forest packed into a city block ---------- */
+/* ---------- a Miyawaki forest packed into a city block ---------- */
 function miyawaki() {
   const S = start({ box: [8.5, 7.2], at: [0, 1.05, 0], elev: 0.42, azim: 0.62 });
   const plate = solid(slabGeometry(6.4, 5.2, 0.3, 0.24), '#d9ddd8', { roughness: 1 }); S.world.add(plate);
@@ -284,7 +198,7 @@ function miyawaki() {
   return S;
 }
 
-/* ---------- 6. a Bokashi bucket, cut open to show its layers ---------- */
+/* ---------- a Bokashi bucket, cut open to show its layers ---------- */
 function bokashi() {
   const S = start({ box: [6.6, 5.6], at: [0.1, 1.3, 0], elev: 0.3, azim: 0.34, floor: -0.24 });
   const rnd = random(31), wind = S.wind; wind.force.value = 0.05;
@@ -338,4 +252,4 @@ function bokashi() {
   return S;
 }
 
-export const scenes = { diallel: crossingBlock, earlyBarley, weatherRisk, solarPump, miyawaki, bokashi };
+export const scenes = { weatherRisk, solarPump, miyawaki, bokashi };

@@ -1,6 +1,10 @@
 {
   "updated": "2026-12-26",
-  "visitors": { "counter": "miraz-ibn-amin/visitors", "since": "2026-12-26", "before": 0 },
+  "visitors": {
+    "counter": "miraz-ibn-amin/visitors",
+    "since": "2026-12-26",
+    "before": 0
+  },
   "store": "https://script.google.com/macros/s/AKfycbwHaIHteZ1MpQYBCRDNwZ-CaeFl_JHCVpPJOZNp_mqmf1uGh4bXBkZtn_07P2xjwxWx/exec",
   "person": {
     "name": "Miraz Ibn Amin",
@@ -26,24 +30,46 @@
   },
   "stages": [
     {
-      "id": "plant",
-      "label": "Plant",
-      "caption": "Barley spikes of three different types. Breeding starts with the differences you can see."
-    },
-    {
-      "id": "gene",
-      "label": "Gene",
-      "caption": "The DNA behind those differences, passed on in every grain."
+      "id": "prepare",
+      "label": "Prepare",
+      "caption": "Each floret is opened by hand and its anthers are taken out, so the spike cannot pollinate itself.",
+      "alt": "My open hand behind a barley spike prepared for crossing, in a green field at sunset"
     },
     {
       "id": "cross",
       "label": "Cross",
-      "caption": "A full diallel table. Every parent is crossed with every other one, in both directions."
+      "caption": "Pollen from another line is added, and a tag keeps the names of both parents.",
+      "alt": "Green barley spikes with a handwritten crossing tag tied on with red and white thread"
     },
     {
-      "id": "field",
-      "label": "Field",
-      "caption": "The trial plot, where every new hybrid has to prove itself."
+      "id": "protect",
+      "label": "Protect",
+      "caption": "A clear bag keeps stray pollen away while the new grain forms.",
+      "alt": "Barley trial with small clear bags over the crossed spikes and numbered bamboo stakes"
+    },
+    {
+      "id": "ripen",
+      "label": "Ripen",
+      "caption": "The trial turns gold at Sher-e-Bangla Agricultural University, under a net that keeps birds out.",
+      "alt": "Ripe golden barley moving in the wind under a bird net on the university campus"
+    },
+    {
+      "id": "harvest",
+      "label": "Harvest",
+      "caption": "The plants are cut and carried in from the field.",
+      "alt": "A cargo bicycle loaded high with harvested barley"
+    },
+    {
+      "id": "measure",
+      "label": "Measure",
+      "caption": "Days to heading, plant height, tillers, spike length, grain yield: every parent is recorded the same way.",
+      "alt": "Printed data sheet for parents P1 to P8 with a pen, in front of a pile of harvested barley"
+    },
+    {
+      "id": "select",
+      "label": "Select",
+      "caption": "Plants that stand out, such as the earliest ones, are bagged and labelled one by one.",
+      "alt": "Barley spikes in labelled clear bags, one marked Early"
     }
   ],
   "filters": [
@@ -54,7 +80,7 @@
   "projects": [
     {
       "slug": "barley-diallel",
-      "scene": "diallel",
+      "scene": "trial",
       "title": "Barley diversity and new F1 hybrids",
       "fullTitle": "Multivariate Characterization of Barley (*Hordeum vulgare* L.) Germplasm and Development of F1 Hybrids through Full Diallel Hybridization",
       "category": "Plant breeding",
@@ -112,7 +138,7 @@
     },
     {
       "slug": "early-barley",
-      "scene": "earlyBarley",
+      "scene": "early",
       "title": "Early barley and the late season heat",
       "fullTitle": "Early Maturing Barley Escapes Terminal Heat More Often than Wheat and Needs a Quarter of the Irrigation Water of Boro Rice in Northern Bangladesh",
       "category": "Climate and crops",
@@ -1048,8 +1074,20 @@
     "minWords": 20,
     "maxWords": 200,
     "items": [
-      {"id": "5639c5d3", "name": "Mirza Asfaqur Rahman", "relation": "Friend", "work": "M.S. Fellow, Dept. of Animal Production and Management, Sher-e-Bangla Agricultural University", "review": "I have known Miraz since childhood, and I trust him completely. He is honest and hard working, and when he starts something he sees it through. Now he studies barley so that farmers in Bangladesh can keep growing food as the seasons get hotter, and I am proud of him for that. He is also kind, and quick to help when someone needs him. Any research team would be lucky to have him."},
-      {"id": "54f9167b", "name": "Mahir Ibne Mahfuz", "relation": "Mentor and coauthor", "work": "Research Associate, Bangladesh Maritime University", "review": "I have known Miraz as his mentor, his colleague and his coauthor. We worked together at Mission Green Bangladesh and on my plastic pollution project, and we have written papers on subjects as far apart as urban farming in coastal Ghana and Miyawaki forests in Bangladesh. I come from law and he comes from plant breeding, yet he never treats a new field as someone else's job. He reads, asks good questions and sees the work through to the end. I would happily recommend him to any research team."}
+      {
+        "id": "5639c5d3",
+        "name": "Mirza Asfaqur Rahman",
+        "relation": "Friend",
+        "work": "M.S. Fellow, Dept. of Animal Production and Management, Sher-e-Bangla Agricultural University",
+        "review": "I have known Miraz since childhood, and I trust him completely. He is honest and hard working, and when he starts something he sees it through. Now he studies barley so that farmers in Bangladesh can keep growing food as the seasons get hotter, and I am proud of him for that. He is also kind, and quick to help when someone needs him. Any research team would be lucky to have him."
+      },
+      {
+        "id": "54f9167b",
+        "name": "Mahir Ibne Mahfuz",
+        "relation": "Mentor and coauthor",
+        "work": "Research Associate, Bangladesh Maritime University",
+        "review": "I have known Miraz as his mentor, his colleague and his coauthor. We worked together at Mission Green Bangladesh and on my plastic pollution project, and we have written papers on subjects as far apart as urban farming in coastal Ghana and Miyawaki forests in Bangladesh. I come from law and he comes from plant breeding, yet he never treats a new field as someone else's job. He reads, asks good questions and sees the work through to the end. I would happily recommend him to any research team."
+      }
     ],
     "askTitle": "Have we worked together?"
   }

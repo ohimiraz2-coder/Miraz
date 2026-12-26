@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import content, { person } from '~/lib/content.js';
 import { useCalm } from '~/lib/hooks.js';
 import { Go, usePlatform } from '~/lib/platform.jsx';
@@ -13,14 +13,45 @@ export function CvButton({ className = 'button plain' }) {
   return <a className={className} href={media(person.cv)} download={person.cvName}>Download CV</a>;
 }
 
-export function Hero() {
-  const [at, setAt] = useState(0), [auto, setAuto] = useState(true);
-  const calm = useCalm(), playing = auto && !calm;
+/** How a barley cross is made, told with his own photos from the trial. */
+function Story() {
+  const [at, setAt] = useState(0), [shown, setShown] = useState(stages[0].id), [auto, setAuto] = useState(true), [seen, setSeen] = useState(false);
+  const calm = useCalm(), box = useRef(null), playing = auto && !calm;
+  const now = stages.find(s => s.id === shown), number = stages.indexOf(now) + 1; // the words change together with the picture
+  const step = by => setAt(i => (i + by + stages.length) % stages.length);
   useEffect(() => {
-    if (!playing) return;
-    const t = setTimeout(() => { if (!document.hidden) setAt(i => (i + 1) % stages.length); else setAt(i => i); }, at === 0 ? 6500 : 8000);
-    return () => clearTimeout(t);
-  }, [at, playing]);
+    const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.35 });
+    io.observe(box.current);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div className="hero-show" ref={box} role="group" aria-label="How I breed barley, in photos from my own trial">
+      <HeroStage state={stages[at].id} next={stages[(at + 1) % stages.length].id} label={now.alt} onShow={setShown} onSwipe={by => { step(by); setAuto(false); }} />
+      <div className="tale">
+        <div className="tale-line">
+          <div className="tale-bars">
+            {stages.map((s, i) => (
+              <button key={s.id} type="button" aria-label={`${i + 1}. ${s.label}`} aria-current={i === at ? 'step' : undefined} data-done={i < at || undefined} onClick={() => { setAt(i); setAuto(false); }}>
+                <span>{i === at && <i key={`${at}${playing}`} data-run={playing || undefined} style={{ animationPlayState: seen && shown === s.id ? 'running' : 'paused' }} onAnimationEnd={() => step(1)} />}</span>
+              </button>
+            ))}
+          </div>
+          {!calm && (
+            <button type="button" className="tale-play" onClick={() => setAuto(a => !a)} aria-label={auto ? 'Pause' : 'Play'}>
+              <Icon name={auto ? 'pause' : 'play'} size={17} />
+            </button>
+          )}
+        </div>
+        <div className="tale-text" key={now.id} aria-live={playing ? 'off' : 'polite'}>
+          <p className="tale-title">{number}. {now.label}</p>
+          <p>{now.caption}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function Hero() {
   return (
     <section className="hero wrap" id="top" aria-labelledby="hero-title">
       <div className="hero-text">
@@ -32,20 +63,7 @@ export function Hero() {
           <CvButton />
         </div>
       </div>
-      <div className="hero-show">
-        <HeroStage state={stages[at].id} label={`3D model. ${stages[at].caption}`} onTouch={() => setAuto(false)} />
-        <div className="steps" role="group" aria-label="What the model shows">
-          {stages.map((s, i) => (
-            <button key={s.id} type="button" aria-pressed={i === at} onClick={() => { setAt(i); setAuto(false); }}>{s.label}</button>
-          ))}
-          {!calm && (
-            <button type="button" className="step-play" onClick={() => setAuto(a => !a)} aria-label={auto ? 'Pause the slideshow' : 'Play the slideshow'}>
-              <Icon name={auto ? 'pause' : 'play'} size={16} />
-            </button>
-          )}
-        </div>
-        <p className="caption">{stages[at].caption}</p>
-      </div>
+      <Story />
     </section>
   );
 }

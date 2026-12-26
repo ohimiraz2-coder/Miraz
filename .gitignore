@@ -5,3 +5,5 @@ dist
 .wrangler
 .dev.vars
 .env
+tools/check
+tools/depth.onnx

@@ -1,6 +1,6 @@
 # Website of Miraz Ibn Amin
 
-A full stack portfolio. The pages, the 3D scenes, the forms and the script that saves reviews and messages are all in this folder.
+A full stack portfolio. The pages, the living pictures, the forms and the script that saves reviews and messages are all in this folder.
 
 ## 1. Where it runs
 
@@ -39,12 +39,15 @@ Send Claude the new photo, certificate or news and mention this repository. All 
 | All words, dates, links and lists | `content/content.json` |
 | Certificates, large and small | `public/media/certificates` |
 | Photos, large and small | `public/media/photos` |
+| Living pictures: the photos that move at the top and on the project cards | `public/media/live`, and the words under `stages` in `content/content.json` |
 | CV | `public/miraz-ibn-amin-cv.pdf`, with pages for the preview in `public/media/cv` |
 
 ### More notes for Claude
 
 * Claude page to update in place: https://claude.ai/artifact/TUbQe4FNfNHECR7XEFWFXK
 * Cut certificates out of phone screenshots before adding them: `python tools/image.py INPUT certificates NAME --crop left,top,right,bottom`
+* **Living pictures.** A photo and a map of its depth become a small 3D scene in WebGL: `app/live/engine.js` draws it, `app/live/sets.js` says how each one moves, `tools/live.py` makes the files from a photo (its first lines explain how). They are his own field photos. Never let the wind bend a hand, a stake or a building, and never add anything to a photo that was not there.
+* A project card shows a living picture when its `scene` in `content/content.json` is a name from `app/live/sets.js`. The other names are drawings from `app/three`, for projects without a photo. When the last one has a photo, delete that folder and the package `three`.
 * Add the certificate to `certificates` in `content/content.json` and put its `id` in the `certificate` field of the matching award, course or conference. Keep lists newest first and change `updated`.
 * Never publish passport or ID numbers, home addresses, phone numbers, or the emails of referees. The CV here had these removed.
 * Check with `npm run build`. Then update both public copies: `npm run preview:site` and push the contents of `dist/site` to the `gh-pages` branch, and `npm run preview:page` and publish the folder `dist/page` to the Claude page. If the address changes, set `SITE_URL` when building.
@@ -67,7 +70,7 @@ The architecture follows the open source portfolio hamishw.com by Hamish William
 | --- | --- | --- |
 | Languages | JavaScript with JSX, CSS, GLSL | JavaScript with JSX, CSS, GLSL |
 | Framework | React with Remix 2 | React with React Router 8, the successor of Remix |
-| 3D | Three.js, model files | Three.js, every plant and grain drawn in code |
+| 3D | Three.js, model files | His own photos with depth, wind and light in plain WebGL. Three.js for the projects without a photo |
 | Motion | Framer Motion | Motion, the new name of Framer Motion |
 | Theme | Light and dark, saved in a server cookie | The same |
 | Forms | Server action with checks and a hidden robot trap | The same checks and trap, plus reviews and a spam limit |
@@ -78,8 +81,10 @@ The architecture follows the open source portfolio hamishw.com by Hamish William
 app/routes     pages and server actions
 app/server     storage, sessions, form handling
 app/sections   the parts of the home page and the case studies
-app/three      the 3D scenes
+app/live       the living pictures
+app/three      3D drawings for projects without a photo
 content        all text
 google         the script that keeps reviews and messages in the Sheet
 preview        builds the public website and the Claude page
+tools          prepares photos, certificates and living pictures
 ```

@@ -51,14 +51,7 @@ export const tone = {
   sun: '#ffb52e',
 };
 
-// Barley comes in all of these. The order gives the diallel its smooth color field.
-export const grains = [
-  tone.husk, tone.straw, tone.gold, tone.amber, tone.brown, tone.night,
-  tone.purple, tone.violet, tone.slate, tone.glaucous, tone.leaf, tone.lime,
-];
-
 export const clamp01 = x => (x < 0 ? 0 : x > 1 ? 1 : x);
-export const ease = x => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 export const smooth = x => { x = clamp01(x); return x * x * (3 - 2 * x); };
 
 /** Small repeatable random generator, so a scene looks the same on every visit. */
@@ -83,11 +76,6 @@ function paint(geometry, shadeOf) {
   }
   geometry.setAttribute('color', new BufferAttribute(c, 3));
   return geometry;
-}
-
-export function tint(geometry, color) {
-  const c = new Color(color);
-  return paint(geometry, () => c);
 }
 
 /** Multiply a geometry's shading by a color, and drop what merging does not need. */
@@ -126,17 +114,6 @@ export function kernelGeometry(around = 14, along = 10) {
   return g;
 }
 
-/** The long bristle on each grain. One unit long, growing from the origin. */
-export function awnGeometry(sides = 3, steps = 4) {
-  const g = new CylinderGeometry(0.12, 1, 1, sides, steps, true);
-  g.translate(0, 0.5, 0);
-  const p = g.attributes.position;
-  for (let i = 0; i < p.count; i++) p.setZ(i, p.getZ(i) + 5 * p.getY(i) * p.getY(i));
-  g.computeVertexNormals();
-  g.deleteAttribute('uv');
-  return paint(g, (x, y) => 0.82 + 0.3 * y);
-}
-
 /** A grass blade: arches from the origin toward +x. */
 export function bladeGeometry(length = 1, width = 0.1, arch = 0.6, droop = 0.5, steps = 9) {
   const pos = [], idx = [];
@@ -167,33 +144,6 @@ export function facing(dir, out, target = new Quaternion()) {
   const z = v2.copy(out).addScaledVector(y, -out.dot(y)).normalize();
   const x = new Vector3().crossVectors(y, z);
   return target.setFromRotationMatrix(m4.makeBasis(x, y, z));
-}
-
-/** A whole small barley spike in one light geometry, one unit tall without its awns. */
-export function spikeGeometry({ nodes = 6, awn = 0.9, grain = 0.38, twoRow = false, around = 5, along = 3 } = {}) {
-  const parts = [];
-  const base = kernelGeometry(around, along);
-  const bristle = awnGeometry(3, 1);
-  for (let i = 0; i < nodes; i++) {
-    const t = i / (nodes - 1);
-    const side = i % 2 ? 0 : Math.PI;
-    for (const k of twoRow ? [0] : [-1, 0, 1]) {
-      const a = side + k * 1.02;
-      const out = new Vector3(Math.cos(a), 0, Math.sin(a));
-      const dir = new Vector3(out.x * 0.42, 1, out.z * 0.42).normalize();
-      const s = grain * (0.75 + 0.4 * Math.sin(Math.PI * (t * 0.8 + 0.15)));
-      const at = new Vector3(0, t * (1 - grain * 0.6), 0).addScaledVector(out, 0.03).addScaledVector(dir, s * 0.45);
-      const q = facing(dir, out);
-      parts.push(base.clone().applyMatrix4(new Matrix4().compose(at, q, new Vector3(s, s, s))));
-      if (awn) {
-        const tip = at.clone().addScaledVector(dir, s * 0.45);
-        const lean = new Vector3(dir.x * 0.7, 1.2, dir.z * 0.7).normalize();
-        const len = awn * (0.75 + 0.35 * t);
-        parts.push(bristle.clone().applyMatrix4(new Matrix4().compose(tip, facing(lean, out), new Vector3(0.0075, len, 0.0075))));
-      }
-    }
-  }
-  return mergeGeometries(parts);
 }
 
 /** Rounded slab with its top at y = 0. */
