@@ -24,7 +24,7 @@ out vec4 info;
 ${GUST}
 float panel(float x, float y) { return textureLod(map, (clamp(at, .004, .996) + vec2(x, y)) * .5, 0.).r; }
 void main() {
-  float d = panel(0., 0.), sway = panel(1., 0.), loose = panel(0., 1.), own = panel(1., 1.) * 6.2832, t = wind.w;
+  float d = panel(0., 0.), sway = panel(1., 0.), loose = panel(0., 1.), own = panel(1., 1.) * 3.1416, t = wind.w;
   float z = 1. / mix(1. / lens.y, 1. / lens.x, d);
   vec2 q = vec2((at.x - .5) * lens.w, .5 - at.y);
   q += (step(.9999, at) - step(at, vec2(.0001))) * vec2(.12, -.12); // the outer edge reaches further than the photo

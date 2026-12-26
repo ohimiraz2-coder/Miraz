@@ -9,21 +9,22 @@ NAME is one of the recipes at the end of this file. Writes to public/media/live:
   NAME-still.webp              the photo as it was taken, for the first second and for calm devices
 How each picture moves is set in app/live/sets.js.
 
-For a new photo: copy the recipe that is most like it, look at depth.png and front.png in the
-folder tools/check, correct the numbers, and add the picture to sets.js. People, hands, stakes
-and buildings must get no wind.
+For a new photo: add a line for it to sets.js, copy the recipe that is most like it, look at
+depth.png and front.png in the folder tools/check and correct the numbers. People, hands, stakes
+and buildings must get no wind. When the wind in sets.js changes, run the tool again.
 
 Needs: pip install numpy pillow opencv-python-headless onnxruntime pymatting
 and Depth Anything V1 large (Apache 2.0) as tools/depth.onnx, from
 https://github.com/fabio-sim/Depth-Anything-ONNX/releases/download/v1.0.0/depth_anything_vitl14.onnx
 """
-import copy, os, sys
+import copy, os, re, sys
 import cv2
 import numpy as np
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "public", "media", "live")
+SETS = os.path.join(HERE, "..", "app", "live", "sets.js")
 CHECK = os.path.join(HERE, "check")
 
 clamp = lambda x, a=0, b=1: np.clip(x, a, b)
@@ -69,6 +70,7 @@ class Shot:
         cv2.imwrite(os.path.join(CHECK, "depth.png"), cv2.applyColorMap((s.d * 255).astype(np.uint8), cv2.COLORMAP_INFERNO))
 
     def z(s, d=None): d = s.d if d is None else d; return 1 / ((1 - d) / s.far + d / s.near)
+    def poly(s, *points): m = np.zeros((s.h, s.w), np.uint8); cv2.fillPoly(m, [np.array(points, np.int32)], 1); return m > 0
     def height(s, horizon, eye, d=None): z = s.z(d); return (horizon + eye / z - s.v) * z  # above the ground
 
     def moment(s, freq=5, deep=1.1, seed=1, d=None):
@@ -78,11 +80,28 @@ class Shot:
         i, j = np.floor(x).astype(int), np.floor(y).astype(int); a, b = smooth(x - i, 0, 1), smooth(y - j, 0, 1)
         return (at(i, j) * (1 - a) + at(i + 1, j) * a) * (1 - b) + (at(i, j + 1) * (1 - a) + at(i + 1, j + 1) * a) * b
 
+    def calm(s, near, sway, own, seen, limit=0.4):
+        """Neighbours move together. Where the wind of sets.js would still pull the photo apart or fold it, it blows less."""
+        line = re.search(rf"^  {s.name}: (.*)$", open(SETS).read(), re.M).group(1); n = lambda k: float(re.search(rf"\b{k}: ([\d.]+)", line).group(1))
+        own = blur(own, 12); sway = blur(sway, 3); half = slice(None, None, 2), slice(None, None, 2)
+        z = s.z(near)[half]; x = (s.u[half] - 0.5) * s.A * z; a = x * 1.4 + z * 0.5; o = own[half] * 3.1416; seen = np.broadcast_to(seen, near.shape)[half]
+        for _ in range(5):
+            worst = np.zeros_like(z)
+            for t in np.arange(0, 42, 0.6): # the same wind as in engine.js
+                g = 0.5 + 0.28 * np.sin(a * 1.7 - t * 1.05 + 0.9 * np.sin(z * 0.7 - t * 0.31)) + 0.22 * np.sin(a * 3.1 - t * 1.73 + x * 1.3)
+                bend = n("sway") * (n("lean") * (g - 0.5) + (0.3 + 0.7 * g) * (0.6 * np.sin(t * 1.55 + o) + 0.3 * np.sin(t * 2.7 + o * 1.9)))
+                worst = np.maximum(worst, np.abs(np.gradient(sway[half] * bend / z * s.h / 2, axis=1)))
+            less = blur(cv2.erode(clamp(limit / np.maximum(worst * seen, 1e-3)).astype(np.float32), oval(9)), 8); sway = sway * cv2.resize(less, (s.w, s.h))
+        return sway, own
+
     def save(s, near, sway, loose, own, photo=None, part="", grow=0):
         grey = lambda x: (clamp(x) * 255 + 0.5).astype(np.uint8)
         near = cv2.dilate(near.astype(np.float32), oval(2 * grow + 1)) if grow else near
+        if sway.max() > 0:
+            cutout = photo is not None and photo.shape[2] == 4; seen = cv2.resize(photo[..., 3].astype(np.float32), (s.w, s.h), interpolation=cv2.INTER_AREA) > 0.05 if cutout else 1
+            sway, own = s.calm(near, sway, own, seen)
         sheet = np.vstack([np.hstack([grey(near), grey(sway)]), np.hstack([grey(loose), grey(own)])])
-        Image.fromarray(sheet).save(os.path.join(OUT, f"{s.name}{part}-map.webp"), quality=88, method=6)
+        Image.fromarray(sheet).save(os.path.join(OUT, f"{s.name}{part}-map.webp"), quality=95, method=6)
         photo = s.im if photo is None else photo
         for end, size in (("", 1080), ("-small", 720)): s.picture(photo, f"{s.name}{part}{end}", size, 82)
 
@@ -111,12 +130,32 @@ def edges(known):
     return dist, by[lab], bx[lab]
 
 
+def lines(im, known):
+    """Hidden places filled along the grain of the photo, so that awns and stems go on in their own direction. Also says how clear the grain is."""
+    grey = cv2.cvtColor(im.astype(np.float32), cv2.COLOR_RGB2GRAY); sure = cv2.erode(known.astype(np.uint8), oval(9)).astype(np.float32); H, W = known.shape
+    gx, gy = cv2.Sobel(grey, cv2.CV_32F, 1, 0), cv2.Sobel(grey, cv2.CV_32F, 0, 1); t = np.dstack([gx * gx, gx * gy, gy * gy]) * sure[..., None]
+    w = blur(sure, 14); a, b, c = np.moveaxis(fill(blur(t, 14) / np.maximum(w, 1e-3)[..., None], clamp(w * 4)), 2, 0)
+    way = (0.5 * np.arctan2(2 * b, a - c)).astype(np.float32); clear = np.sqrt((a - c) ** 2 + 4 * b * b) / (a + c + 1e-6); fx, fy = -np.sin(way), np.cos(way)
+    y, x = np.nonzero(~known); total, weight = np.zeros((len(y), 3), np.float32), np.zeros(len(y), np.float32)
+    for side in (1, -1):
+        px, py, ox, oy = x.astype(np.float32), y.astype(np.float32), fx[y, x] * side, fy[y, x] * side; there = np.zeros(len(y), bool)
+        for step in range(1, 240):
+            i, j = np.clip(np.rint(py), 0, H - 1).astype(int), np.clip(np.rint(px), 0, W - 1).astype(int); u, v = fx[i, j], fy[i, j]; turn = np.where(u * ox + v * oy < 0, -1, 1).astype(np.float32); u, v = u * turn, v * turn
+            px, py, ox, oy = np.where(there, px, px + u), np.where(there, py, py + v), u, v; inside = (px >= 0) & (py >= 0) & (px <= W - 1) & (py <= H - 1)
+            now = ~there & inside; now[now] = sure[np.rint(py[now]).astype(int), np.rint(px[now]).astype(int)] > 0
+            if now.any(): total[now] += cv2.remap(im.astype(np.float32), px[now][None], py[now][None], cv2.INTER_LINEAR)[0] / step; weight[now] += 1 / step; there |= now
+            if there.all(): break
+    out = im.astype(np.float32).copy(); out[y, x] = total / np.maximum(weight, 1e-6)[:, None]; seen = np.ones((H, W), np.float32); seen[y, x] = weight > 0
+    return out, clear * blur(seen, 2)
+
+
 def behind(im, known, soft):
-    """What was hidden: the surroundings, folded over their edge."""
+    """What was hidden: the grain goes on where there is one, or else the surroundings are folded over their edge."""
     dist, by, bx = edges(known); H, W = known.shape; Y, X = np.mgrid[0:H, 0:W]
     y, x = np.clip(2 * by - Y, 0, H - 1), np.clip(2 * bx - X, 0, W - 1); ok = known[y, x]
     out = np.where(ok[..., None], im[y, x], soft); k = clamp((dist - 14) / 40)[..., None]; out = out * (1 - k) + blur(out, 2.2) * k
-    k = (blur(~ok & ~known, 4) * ~known)[..., None]; return np.where(known[..., None], im, out * (1 - k) + soft * k)
+    k = (blur(~ok & ~known, 4) * ~known)[..., None]; out = out * (1 - k) + soft * k
+    grain, clear = lines(im, known); k = smooth(clear, 0.25, 0.5)[..., None]; return np.where(known[..., None], im, out * (1 - k) + grain * k)
 
 
 def cut(s, core, inner=3, outer=5, spread=5):
@@ -150,8 +189,9 @@ def largest(m, least=0, count=1):
 
 def field(name, photo, horizon, eye, top, seed):
     """A whole field in the wind, in one piece."""
-    s = Shot(name, photo); sway = smooth(s.height(horizon, eye), 0, 0.45) * smooth(s.v, *top) * (0.45 + 0.55 * smooth(s.d, 0.1, 0.42))
-    s.save(s.d, sway, 0.12 * sway, s.moment(4.5, 1.3, seed), grow=1); s.still()
+    s = Shot(name, photo); d = blur(s.d, 14) # one soft slope: single plants must not pull at each other
+    sway = blur(smooth(s.height(horizon, eye, d), 0, 0.45), 8) * smooth(s.v, *top) * (0.45 + 0.55 * smooth(d, 0.1, 0.42))
+    s.save(d, sway, 0.12 * sway, s.moment(4.5, 1.3, seed, d)); s.still()
 
 def ripen(photo): field("ripen", photo, 0.43, 1.05, (0.435, 0.485), 8)
 def early(photo): field("early", photo, 0.335, 1.15, (0.345, 0.395), 9)
@@ -164,18 +204,24 @@ def prepare(photo):
     hand = largest(cv2.morphologyEx(((d > 0.5) & (cv2.dilate(thin.astype(np.uint8), oval(5)) == 0)).astype(np.uint8), cv2.MORPH_OPEN, oval(15)), 6000, 0).astype(np.uint8)
     shut = cv2.erode(cv2.morphologyEx(np.pad(hand, 60, mode="edge"), cv2.MORPH_CLOSE, oval(51))[60:-60, 60:-60], oval(3, 13))
     hand = (hand > 0) | ((shut > 0) & (cv2.dilate(thin.astype(np.uint8), oval(9)) > 0) & (s.u < 0.8)); hand = cv2.morphologyEx(hand.astype(np.uint8), cv2.MORPH_OPEN, oval(21)) > 0
-    spike, rest, d1, d2 = cut(s, thin, 2, 4)
+    spike, rest, d1, d2 = cut(s, thin, 2, 4); size = rest.shape[1::-1]; under = cv2.dilate(thin.astype(np.uint8), oval(13)) > 0
+    finger = s.poly((322, 405), (341, 402), (356, 399), (385, 393), (396, 391), (396, 425), (322, 425)) # it goes on behind the spike
+    skin = fill(rest.astype(np.float32), (cv2.resize((hand & ~under).astype(np.float32), size) > 0.9).astype(np.float32)); k = blur(cv2.resize((finger & under).astype(np.float32), size), 1.2)[..., None]
+    rest = rest * (1 - k) + skin * k; hand |= finger; air = under & ~hand & (s.v < 0.48); green = fill(rest.astype(np.float32), (cv2.resize((~hand & ~under).astype(np.float32), size) > 0.9).astype(np.float32))
+    k = blur(cv2.resize(air.astype(np.float32), size), 1.2)[..., None]; rest = rest * (1 - k) + green * k
     b = copy.copy(s); b.im = rest.astype(np.float32); b.H, b.W = rest.shape[:2]; b.d = np.where(hand, np.maximum(d2, 0.55), d2).astype(np.float32)
     palm, rest, d3, d4 = cut(b, hand, 3, 4); d4 = blur(d4, 15) * 0.62
     s.save(d4, smooth(-s.v, -1, -0.35) * 0.9 + 0.1, nil + 0.04, s.moment(3, 1.1, 3, d4), rest, grow=1)
     s.save(d3, nil, nil, nil, palm, "-mid")
-    s.save(d1, clamp((1.02 - s.v) / 0.62) ** 1.4 * 0.55, nil, np.where(s.u < 0.5, 0.2, np.where(s.u < 0.8, 0.55, 0.9)), spike, "-front"); s.still()
+    s.save(d1, clamp((1.02 - s.v) / 0.62) ** 1.4 * 0.24, nil, np.where(s.u < 0.5, 0.2, np.where(s.u < 0.8, 0.55, 0.9)), spike, "-front"); s.still()
 
 def cross(photo):
     s = Shot("cross", photo, far=5); lift = lambda foot, p: clamp((foot - s.v) / foot) ** p
-    front, back, df, db = cut(s, blur(s.d, 1.2) > np.where(s.u > 0.86, 0.66, 0.5))
-    s.save(db, 0.25 + 0.75 * lift(1, 0.8), 0 * s.v + 0.05, s.moment(3, 1, 2, db), back, grow=1)
-    s.save(df, lift(1.02, 1.25), 0.12 * lift(1, 1.5), s.moment(4.5, 0.6, 5, np.full_like(s.d, 0.7)), front, "-front"); s.still()
+    gap = s.poly((393, 345), (391, 372), (388, 402), (384, 450), (381, 500), (378, 550), (376, 578), (383, 558), (393, 518), (398, 500), (404, 468), (407, 440), (409, 400), (411, 345)) \
+        | s.poly((412, 480), (410, 500), (408, 520), (406, 540), (430, 540), (430, 480)) # the awns between the stem and the leaf are far behind them
+    front, back, df, db = cut(s, (blur(s.d, 1.2) > np.where(s.u > 0.86, 0.66, 0.5)) & ~gap)
+    db = blur(db, 10); s.save(db, 0.2 + 0.5 * lift(1, 0.8), 0 * s.v + 0.05, s.moment(3, 1, 2, db), back)
+    s.save(df, 0.6 * lift(1.02, 1.25), 0.12 * lift(1, 1.5), s.moment(4.5, 0.6, 5, np.full_like(s.d, 0.7)), front, "-front"); s.still()
 
 def trial(photo):
     s = Shot("trial", photo, mix=0.35); d = blur(s.d, 0.7); nil = np.zeros_like(s.d)
@@ -184,20 +230,19 @@ def trial(photo):
     bags = ((s.hsv[..., 1] < 0.2) & (s.hsv[..., 2] > 0.6) & (s.v > 0.305) & (s.v < 0.69) & (np.abs(s.u - 0.53) > 0.075)).astype(np.float32)
     bags = clamp(blur(cv2.dilate(cv2.morphologyEx(bags, cv2.MORPH_OPEN, oval(3)), oval(11)), 5) * 1.2)
     green = clamp(blur((s.small[..., 1] - s.small[..., 0] * 0.96) * 5, 9)); sway = smooth(s.height(0.27, 0.95, db), 0.06, 0.6) * smooth(s.v, 0.285, 0.33) * (0.2 + 0.8 * green)
-    s.save(db, sway, 0.1 * sway + 0.8 * bags, s.moment(5, 1, 7, db), back, grow=1); s.save(df, nil, nil, nil + 0.3, front, "-front"); s.still()
+    db = blur(db, 7); s.save(db, blur(sway, 6), 0.1 * sway + 0.8 * bags, s.moment(5, 1, 7, db), back); s.save(df, nil, nil, nil + 0.3, front, "-front"); s.still()
 
 def protect(photo):
     s = Shot("protect", photo, mix=0.35); d = blur(s.d, 0.7); X, Y = s.u * s.w, s.v * s.h; nil = np.zeros_like(s.d)
-    def poly(*p): m = np.zeros((s.h, s.w), np.uint8); cv2.fillPoly(m, [np.array(p, np.int32)], 1); return m > 0
-    near = poly((255, 640), (270, 575), (284, 556), (300, 556), (345, 630), (340, 655), (306, 650), (306, 864), (248, 864)) & ((d > 0.8) | ((d > 0.5) & (Y < 640) & (X > 276)))
-    stakes = near | poly((179, 490), (191, 490), (190, 640), (187, 700), (178, 700), (180, 590)) | poly((169, 549), (190, 556), (190, 577), (168, 568)) \
-        | poly((148, 476), (156, 478), (152, 600), (140, 726), (132, 726), (143, 590)) | poly((140, 504), (150, 508), (150, 522), (140, 516)) | poly((-5, 540), (6, 548), (30, 680), (68, 864), (-5, 864))
+    near = s.poly((255, 640), (270, 575), (284, 556), (300, 556), (345, 630), (340, 655), (306, 650), (306, 864), (248, 864)) & ((d > 0.8) | ((d > 0.5) & (Y < 640) & (X > 276)))
+    stakes = near | s.poly((179, 490), (191, 490), (190, 640), (187, 700), (178, 700), (180, 590)) | s.poly((169, 549), (190, 556), (190, 577), (168, 568)) \
+        | s.poly((148, 476), (156, 478), (152, 600), (140, 726), (132, 726), (143, 590)) | s.poly((140, 504), (150, 508), (150, 522), (140, 516)) | s.poly((-5, 540), (6, 548), (30, 680), (68, 864), (-5, 864))
     front, back, df, db = cut(s, stakes, 2, 3, 4)
     bags = ((s.hsv[..., 1] < 0.22) & (s.hsv[..., 2] > 0.62) & (s.v > 0.455) & (s.v < 0.62) & (X > 95)).astype(np.float32)
     bags = clamp(blur(cv2.dilate(cv2.morphologyEx(bags, cv2.MORPH_OPEN, oval(3)), oval(9)), 4) * 1.2)
     green = clamp(blur((s.small[..., 1] - s.small[..., 0] * 0.96) * 5, 9)); sway = smooth(s.height(0.418, 0.95, db), 0.1, 0.62) * smooth(s.v, 0.425, 0.47) * smooth(X, 95, 190) * (0.25 + 0.75 * green)
-    s.save(db, sway, 0.1 * sway + 0.9 * bags, s.moment(5, 1, 4, db), back, grow=1)
-    hang = blur(poly((286, 560), (300, 560), (350, 640), (345, 660), (292, 640)) * smooth(Y, 572, 640), 5); s.save(df, nil, hang * 0.8, nil + 0.3, front, "-front"); s.still()
+    db = blur(db, 7); s.save(db, blur(sway, 6), 0.1 * sway + 0.9 * bags, s.moment(5, 1, 4, db), back)
+    hang = blur(s.poly((286, 560), (300, 560), (350, 640), (345, 660), (292, 640)) * smooth(Y, 572, 640), 5); s.save(df, nil, hang * 0.8, nil + 0.3, front, "-front"); s.still()
 
 def harvest(photo):
     s = Shot("harvest", photo, far=5, mix=0.4); d = blur(s.d, 0.8); g = (s.u < 0.12) & (s.v > 0.45) & (s.v < 0.98); a, b = np.polyfit(s.v[g], d[g], 1)
