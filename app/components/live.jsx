@@ -168,7 +168,8 @@ export function CardScene({ name }) {
       asked = true;
       (photo ? import('~/live/cards.js') : import('~/three/diorama.js')).then(({ show }) => {
         if (gone) return;
-        handle = show(canvas.current, name, { media, onReady: () => !gone && setLive(true) });
+        const wide = box.current.clientWidth * Math.min(devicePixelRatio || 1, 1.5) > 760; // the large card needs the large photo
+        handle = show(canvas.current, name, { media, small: !wide, onReady: () => !gone && setLive(true) });
         size();
         handle.visible = seen;
       }).catch(() => {});

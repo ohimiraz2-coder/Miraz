@@ -365,6 +365,8 @@ figcaption { margin-top: 12px; }
 @media (min-width: 1020px) {
   .hero { grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr); gap: clamp(24px, 3vw, 56px); min-height: min(calc(100svh - var(--bar)), 860px); padding-block: 28px 44px; }
   .hero .stage { aspect-ratio: auto; height: clamp(460px, calc(100svh - var(--bar) - 76px), 760px); max-height: none; }
+  .tale { padding-top: 72px; gap: 0; }
+  .tale-text { min-height: 5.1em; }
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .grid[data-all='true'] li:first-child { grid-column: span 2; grid-row: span 2; }
   .grid[data-all='true'] li:first-child .stage { flex: 1 1 auto; aspect-ratio: auto; }

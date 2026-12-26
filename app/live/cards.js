@@ -6,9 +6,9 @@ import { filesOf, sets } from './sets.js';
 let shared = null;
 
 /** Paints a living picture on a 2D canvas. Returns a handle. */
-export function show(canvas, name, { media, onReady } = {}) {
+export function show(canvas, name, { media, small = true, onReady } = {}) {
   shared ??= create();
-  return shared.add(canvas, name, media, onReady);
+  return shared.add(canvas, name, media, small, onReady);
 }
 
 function create() {
@@ -39,10 +39,10 @@ function create() {
   const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); } };
 
   return {
-    add(canvas, name, media, onReady) {
+    add(canvas, name, media, small, onReady) {
       const it = { canvas, name, onReady, ctx: canvas.getContext('2d'), art: null, age: 0, lift: 0, visible: false, near: false, ready: false };
       items.add(it);
-      engine.load(name, filesOf(name, true).map(media)).then(art => { it.art = art; if (it.visible) wake(); }, () => {});
+      engine.load(name, filesOf(name, small).map(media)).then(art => { it.art = art; if (it.visible) wake(); }, () => {});
       return {
         set visible(v) { it.visible = v; if (v) wake(); },
         set near(v) { it.near = v; },
