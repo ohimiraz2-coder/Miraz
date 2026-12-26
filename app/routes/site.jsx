@@ -24,6 +24,6 @@ export default function Site({ loaderData }) {
     const now = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     themer.submit({ theme: now === 'dark' ? 'light' : 'dark' }, { method: 'post', action: '/api/theme' });
   };
-  const value = { Link: PageLink, media: p => `/${p}`, useSender, theme, toggleTheme, reviews: [...(loaderData?.reviews ?? []), ...content.reviews.items], counts: true };
+  const value = { Link: PageLink, media: p => `/${p}`, useSender, theme, toggleTheme, reviews: [...content.reviews.items, ...[...(loaderData?.reviews ?? [])].reverse()], counts: true };
   return <Platform.Provider value={value}><ViewerProvider><Page home={pathname === '/'}><Outlet /></Page></ViewerProvider></Platform.Provider>;
 }

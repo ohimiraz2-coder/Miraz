@@ -18,7 +18,7 @@ A full stack portfolio. The pages, the 3D scenes, the forms and the script that 
 
 Open the Sheet **Website reviews and messages** in your Google Drive.
 
-* **Reviews**: every review shows on the website at once, newest first. Tick **Hide** in its row to take it off, and untick it to bring it back. You can also correct a typing mistake, or add a review by hand in a new row.
+* **Reviews**: every review shows on the website at once, numbered in the order of the rows. Each one is short at first and opens with **See more**. The first 15 are listed, and a button shows the rest. Tick **Hide** in a row to take that review off, and untick it to bring it back. On a computer you can drag a row up to move that review up. You can also correct a typing mistake, or add a review by hand in a new row.
 * **Messages**: everything sent through the contact form.
 * You get an email for every new entry. Press **Reply** to answer the person.
 

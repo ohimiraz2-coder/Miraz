@@ -13,11 +13,11 @@ async function ask(options, seconds) {
 const text = v => (typeof v === 'string' ? v : '');
 const tidy = r => ({ id: text(r?.id), name: text(r?.name), relation: text(r?.relation), work: text(r?.work), review: text(r?.review) });
 
-/** Every review that is not hidden in the Sheet, newest first. */
+/** Every review that is not hidden, in the order of the rows in the Sheet. */
 export async function load() {
   const { reviews } = await ask({}, 20);
   if (!Array.isArray(reviews)) throw new Error('No list');
-  return reviews.map(tidy).filter(r => r.name && r.review);
+  return reviews.map(tidy).filter(r => r.name && r.review).reverse(); // the script answers with the last row first
 }
 
 /** Hands in one form. Sent as plain text, so the browser needs only one request. */

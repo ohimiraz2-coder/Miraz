@@ -87,10 +87,10 @@ const toggleTheme = () => {
 function useReviews() {
   const [list, setList] = useState(null), [mine, setMine] = useState([]);
   useEffect(() => (saves ? whenIdle(() => load().then(setList, () => {})) : undefined), []);
-  const addReview = useCallback(r => setMine(m => [r, ...m.filter(x => x.id !== r.id)]), []);
+  const addReview = useCallback(r => setMine(m => [...m.filter(x => x.id !== r.id), r]), []);
   const reviews = useMemo(() => {
     const known = list ?? content.reviews.items;
-    return [...mine.filter(r => !known.some(x => x.id === r.id)), ...known];
+    return [...known, ...mine.filter(r => !known.some(x => x.id === r.id))]; // a new one joins at the end
   }, [list, mine]);
   return { reviews, addReview };
 }

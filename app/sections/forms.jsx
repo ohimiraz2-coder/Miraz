@@ -1,8 +1,10 @@
 import { useEffect, useId, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import content, { person } from '~/lib/content.js';
 import { checks, countWords, read } from '~/lib/forms.js';
 import { Go, usePlatform } from '~/lib/platform.jsx';
 import { CopyEmail } from '~/components/bits.jsx';
+import { ReviewList } from '~/components/reviews.jsx';
 
 function Field({ name, label, hint, error, as: Tag = 'input', children, extra, ...rest }) {
   const id = useId();
@@ -85,32 +87,28 @@ function Done({ f, title, text, children }) {
 
 export function Reviews() {
   const { reviews: list, instant } = usePlatform(), f = useForm('review'), r = content.reviews;
-  const [words, setWords] = useState(0), quotes = useRef(null);
-  const mine = f.sent?.review?.id;
-  const toMine = () => { const li = quotes.current?.querySelector('[data-mine]'); li?.scrollIntoView({ block: 'center' }); li?.focus({ preventScroll: true }); };
+  const [words, setWords] = useState(0), [all, setAll] = useState(false), quotes = useRef(null);
+  const mine = f.sent?.review?.id, number = mine ? list.findIndex(q => q.id === mine) + 1 : 0;
+  const toMine = () => {
+    flushSync(() => setAll(true));
+    const li = quotes.current?.querySelector('[data-mine]');
+    li?.scrollIntoView({ block: 'center' });
+    li?.focus({ preventScroll: true });
+  };
   return (
     <section className="band tinted" id="reviews" aria-labelledby="reviews-title">
-      <div className="wrap reviews" data-many={list.length > 3}>
+      <div className="wrap reviews">
         <div>
           <div className="head">
             <h2 id="reviews-title">{list.length ? r.title : r.askTitle}</h2>
             {list.length > 1 && <a className="textlink to-form" href="#write-review" onClick={e => { e.preventDefault(); document.getElementById('write-review').scrollIntoView(); }}>Write a review</a>}
           </div>
-          {list.length ? (
-            <ul className="quotes" ref={quotes}>
-              {list.map((q, i) => (
-                <li key={q.id || `${q.name} ${i}`} data-mine={mine && q.id === mine ? true : undefined} tabIndex={mine && q.id === mine ? -1 : undefined}>
-                  <blockquote><p>{q.review}</p></blockquote>
-                  <p className="by"><b>{q.name}</b><span>{[q.work, q.relation].filter(Boolean).join('. ')}</span></p>
-                </li>
-              ))}
-            </ul>
-          ) : <p className="lede">{r.text}</p>}
+          {list.length ? <ReviewList list={list} mine={mine} all={all} setAll={setAll} listRef={quotes} /> : <p className="lede">{r.text}</p>}
         </div>
         <div className="panel" id="write-review">
           {f.sent && (
-            <Done f={f} title="Thank you" text={instant ? 'Your review is on this page now.' : 'Your review is waiting for approval. It appears here once I have read it.'}>
-              {mine && <button type="button" className="button plain" onClick={toMine}>See your review</button>}
+            <Done f={f} title="Thank you" text={number ? `Your review is number ${number} on this page.` : instant ? 'Your review is saved.' : 'Your review is waiting for approval. It appears here once I have read it.'}>
+              {number > 0 && <button type="button" className="button plain" onClick={toMine}>See your review</button>}
             </Done>
           )}
           <div hidden={Boolean(f.sent)}>
