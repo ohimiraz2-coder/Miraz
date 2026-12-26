@@ -1,6 +1,7 @@
 {
   "updated": "2026-12-26",
   "visitors": { "counter": "miraz-ibn-amin/visitors", "since": "2026-12-26", "before": 0 },
+  "store": "https://script.google.com/macros/s/AKfycbwHaIHteZ1MpQYBCRDNwZ-CaeFl_JHCVpPJOZNp_mqmf1uGh4bXBkZtn_07P2xjwxWx/exec",
   "person": {
     "name": "Miraz Ibn Amin",
     "headline": "Plant breeding researcher working on barley for hotter, drier seasons",
@@ -1045,7 +1046,9 @@
     ],
     "minWords": 20,
     "maxWords": 200,
-    "items": [],
+    "items": [
+      {"id": "5639c5d3", "name": "Mirza Asfaqur Rahman", "relation": "Friend", "work": "M.S. Fellow, Dept. of Animal Production and Management, Sher-e-Bangla Agricultural University", "review": "I have known Miraz since childhood, and I trust him completely. He is honest and hard working, and when he starts something he sees it through. Now he studies barley so that farmers in Bangladesh can keep growing food as the seasons get hotter, and I am proud of him for that. He is also kind, and quick to help when someone needs him. Any research team would be lucky to have him."}
+    ],
     "askTitle": "Have we worked together?"
   }
 }

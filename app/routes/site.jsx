@@ -2,6 +2,7 @@
 import { Link, Outlet, useActionData, useFetcher, useLocation, useRouteLoaderData } from 'react-router';
 import { Page } from '~/components/frame.jsx';
 import { ViewerProvider } from '~/components/viewer.jsx';
+import content from '~/lib/content.js';
 import { Platform } from '~/lib/platform.jsx';
 import { publicReviews } from '~/server/store.js';
 
@@ -23,6 +24,6 @@ export default function Site({ loaderData }) {
     const now = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     themer.submit({ theme: now === 'dark' ? 'light' : 'dark' }, { method: 'post', action: '/api/theme' });
   };
-  const value = { Link: PageLink, media: p => `/${p}`, useSender, theme, toggleTheme, reviews: loaderData?.reviews ?? [], counts: true };
+  const value = { Link: PageLink, media: p => `/${p}`, useSender, theme, toggleTheme, reviews: [...(loaderData?.reviews ?? []), ...content.reviews.items], counts: true };
   return <Platform.Provider value={value}><ViewerProvider><Page home={pathname === '/'}><Outlet /></Page></ViewerProvider></Platform.Provider>;
 }

@@ -75,27 +75,31 @@ function ByEmail({ sent, again }) {
   );
 }
 
-function Done({ f, title, text }) {
+function Done({ f, title, text, children }) {
   return (
     <div className="done" ref={f.done} tabIndex={-1} role="status">
-      {f.sent.byEmail ? <ByEmail sent={f.sent} again={f.reset} /> : <><h3>{title}</h3><p>{text}</p></>}
+      {f.sent.byEmail ? <ByEmail sent={f.sent} again={f.reset} /> : <><h3>{title}</h3><p>{text}</p>{children}</>}
     </div>
   );
 }
 
 export function Reviews() {
-  const { reviews = [] } = usePlatform(), f = useForm('review'), r = content.reviews;
-  const [words, setWords] = useState(0);
-  const list = [...reviews, ...r.items];
+  const { reviews: list, instant } = usePlatform(), f = useForm('review'), r = content.reviews;
+  const [words, setWords] = useState(0), quotes = useRef(null);
+  const mine = f.sent?.review?.id;
+  const toMine = () => { const li = quotes.current?.querySelector('[data-mine]'); li?.scrollIntoView({ block: 'center' }); li?.focus({ preventScroll: true }); };
   return (
     <section className="band tinted" id="reviews" aria-labelledby="reviews-title">
-      <div className="wrap reviews">
+      <div className="wrap reviews" data-many={list.length > 3}>
         <div>
-          <h2 id="reviews-title">{list.length ? r.title : r.askTitle}</h2>
+          <div className="head">
+            <h2 id="reviews-title">{list.length ? r.title : r.askTitle}</h2>
+            {list.length > 1 && <a className="textlink to-form" href="#write-review" onClick={e => { e.preventDefault(); document.getElementById('write-review').scrollIntoView(); }}>Write a review</a>}
+          </div>
           {list.length ? (
-            <ul className="quotes">
-              {list.map(q => (
-                <li key={q.id ?? q.name}>
+            <ul className="quotes" ref={quotes}>
+              {list.map((q, i) => (
+                <li key={q.id || `${q.name} ${i}`} data-mine={mine && q.id === mine ? true : undefined} tabIndex={mine && q.id === mine ? -1 : undefined}>
                   <blockquote><p>{q.review}</p></blockquote>
                   <p className="by"><b>{q.name}</b><span>{[q.work, q.relation].filter(Boolean).join('. ')}</span></p>
                 </li>
@@ -104,10 +108,14 @@ export function Reviews() {
           ) : <p className="lede">{r.text}</p>}
         </div>
         <div className="panel" id="write-review">
-          {f.sent && <Done f={f} title="Thank you" text="Your review is waiting for approval. It appears here once I have read it." />}
+          {f.sent && (
+            <Done f={f} title="Thank you" text={instant ? 'Your review is on this page now.' : 'Your review is waiting for approval. It appears here once I have read it.'}>
+              {mine && <button type="button" className="button plain" onClick={toMine}>See your review</button>}
+            </Done>
+          )}
           <div hidden={Boolean(f.sent)}>
               <h3>Write a review</h3>
-              <p>{list.length ? r.text : `Use ${r.minWords} to ${r.maxWords} words.`} I read each one before it appears here.</p>
+              <p>{list.length ? r.text : `Use ${r.minWords} to ${r.maxWords} words.`} {instant ? 'It appears here right away.' : 'I read each one before it appears here.'}</p>
               <Shell f={f} kind="review" label="Send review" busyLabel="Sending">
                 <Field name="name" label="Your name" autoComplete="name" maxLength={120} error={f.errors.name} />
                 <Choice name="relation" label="How we know each other" ask="Choose one" options={r.relations} error={f.errors.relation} />

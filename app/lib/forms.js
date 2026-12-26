@@ -2,6 +2,7 @@
 import content from './content.js';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const LINK = /https?:\/\/|www\./i;
 const { minWords, maxWords, relations } = content.reviews;
 
 export const countWords = text => (String(text).match(/[\p{L}\p{N}][\p{L}\p{N}\p{M}'’.\-]*/gu) ?? []).length;
@@ -25,11 +26,14 @@ export function checkReview(d) {
   const errors = {};
   person(d, errors, 'Write your email address. It is not shown on the site.');
   if (!relations.includes(d.relation)) errors.relation = 'Choose how we know each other.';
+  if (LINK.test(d.name)) errors.name = 'Leave out web links.';
   if ((d.work ?? '').length > 160) errors.work = 'Use 160 characters or fewer.';
+  else if (LINK.test(d.work)) errors.work = 'Leave out web links.';
   const n = countWords(d.review ?? '');
   if (n < minWords) errors.review = `Write at least ${minWords} words. You have ${n}.`;
   else if (n > maxWords) errors.review = `Keep it to ${maxWords} words. You have ${n}.`;
   else if (d.review.length > 3000) errors.review = 'Use 3,000 characters or fewer.';
+  else if (LINK.test(d.review)) errors.review = 'Leave out web links.';
   if (d.consent !== 'yes') errors.consent = 'Tick this box so your review can be shown.';
   return errors;
 }

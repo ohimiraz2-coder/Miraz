@@ -1,14 +1,21 @@
-// The same pages without a server: one document, plain #links, and forms
-// that hand the finished text to the visitor's own email app.
-import { useCallback, useEffect, useState } from 'react';
+// The same pages without a server: one document and plain #links.
+// On the public website the forms save through a small Google script, and every
+// review shows by itself. On the Claude page, or when the script does not answer,
+// the finished text goes to the visitor's own email app instead.
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Page } from '~/components/frame.jsx';
 import { ViewerProvider, useViewer } from '~/components/viewer.jsx';
-import { person, project } from '~/lib/content.js';
+import content, { person, project } from '~/lib/content.js';
 import { read } from '~/lib/forms.js';
-import { Platform } from '~/lib/platform.jsx';
+import { whenIdle } from '~/lib/hooks.js';
+import { Platform, usePlatform } from '~/lib/platform.jsx';
 import { HomePage } from '~/sections/home.jsx';
 import { CaseStudy } from '~/sections/work.jsx';
+import { load, send } from './store.js';
+
+// __SITE__ is true for the public website
+const saves = __SITE__ && Boolean(content.store);
 
 const toHash = to => (to === '/' ? '#top' : to.startsWith('/work/') ? `#${to.slice(6)}` : to.replace(/^\//, ''));
 const Link = ({ to, ...rest }) => <a href={toHash(to)} {...rest} />;
@@ -22,13 +29,23 @@ function compose(kind, d) {
 }
 
 function useSender(kind) {
-  const [result, setResult] = useState(null);
-  const onSubmit = useCallback(e => {
+  const { addReview } = usePlatform();
+  const [result, setResult] = useState(null), [busy, setBusy] = useState(false);
+  const onSubmit = useCallback(async e => {
     e.preventDefault();
     const d = read(new FormData(e.currentTarget));
-    if (!d.website) setResult({ ok: true, byEmail: true, ...compose(kind, d) });
-  }, [kind]);
-  return { Form: 'form', busy: false, result, onSubmit, reset: () => setResult(null) };
+    if (d.website) return; // only robots fill the hidden field
+    const byEmail = { ok: true, byEmail: true, ...compose(kind, d) };
+    if (!saves) return setResult(byEmail);
+    setBusy(true);
+    try {
+      const answer = await send(d);
+      if (answer.review) addReview(answer.review);
+      setResult(answer);
+    } catch { setResult(byEmail); }
+    setBusy(false);
+  }, [kind, addReview]);
+  return { Form: 'form', busy, result, onSubmit, reset: () => setResult(null) };
 }
 
 const pages = [1, 2, 3].map(n => ({ src: `media/cv/page-${n}.webp`, title: `CV of ${person.name}`, line: `Page ${n} of 3` }));
@@ -54,11 +71,23 @@ const toggleTheme = () => {
   root.dataset.theme = now === 'dark' ? 'light' : 'dark';
 };
 
-// __SITE__ is true for the public website, where a plain download link works
-const value = { Link, media: p => p, useSender, toggleTheme, reviews: [], counts: __SITE__, CvLink: __SITE__ ? undefined : CvLink };
+/** Starts with the reviews known when the page was built, then asks for the current list. */
+function useReviews() {
+  const [list, setList] = useState(null), [mine, setMine] = useState([]);
+  useEffect(() => (saves ? whenIdle(() => load().then(setList, () => {})) : undefined), []);
+  const addReview = useCallback(r => setMine(m => [r, ...m.filter(x => x.id !== r.id)]), []);
+  const reviews = useMemo(() => {
+    const known = list ?? content.reviews.items;
+    return [...mine.filter(r => !known.some(x => x.id === r.id)), ...known];
+  }, [list, mine]);
+  return { reviews, addReview };
+}
+
+const fixed = { Link, media: p => p, useSender, toggleTheme, counts: __SITE__, instant: saves, CvLink: __SITE__ ? undefined : CvLink };
 
 export function App() {
-  const [slug, setSlug] = useState(null);
+  const [slug, setSlug] = useState(null), { reviews, addReview } = useReviews();
+  const value = useMemo(() => ({ ...fixed, reviews, addReview }), [reviews, addReview]);
   useEffect(() => {
     let first = true;
     const go = () => {
