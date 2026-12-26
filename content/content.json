@@ -1048,7 +1048,8 @@
     "minWords": 20,
     "maxWords": 200,
     "items": [
-      {"id": "5639c5d3", "name": "Mirza Asfaqur Rahman", "relation": "Friend", "work": "M.S. Fellow, Dept. of Animal Production and Management, Sher-e-Bangla Agricultural University", "review": "I have known Miraz since childhood, and I trust him completely. He is honest and hard working, and when he starts something he sees it through. Now he studies barley so that farmers in Bangladesh can keep growing food as the seasons get hotter, and I am proud of him for that. He is also kind, and quick to help when someone needs him. Any research team would be lucky to have him."}
+      {"id": "5639c5d3", "name": "Mirza Asfaqur Rahman", "relation": "Friend", "work": "M.S. Fellow, Dept. of Animal Production and Management, Sher-e-Bangla Agricultural University", "review": "I have known Miraz since childhood, and I trust him completely. He is honest and hard working, and when he starts something he sees it through. Now he studies barley so that farmers in Bangladesh can keep growing food as the seasons get hotter, and I am proud of him for that. He is also kind, and quick to help when someone needs him. Any research team would be lucky to have him."},
+      {"id": "54f9167b", "name": "Mahir Ibne Mahfuz", "relation": "Mentor and coauthor", "work": "Research Associate, Bangladesh Maritime University", "review": "I have known Miraz as his mentor, his colleague and his coauthor. We worked together at Mission Green Bangladesh and on my plastic pollution project, and we have written papers on subjects as far apart as urban farming in coastal Ghana and Miyawaki forests in Bangladesh. I come from law and he comes from plant breeding, yet he never treats a new field as someone else's job. He reads, asks good questions and sees the work through to the end. I would happily recommend him to any research team."}
     ],
     "askTitle": "Have we worked together?"
   }
