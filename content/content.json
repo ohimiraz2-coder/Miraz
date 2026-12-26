@@ -1025,6 +1025,7 @@
   "contact": {
     "title": "Work with me",
     "text": "Tell me about a PhD position, a research idea or an event. If you prefer email, my address is below.",
+    "reviewHint": "Would you like to write a review instead?",
     "types": [
       "PhD position",
       "Research collaboration",

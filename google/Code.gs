@@ -5,18 +5,19 @@
  * and gives the reviews back to the website. It can only touch this one Sheet.
  *
  * To take a review off the website, tick "Hide" in its row in the tab "Reviews".
+ * The columns are found by their names in the first row, so please keep those names.
  *
  * @OnlyCurrentDoc
  */
 
 const WEBSITE = 'https://ohimiraz2-coder.github.io/Miraz/';
 const TABS = {
-  Reviews: { Date: 130, Name: 180, 'How we know each other': 170, 'Role and organization': 260, Review: 560, Email: 220, Hide: 60, Id: 90 },
-  Messages: { Date: 130, Name: 180, Email: 220, About: 180, Message: 620 },
+  Reviews: { Hide: 60, Date: 160, Name: 180, 'How we know each other': 170, 'Role and organization': 260, Review: 560, Email: 220, Id: 90 },
+  Messages: { Date: 160, Name: 180, Email: 220, About: 180, Message: 620 },
 };
 const MIN_WORDS = 20, MAX_WORDS = 200, MAX_IN_TEN_MINUTES = 30;
 
-/** Run this once by hand. It makes the two tabs. */
+/** Run this by hand. It makes the two tabs, or puts their columns in order. Nothing that is already there gets lost. */
 function setup() {
   const book = SpreadsheetApp.getActive();
   book.setSpreadsheetTimeZone('Asia/Dhaka');
@@ -27,8 +28,13 @@ function setup() {
       tab = i === 0 && first.getLastRow() === 0 ? first.setName(name) : book.insertSheet(name, i);
     }
     const columns = Object.keys(TABS[name]);
-    tab.getRange(1, 1, 1, columns.length).setValues([columns]).setFontWeight('bold').setBackground('#eef1fe');
-    columns.forEach((c, n) => tab.setColumnWidth(n + 1, TABS[name][c]));
+    columns.forEach((c, n) => {
+      const at = names_(tab).indexOf(c);
+      if (at === -1) { if (names_(tab).length > n) tab.insertColumnBefore(n + 1); tab.getRange(1, n + 1).setValue(c); }
+      else if (at !== n) tab.moveColumns(tab.getRange(1, at + 1), n + 1);
+      tab.setColumnWidth(n + 1, TABS[name][c]);
+    });
+    tab.getRange(1, 1, 1, columns.length).setFontWeight('bold').setBackground('#eef1fe');
     tab.getRange(1, 1, tab.getMaxRows(), columns.length).setVerticalAlignment('top').setWrap(true);
     tab.setFrozenRows(1);
   });
@@ -64,11 +70,8 @@ function doPost(e) {
     if (tooMany_()) return refuse_('Many people are writing just now. Please try again in ten minutes.');
     if (review) {
       v.id = Utilities.getUuid().slice(0, 8);
-      const tab = add_('Reviews', [v.name, v.relation, v.work, v.review, v.email]);
-      const row = tab.getLastRow();
-      tab.getRange(row, 7).insertCheckboxes();
-      write_(tab, row, 8, [v.id]);
-    } else add_('Messages', [v.name, v.email, v.type, v.message]);
+      add_('Reviews', { Name: v.name, 'How we know each other': v.relation, 'Role and organization': v.work, Review: v.review, Email: v.email, Id: v.id });
+    } else add_('Messages', { Name: v.name, Email: v.email, About: v.type, Message: v.message });
     SpreadsheetApp.flush();
   } finally { lock.releaseLock(); }
   notify_(review, v);
@@ -106,28 +109,37 @@ function checkReview_(v) {
   return errors;
 }
 
+/** The column names in the first row. */
+const names_ = tab => (tab.getLastColumn() ? tab.getRange(1, 1, 1, tab.getLastColumn()).getValues()[0].map(String) : []);
+
 /** Every review in the Sheet, oldest first. */
 function rows_() {
-  const tab = SpreadsheetApp.getActive().getSheetByName('Reviews'), n = tab.getLastRow() - 1;
+  const tab = SpreadsheetApp.getActive().getSheetByName('Reviews'), n = tab.getLastRow() - 1, names = names_(tab);
   if (n < 1) return [];
-  return tab.getRange(2, 1, n, 8).getValues()
-    .map(r => ({ name: String(r[1]), relation: String(r[2]), work: String(r[3]), review: String(r[4]), email: String(r[5]), hide: r[6] === true, id: String(r[7]) }))
+  const at = Object.keys(TABS.Reviews).reduce((o, c) => { o[c] = names.indexOf(c); return o; }, {});
+  if (at.Review < 0 || at.Name < 0 || at.Hide < 0) throw new Error('A column name in the first row is missing');
+  return tab.getRange(2, 1, n, names.length).getValues()
+    .map(r => ({ name: r[at.Name], relation: r[at['How we know each other']], work: r[at['Role and organization']], review: r[at.Review], email: r[at.Email], hide: r[at.Hide] === true, id: r[at.Id] }))
+    .map(r => Object.keys(r).reduce((o, k) => { o[k] = k === 'hide' ? r[k] : String(r[k] === undefined ? '' : r[k]).trim(); return o; }, {}))
     .filter(r => r.name && r.review);
 }
 
 const public_ = r => ({ id: r.id, name: r.name, relation: r.relation, work: r.work, review: r.review });
 const shown_ = () => rows_().filter(r => !r.hide).reverse().map(public_);
 
-function add_(name, texts) {
-  const tab = SpreadsheetApp.getActive().getSheetByName(name), row = tab.getLastRow() + 1;
-  tab.getRange(row, 1).setValue(new Date()).setNumberFormat('d mmm yyyy, h:mm am/pm');
-  write_(tab, row, 2, texts);
-  return tab;
-}
-
-/** Writes plain words. Text that looks like a formula stays text and never runs. */
-function write_(tab, row, column, texts) {
-  tab.getRange(row, column, 1, texts.length).setRichTextValues([texts.map(t => SpreadsheetApp.newRichTextValue().setText(t).build())]);
+/**
+ * Adds one row at the end. The quote mark in front tells Google Sheets that a value is plain text.
+ * Without it a stranger could send a formula, and the Sheet would run it. It is not part of the saved text.
+ */
+function add_(name, entry) {
+  const tab = SpreadsheetApp.getActive().getSheetByName(name), row = tab.getLastRow() + 1, names = names_(tab);
+  if (Object.keys(entry).some(c => names.indexOf(c) < 0)) throw new Error('A column name in the first row is missing');
+  names.forEach((c, n) => {
+    const cell = tab.getRange(row, n + 1);
+    if (c === 'Hide') cell.insertCheckboxes();
+    else if (c === 'Date') cell.setValue(new Date()).setNumberFormat('d mmm yyyy, h:mm am/pm');
+    else if (entry[c]) cell.setValue("'" + entry[c]);
+  });
 }
 
 function tooMany_() {

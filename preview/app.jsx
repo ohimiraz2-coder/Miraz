@@ -65,6 +65,18 @@ function CvLink({ className }) {
   return <button type="button" className={className} onClick={click}>{saver ? 'Download CV' : 'View CV'}</button>;
 }
 
+/** Fonts and pictures can still move a page that was opened with a direct link. Goes back to the place once, unless the visitor has started to move. */
+function settle(id) {
+  let hands = false;
+  const stop = () => { hands = true; }, kinds = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+  kinds.forEach(k => addEventListener(k, stop, { once: true, passive: true }));
+  const loaded = new Promise(done => (document.readyState === 'complete' ? done() : addEventListener('load', done, { once: true })));
+  Promise.all([document.fonts.ready, loaded]).then(() => setTimeout(() => {
+    kinds.forEach(k => removeEventListener(k, stop));
+    if (!hands) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
+  }, 80));
+}
+
 const toggleTheme = () => {
   const root = document.documentElement;
   const now = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -96,7 +108,10 @@ export function App() {
         flushSync(() => setSlug(next));
         document.title = next ? `${project(next).title} | ${person.name}` : person.name;
         if (next || !id || id === 'top') scrollTo({ top: 0, behavior: 'instant' });
-        else document.getElementById(id)?.scrollIntoView({ behavior: first ? 'instant' : undefined });
+        else {
+          document.getElementById(id)?.scrollIntoView({ behavior: first ? 'instant' : undefined });
+          if (first) settle(id);
+        }
         first = false;
       };
       const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;

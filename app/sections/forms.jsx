@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import content, { person } from '~/lib/content.js';
 import { checks, countWords, read } from '~/lib/forms.js';
-import { usePlatform } from '~/lib/platform.jsx';
+import { Go, usePlatform } from '~/lib/platform.jsx';
 import { CopyEmail } from '~/components/bits.jsx';
 
 function Field({ name, label, hint, error, as: Tag = 'input', children, extra, ...rest }) {
@@ -145,6 +145,7 @@ export function Contact() {
         <div>
           <h2 id="contact-title">{c.title}</h2>
           <p className="lede">{c.text}</p>
+          <p>{c.reviewHint} <Go to="/#write-review">Use the review form</Go></p>
           <p className="address" id="email-address">{person.email}</p>
           <CopyEmail email={person.email} className="button ghost" />
           <ul>{person.links.map(l => <li key={l.url}><a href={l.url} target="_blank" rel="noopener">{l.label}</a></li>)}</ul>
