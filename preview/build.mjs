@@ -6,9 +6,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from 'vite';
 
 const site = process.argv.includes('--site');
-// Vercel names the main address itself, also after a new domain is added there
+// Vercel names the main address itself, also after a new domain is added there. The copy on GitHub Pages points to it too
 const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-const address = process.env.SITE_URL ?? (vercel ? `https://${vercel}/` : 'https://ohimiraz2-coder.github.io/Miraz/');
+const address = process.env.SITE_URL ?? (vercel ? `https://${vercel}/` : 'https://mirazibnamin.vercel.app/');
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const out = `${root}dist/${site ? 'site' : 'page'}`, tmp = `${root}dist/tmp`;

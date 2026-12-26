@@ -4,7 +4,9 @@ A full stack portfolio. The pages, the living pictures, the forms and the script
 
 ## 1. Where it runs
 
-**The public website** is at https://ohimiraz2-coder.github.io/Miraz/ and comes from the `gh-pages` branch of this repository. Its forms save into a private Google Sheet in your own Google account, and every review shows on the website by itself.
+**The public website** is at https://mirazibnamin.vercel.app. Vercel builds it from the `main` branch of this repository by itself after every change. Your free Vercel account opens with **Continue with GitHub** (ohimiraz2-coder), and the project there is called `mirazibnamin`. The forms save into a private Google Sheet in your own Google account, and every review shows on the website by itself.
+
+**The first address**, https://ohimiraz2-coder.github.io/Miraz/, still works for everyone who has that link. It is a copy in the `gh-pages` branch with the same reviews and the same visitor number, and it names the Vercel address as the main one.
 
 **The server version** is a second way to run the same website, on Cloudflare, with an inbox page and approval before a review shows. It is not in use. To start it:
 
@@ -12,7 +14,7 @@ A full stack portfolio. The pages, the living pictures, the forms and the script
 2. Use exactly the name `miraz-ibn-amin` (another name makes the build fail) and the branch `main`. Build command: `npm run build`. Deploy command: `npx wrangler deploy`. Select **Save and Deploy**.
 3. In the project, open **Settings**, then **Variables and Secrets**. Add a **secret** named `ADMIN_PASSWORD` with a long password that you use nowhere else. The inbox is at `/inbox`.
 
-**Your own name as the address**, for example mirazibnamin.com, has to be bought from a domain seller and renewed every year. It can then point to either version.
+**Your own name as the address**, for example mirazibnamin.com, has to be bought from a domain seller and renewed every year. It is then added in the Vercel project under Settings, Domains.
 
 ## 2. Reviews and messages
 
@@ -50,14 +52,16 @@ Send Claude the new photo, certificate or news and mention this repository. All 
 * A project card shows a living picture when its `scene` in `content/content.json` is a name from `app/live/sets.js`. The other names are drawings from `app/three`, for projects without a photo. When the last one has a photo, delete that folder and the package `three`.
 * Add the certificate to `certificates` in `content/content.json` and put its `id` in the `certificate` field of the matching award, course or conference. Keep lists newest first and change `updated`.
 * Never publish passport or ID numbers, home addresses, phone numbers, or the emails of referees. The CV here had these removed.
-* Check with `npm run build`. Then update both public copies: `npm run preview:site` and push the contents of `dist/site` to the `gh-pages` branch, and `npm run preview:page` and publish the folder `dist/page` to the Claude page. If the address changes, set `SITE_URL` when building.
+* Check with `npm run preview:site`, then push `main`. Vercel publishes it in about a minute.
+* Update the two copies as well. For the first address, push the contents of `dist/site` to the `gh-pages` branch and keep the file `vercel.json` there, which tells Vercel to leave that branch alone. For the Claude page, run `npm run preview:page` and publish the folder `dist/page`.
+* If the main address changes, change it in `preview/build.mjs`.
 * Write plain sentences without dashes.
 
 ## 4. The visitor number
 
-The bottom of every page shows how many visitors have come since 26 December 2026. This link goes straight to it: https://ohimiraz2-coder.github.io/Miraz/#visitors
+The bottom of every page shows how many visitors have come since 26 December 2026. This link goes straight to it: https://mirazibnamin.vercel.app/#visitors
 
-* Every phone or computer is counted once for each browser, so a refresh adds nothing. Search engines are not counted.
+* Every phone or computer is counted once for each browser and address, so a refresh adds nothing. Both addresses add to the same number. Search engines are not counted.
 * The number is kept by Abacus (abacus.jasoncameron.dev), a free counting service that needs no account. It receives no name, email or cookie.
 * If the service does not answer, the number is not shown and the rest of the page works as usual. Whoever came in that time is counted on the next visit.
 * Notes for Claude: the settings are under `visitors` in `content/content.json` and the code is `app/lib/visitors.js`. At every update, read the number and write it in the commit message. If the service ever stops for good, connect another one and put the last known number in `before`, so the count goes on from there.
@@ -75,7 +79,7 @@ The architecture follows the open source portfolio hamishw.com by Hamish William
 | Theme | Light and dark, saved in a server cookie | The same |
 | Forms | Server action with checks and a hidden robot trap | The same checks and trap, plus reviews and a spam limit |
 | Storage | Cloudflare KV | Google Sheet with a small script (Cloudflare KV in the server version) |
-| Hosting | Cloudflare | GitHub Pages (Cloudflare in the server version) |
+| Hosting | Cloudflare | Vercel, with a copy on GitHub Pages (Cloudflare in the server version) |
 
 ```
 app/routes     pages and server actions
@@ -86,5 +90,6 @@ app/three      3D drawings for projects without a photo
 content        all text
 google         the script that keeps reviews and messages in the Sheet
 preview        builds the public website and the Claude page
+vercel.json    tells Vercel how to build the public website
 tools          prepares photos, certificates and living pictures
 ```

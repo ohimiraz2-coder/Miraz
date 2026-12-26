@@ -4,6 +4,9 @@
   "installCommand": "npm ci --no-audit --no-fund",
   "buildCommand": "npm run preview:site",
   "outputDirectory": "dist/site",
+  "git": {
+    "deploymentEnabled": { "gh-pages": false, "claude/*": false }
+  },
   "headers": [
     {
       "source": "/(.*)",
