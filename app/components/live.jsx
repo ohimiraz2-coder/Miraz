@@ -43,8 +43,9 @@ function useLive({ make, calm, off = false, asked = false, deps }) {
       raf = requestAnimationFrame(step);
       const gap = now - tick, end = level === sharp.length - 1;
       tick = now;
-      // slow: less sharp, step by step. Still slow without any sharpness left to give: the photo rests
-      slow = Math.max(0, slow + (gap > 110 ? 5 : gap > (end ? 48 : 27) ? 1 : -0.5));
+      // slow: less sharp, step by step. Still slow without any sharpness left to give: the photo rests.
+      // A window behind another one is woken only once a second. That is not slow, so it does not count
+      slow = Math.max(0, slow + (gap > 700 ? 0 : gap > 110 ? 5 : gap > (end ? 60 : easy ? 42 : 27) ? 1 : -0.5));
       if (slow > 32) { slow = 0; if (end) { cancelAnimationFrame(raf); quit(); return; } level = gap > 110 ? sharp.length - 1 : level + 1; fit(); }
       if (easy && scrolling()) { last = now; return; }
       if (easy && !stage.busy?.() && now - last < 30) return;
