@@ -1,5 +1,5 @@
 import { Links, Meta, Outlet, Scripts, ScrollRestoration, isRouteErrorResponse, useFetcher, useRouteLoaderData } from 'react-router';
-import font from '@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2?url';
+import font from './fonts/archivo.woff2?url';
 import { person } from '~/lib/content.js';
 import { getTheme } from '~/server/session.js';
 import './styles/site.css';

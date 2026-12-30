@@ -4,7 +4,8 @@ python tools/image.py INPUT KIND NAME [--crop left,top,right,bottom]
 
 KIND is "certificates" or "photos". Writes the large and the small version to
 public/media/KIND and prints the "ratio" value to copy into content/content.json.
-Needs Pillow: pip install pillow
+Each one is made twice: AVIF for nearly every browser, because it is half as heavy, and WebP for the rest.
+Needs Pillow 11.3 or newer: pip install pillow
 """
 import argparse, os
 from PIL import Image, ImageOps
@@ -23,7 +24,7 @@ folder = os.path.join(os.path.dirname(__file__), "..", "public", "media", o.kind
 os.makedirs(folder, exist_ok=True)
 for size, end in zip(SIZES[o.kind], ("", "-small")):
     v = im.copy(); v.thumbnail((size, size), Image.LANCZOS)
-    path = os.path.join(folder, f"{o.name}{end}.webp"); v.save(path, "WEBP", quality=82, method=6)
-    print(f"{o.name}{end}.webp  {v.width}x{v.height}  {os.path.getsize(path)//1024} KB")
+    path = os.path.join(folder, f"{o.name}{end}"); v.save(f"{path}.webp", quality=82, method=6); v.save(f"{path}.avif", quality=52 if end else 58, speed=3)
+    print(f"{o.name}{end}  {v.width}x{v.height}  AVIF {os.path.getsize(path + '.avif')//1024} KB, WebP {os.path.getsize(path + '.webp')//1024} KB")
     if not end: ratio = f"{v.width}/{v.height}"
 print(f'"image": "{o.name}", "ratio": "{ratio}"')

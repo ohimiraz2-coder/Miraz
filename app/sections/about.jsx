@@ -31,7 +31,10 @@ export function About() {
     <section className="band" id="about" aria-labelledby="about-title">
       <div className="wrap">
         <div className="bio">
-          <img className="portrait" src={media('media/miraz-ibn-amin-small.webp')} srcSet={`${media('media/miraz-ibn-amin-small.webp')} 480w, ${media('media/miraz-ibn-amin.webp')} 1000w`} sizes="(min-width: 900px) 380px, 70vw" width="1000" height="1000" alt={a.photoAlt} loading="lazy" decoding="async" />
+          <picture>
+            <source type="image/avif" srcSet={`${media('media/miraz-ibn-amin-small.avif')} 480w, ${media('media/miraz-ibn-amin.avif')} 1000w`} sizes="(min-width: 900px) 380px, 60vw" />
+            <img className="portrait" src={media('media/miraz-ibn-amin-small.webp')} srcSet={`${media('media/miraz-ibn-amin-small.webp')} 480w, ${media('media/miraz-ibn-amin.webp')} 1000w`} sizes="(min-width: 900px) 380px, 60vw" width="1000" height="1000" alt={a.photoAlt} loading="lazy" decoding="async" />
+          </picture>
           <div>
             <h2 id="about-title">About me</h2>
             {a.bio.map((t, i) => <p key={i}>{t}</p>)}

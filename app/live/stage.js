@@ -9,8 +9,8 @@ const clamp = x => Math.max(0, Math.min(1, x)), smooth = x => { x = clamp(x); re
 /** The camera begins where the photo was taken, sways a little and moves slowly forward. */
 export const path = (t, reach = 1) => [0.017 * reach * Math.sin(t * 0.42), 0.008 * reach * Math.sin(t * 0.31), 0.06 * (1 - Math.cos(t * 0.24))];
 
-export async function createStage(canvas, { media, start, small = false }) {
-  const engine = createEngine(canvas);
+export async function createStage(canvas, { media, start, small = false, light = false }) {
+  const engine = createEngine(canvas, { light }), reach = light ? 2.2 : 1; // a phone is tilted, a mouse only passes by
   let w = 1, h = 1, clock = 0, T = FLY, now = null, last = null, asked = start, gone = false;
   let aimX = 0, aimY = 0, lookX = 0, lookY = 0, pull = 0;
 
@@ -18,7 +18,7 @@ export async function createStage(canvas, { media, start, small = false }) {
   const open = async name => ({ name, set: sets[name], art: await load(name), age: 0 });
   try { now = await open(start); } catch (e) { engine.dispose(); throw e; }
 
-  const camera = p => { const [x, y, z] = path(p.age); return [x + lookX * 0.013 + pull, y + lookY * 0.007, z]; };
+  const camera = p => { const [x, y, z] = path(p.age); return [x + lookX * 0.013 * reach + pull, y + lookY * 0.007 * reach, z]; };
 
   return {
     async go(name) {
@@ -32,6 +32,8 @@ export async function createStage(canvas, { media, start, small = false }) {
     /** Loads the next picture ahead of time. */
     warm(name) { load(name).catch(() => {}); },
     point(x, y) { aimX = x; aimY = y; },
+    /** True while something quick happens: a flight, or a finger on the picture. */
+    busy: () => Boolean(last) || Math.abs(pull) > 0.001,
     turn(dx) { pull = Math.max(-0.022, Math.min(0.022, pull - dx * 0.0016)); },
     resize(cw, ch, dpr = 1) { w = Math.max(1, Math.round(cw * dpr)); h = Math.max(1, Math.round(ch * dpr)); },
     frame(dt) {

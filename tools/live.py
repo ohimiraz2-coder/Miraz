@@ -3,10 +3,11 @@
 python tools/live.py NAME PHOTO
 
 NAME is one of the recipes at the end of this file. Writes to public/media/live:
-  NAME.webp, NAME-small.webp   the photo, or what is far away in it
+  NAME.avif, NAME-small.avif   the photo, or what is far away in it, for computers and for phones
   NAME-mid, NAME-front         what stands in front, cut out with soft edges
   ...-map.webp                 four grey panels: how near, how far the wind bends it, how loose, its own moment
-  NAME-still.webp              the photo as it was taken, for the first second and for calm devices
+  NAME-still.avif, .webp       the photo as it was taken, for the first second and for calm devices
+  NAME-card.avif, .webp        the same, cropped for the project cards on a phone
 How each picture moves is set in app/live/sets.js.
 
 For a new photo: add a line for it to sets.js, copy the recipe that is most like it, look at
@@ -26,6 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "public", "media", "live")
 SETS = os.path.join(HERE, "..", "app", "live", "sets.js")
 CHECK = os.path.join(HERE, "check")
+CARDS = ("trial", "early")  # shown on project cards
 
 clamp = lambda x, a=0, b=1: np.clip(x, a, b)
 def smooth(x, a, b): t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t)
@@ -100,17 +102,24 @@ class Shot:
         if sway.max() > 0:
             cutout = photo is not None and photo.shape[2] == 4; seen = cv2.resize(photo[..., 3].astype(np.float32), (s.w, s.h), interpolation=cv2.INTER_AREA) > 0.05 if cutout else 1
             sway, own = s.calm(near, sway, own, seen)
+        near, sway, loose, own = (cv2.resize(np.broadcast_to(x, (s.h, s.w)).astype(np.float32), (s.w // 3, s.h // 3), interpolation=cv2.INTER_AREA) for x in (near, sway, loose, own))
         sheet = np.vstack([np.hstack([grey(near), grey(sway)]), np.hstack([grey(loose), grey(own)])])
         Image.fromarray(sheet).save(os.path.join(OUT, f"{s.name}{part}-map.webp"), quality=95, method=6)
         photo = s.im if photo is None else photo
-        for end, size in (("", 1080), ("-small", 720)): s.picture(photo, f"{s.name}{part}{end}", size, 82)
+        for end, size, quality in (("", 1080, 52), ("-small", 720, 48)): s.picture(photo, f"{s.name}{part}{end}", size, quality)
 
-    def picture(s, photo, name, size, quality):
+    def picture(s, photo, name, size, quality, old=0):
+        """AVIF is half as heavy as WebP. `old` also writes a WebP of that quality, for browsers that do not know AVIF."""
         k = min(1, size / min(photo.shape[:2])); x = cv2.resize(photo.astype(np.float32), (round(photo.shape[1] * k), round(photo.shape[0] * k)), interpolation=cv2.INTER_AREA)
-        path = os.path.join(OUT, f"{name}.webp"); Image.fromarray((clamp(x) * 255 + 0.5).astype(np.uint8)).save(path, quality=quality, method=6)
-        print(f"{name}.webp  {x.shape[1]}x{x.shape[0]}  {os.path.getsize(path) // 1024} KB")
+        im = Image.fromarray((clamp(x) * 255 + 0.5).astype(np.uint8)); path = os.path.join(OUT, name); im.save(f"{path}.avif", quality=quality, speed=3)
+        if old: im.save(f"{path}.webp", quality=old, method=6)
+        print(f"{name}  {x.shape[1]}x{x.shape[0]}  {os.path.getsize(path + '.avif') // 1024} KB")
 
-    def still(s): s.picture(s.im, f"{s.name}-still", 720, 80)
+    def still(s):
+        s.picture(s.im, f"{s.name}-still", 720, 50, 66)
+        if s.name in CARDS:
+            line = re.search(rf"^  {s.name}: .*?at: \[([\d.]+), ([\d.]+)\]", open(SETS).read(), re.M); high = round(s.W * 3 / 4); top = round((s.H - high) * float(line.group(2)))
+            s.picture(s.im[top:top + high], f"{s.name}-card", 540, 50, 66)
 
 
 def fill(im, known):

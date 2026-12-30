@@ -30,7 +30,7 @@ export function ViewerProvider({ children }) {
         {item && (
           <>
             <div className="viewer-space">
-              <img key={item.src} src={media(item.src)} alt={item.alt ?? item.title} />
+              <picture key={item.src}><source type="image/avif" srcSet={media(item.src.replace('.webp', '.avif'))} /><img src={media(item.src)} alt={item.alt ?? item.title} /></picture>
             </div>
             <div className="viewer-bar">
               <p><b>{item.title}</b>{item.line && <span>{item.line}</span>}</p>

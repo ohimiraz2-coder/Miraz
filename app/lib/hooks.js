@@ -1,12 +1,15 @@
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useEffect, useState } from 'react';
 
-const query = '(prefers-reduced-motion: reduce)';
+/** True for people who asked their device for less motion. */
 export function useCalm() {
-  return useSyncExternalStore(
-    cb => { const m = matchMedia(query); m.addEventListener('change', cb); return () => m.removeEventListener('change', cb); },
-    () => matchMedia(query).matches,
-    () => false
-  );
+  const [calm, setCalm] = useState(false);
+  useEffect(() => {
+    const m = matchMedia('(prefers-reduced-motion: reduce)'), look = () => setCalm(m.matches);
+    look();
+    m.addEventListener('change', look);
+    return () => m.removeEventListener('change', look);
+  }, []);
+  return calm;
 }
 
 /** Which section is on screen, for the marker in the menu. */

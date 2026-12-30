@@ -50,13 +50,15 @@ export function Awards() {
 }
 
 export function Record() {
-  const [at, setAt] = useState(0), tabs = useRef([]);
+  const [at, setAt] = useState(0), [all, setAll] = useState(false), tabs = useRef([]);
   const lists = content.records, list = lists[at];
+  const FIRST = 4; // on a phone
+  const show = i => { setAt(i); setAll(false); };
   const key = e => {
     const by = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (!by) return;
     const n = (at + by + lists.length) % lists.length;
-    setAt(n); tabs.current[n]?.focus();
+    show(n); tabs.current[n]?.focus();
   };
   return (
     <section className="band tinted" id="record" aria-labelledby="record-title">
@@ -65,11 +67,11 @@ export function Record() {
           <h2 id="record-title">Conferences and training</h2>
           <div className="chips" role="tablist" aria-label="Lists" onKeyDown={key}>
             {lists.map((l, i) => (
-              <button key={l.id} ref={el => { tabs.current[i] = el; }} type="button" role="tab" id={`tab-${l.id}`} aria-controls="record-panel" aria-selected={i === at} tabIndex={i === at ? 0 : -1} onClick={() => setAt(i)}>{l.label}</button>
+              <button key={l.id} ref={el => { tabs.current[i] = el; }} type="button" role="tab" id={`tab-${l.id}`} aria-controls="record-panel" aria-selected={i === at} tabIndex={i === at ? 0 : -1} onClick={() => show(i)}>{l.label}</button>
             ))}
           </div>
         </div>
-        <ul className="rows" role="tabpanel" id="record-panel" aria-labelledby={`tab-${list.id}`}>
+        <ul className="rows" data-all={all} role="tabpanel" id="record-panel" aria-labelledby={`tab-${list.id}`}>
           {list.items.map(x => (
             <li key={x.title}>
               <p className="when">{x.when}</p>
@@ -82,6 +84,7 @@ export function Record() {
             </li>
           ))}
         </ul>
+        {list.items.length > FIRST && !all && <button type="button" className="button plain more phone-only" onClick={() => setAll(true)}>{`Show all ${list.items.length}`}</button>}
       </div>
     </section>
   );

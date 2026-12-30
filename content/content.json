@@ -1,9 +1,10 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-31",
   "visitors": {
     "counter": "miraz-ibn-amin/visitors",
     "since": "2026-12-26",
-    "before": 0
+    "before": 0,
+    "line": "Every visitor is one barley plant in this field."
   },
   "store": "https://script.google.com/macros/s/AKfycbwHaIHteZ1MpQYBCRDNwZ-CaeFl_JHCVpPJOZNp_mqmf1uGh4bXBkZtn_07P2xjwxWx/exec",
   "person": {
@@ -18,15 +19,60 @@
     "links": [
       {
         "label": "LinkedIn",
-        "url": "https://www.linkedin.com/in/miraz-ibn-amin-830012261"
+        "url": "https://www.linkedin.com/in/miraz-ibn-amin-830012261",
+        "icon": "people"
       },
       {
         "label": "ORCID",
-        "url": "https://orcid.org/0009-0005-9124-7141"
+        "url": "https://orcid.org/0009-0005-9124-7141",
+        "icon": "badge"
       }
     ],
     "description": "Portfolio of Miraz Ibn Amin, postgraduate researcher in Genetics and Plant Breeding in Dhaka, Bangladesh. Barley genetics, climate and crops, awards, conferences and certificates.",
-    "role": "Researcher in Genetics and Plant Breeding"
+    "role": "Researcher in Genetics and Plant Breeding",
+    "site": "https://mirazibnamin.vercel.app/"
+  },
+  "quick": {
+    "title": "Meet me in 30 seconds",
+    "slides": [
+      {
+        "kind": "full",
+        "image": "media/miraz-tall",
+        "title": "I am Miraz",
+        "text": "A plant breeding researcher from Dhaka, Bangladesh."
+      },
+      {
+        "kind": "full",
+        "image": "media/live/cross-still",
+        "title": "I cross barley by hand",
+        "text": "My M.Sc. trial held 46 barley genotypes: 25 parents and 21 new F1 hybrids."
+      },
+      {
+        "kind": "full",
+        "image": "media/live/early-still",
+        "title": "For hotter, drier seasons",
+        "text": "I look for crops that keep farms productive as Bangladesh warms."
+      },
+      {
+        "kind": "print",
+        "image": "media/photos/bimstec-award-small",
+        "ratio": "1800/1200",
+        "title": "First Prize",
+        "text": "BIMSTEC Essay Competition 2026. In the same month I was Champion of the Nature Fest 2.0 essay contest."
+      },
+      {
+        "kind": "print",
+        "image": "media/photos/jurs-conference-small",
+        "ratio": "1160/915",
+        "title": "{papers} papers under review",
+        "text": "My work has also been presented at conferences in Bangladesh, India, Sri Lanka and Poland."
+      },
+      {
+        "kind": "end",
+        "title": "Now I am looking for a PhD",
+        "text": "One where plant genetics meets real growing conditions."
+      }
+    ]
   },
   "stages": [
     {
@@ -395,6 +441,11 @@
       ]
     }
   ],
+  "cross": {
+    "title": "Make your own cross",
+    "text": "Choose two parents, cross them, and see what their children look like. This is my work in the field, in half a minute.",
+    "note": "Two real barley genes decide here: Vrs1 sets the number of rows and Blp1 the black husk. Chance does the rest, so every try is different. It is a game and shows no data from my trial."
+  },
   "about": {
     "photo": "media/miraz-ibn-amin.webp",
     "photoAlt": "Portrait of Miraz Ibn Amin in a navy jacket and white shirt",
@@ -1101,6 +1152,13 @@
         "relation": "Friend",
         "work": "MS Student, Sher-e-Bangla Agricultural University, Dhaka",
         "review": "I know Miraz since 2020. He is one of the dedicated persons I have ever met. He is a very hardworking man with strong determination of becoming a renowned researcher. Because of his dedication, passion, and talent, I wish Miraz gets success in future career."
+      },
+      {
+        "id": "bf94a99c",
+        "name": "Sadia Sarker Ema",
+        "relation": "Coauthor",
+        "work": "M.Sc. student, Sher-e-Bangla Agricultural University",
+        "review": "Just went through Miraz's new portfolio website, and honestly it is one of the cleanest academic sites I have seen. Every project, award and certificate is laid out so neatly that you can understand his whole journey in a few minutes.\nI have known Miraz as a coauthor and academic senior at Sher-e-Bangla Agricultural University, and he is one of the most hardworking and curious researchers around me. From barley breeding for a hotter climate to urban forests and composting, he turns every idea into real work, and I am proud to see it all in one place."
       }
     ],
     "askTitle": "Have we worked together?"

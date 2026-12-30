@@ -3,7 +3,7 @@ import { flushSync } from 'react-dom';
 import content, { person } from '~/lib/content.js';
 import { checks, countWords, read } from '~/lib/forms.js';
 import { Go, usePlatform } from '~/lib/platform.jsx';
-import { CopyEmail } from '~/components/bits.jsx';
+import { CopyEmail, Icon } from '~/components/bits.jsx';
 import { ReviewList } from '~/components/reviews.jsx';
 
 function Field({ name, label, hint, error, as: Tag = 'input', children, extra, ...rest }) {
@@ -87,8 +87,19 @@ function Done({ f, title, text, children }) {
 
 export function Reviews() {
   const { reviews: list, instant } = usePlatform(), f = useForm('review'), r = content.reviews;
-  const [words, setWords] = useState(0), [all, setAll] = useState(false), quotes = useRef(null);
+  const [words, setWords] = useState(0), [all, setAll] = useState(false), [write, setWrite] = useState(false), quotes = useRef(null);
   const mine = f.sent?.review?.id, number = mine ? list.findIndex(q => q.id === mine) + 1 : 0;
+  // on a phone the form is folded away until somebody wants to write
+  const unfold = () => {
+    flushSync(() => setWrite(true));
+    document.getElementById('write-review').scrollIntoView();
+  };
+  useEffect(() => {
+    const look = () => { if (location.hash === '#write-review') setWrite(true); };
+    look();
+    addEventListener('hashchange', look);
+    return () => removeEventListener('hashchange', look);
+  }, []);
   const toMine = () => {
     flushSync(() => setAll(true));
     const li = quotes.current?.querySelector('[data-mine]');
@@ -101,17 +112,21 @@ export function Reviews() {
         <div>
           <div className="head">
             <h2 id="reviews-title">{list.length ? r.title : r.askTitle}</h2>
-            {list.length > 1 && <a className="textlink to-form" href="#write-review" onClick={e => { e.preventDefault(); document.getElementById('write-review').scrollIntoView(); }}>Write a review</a>}
           </div>
           {list.length ? <ReviewList list={list} mine={mine} all={all} setAll={setAll} listRef={quotes} /> : <p className="lede">{r.text}</p>}
         </div>
-        <div className="panel" id="write-review">
+        <div className="panel" id="write-review" data-folded={!write || undefined}>
+          <div className="fold">
+            <h3>Have we worked together?</h3>
+            <p>{r.text}</p>
+            <button type="button" className="button wide" onClick={unfold}>Write a review</button>
+          </div>
           {f.sent && (
             <Done f={f} title="Thank you" text={number ? `Your review is number ${number} on this page.` : instant ? 'Your review is saved.' : 'Your review is waiting for approval. It appears here once I have read it.'}>
               {number > 0 && <button type="button" className="button plain" onClick={toMine}>See your review</button>}
             </Done>
           )}
-          <div hidden={Boolean(f.sent)}>
+          <div className="unfold" hidden={Boolean(f.sent)}>
               <h3>Write a review</h3>
               <p>{list.length ? r.text : `Use ${r.minWords} to ${r.maxWords} words.`} {instant ? 'It appears here right away.' : 'I read each one before it appears here.'}</p>
               <Shell f={f} kind="review" label="Send review" busyLabel="Sending">
@@ -136,7 +151,7 @@ export function Reviews() {
 }
 
 export function Contact() {
-  const f = useForm('message'), c = content.contact;
+  const { media, counts } = usePlatform(), f = useForm('message'), c = content.contact;
   return (
     <section className="band contact" id="contact" aria-labelledby="contact-title">
       <div className="wrap">
@@ -145,7 +160,10 @@ export function Contact() {
           <p className="lede">{c.text}</p>
           <p>{c.reviewHint} <Go to="/#write-review">Use the review form</Go></p>
           <p className="address" id="email-address">{person.email}</p>
-          <CopyEmail email={person.email} className="button ghost" />
+          <div className="actions">
+            <CopyEmail email={person.email} className="button ghost" />
+            {counts && <a className="button ghost" href={media('miraz-ibn-amin.vcf')} download="Miraz Ibn Amin.vcf"><Icon name="save" size={19} />Save my contact</a>}
+          </div>
           <ul>{person.links.map(l => <li key={l.url}><a href={l.url} target="_blank" rel="noopener">{l.label}</a></li>)}</ul>
         </div>
         <div className="panel">

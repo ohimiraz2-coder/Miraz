@@ -6,13 +6,13 @@ import { filesOf, sets } from './sets.js';
 let shared = null;
 
 /** Paints a living picture on a 2D canvas. Returns a handle. */
-export function show(canvas, name, { media, small = true, onReady } = {}) {
-  shared ??= create();
-  return shared.add(canvas, name, media, small, onReady);
+export function show(canvas, name, { media, small = true, light = false, busy, onReady } = {}) {
+  shared ??= create(light);
+  return shared.add(canvas, name, media, small, onReady, busy);
 }
 
-function create() {
-  const gl = document.createElement('canvas'), engine = createEngine(gl), items = new Set();
+function create(light) {
+  const gl = document.createElement('canvas'), engine = createEngine(gl, { light }), items = new Set();
   let raf = 0, last = 0, odd = false, slow = 0;
 
   function loop(now) {
@@ -21,7 +21,7 @@ function create() {
     if (odd) return; // thirty frames a second is plenty here
     const dt = Math.max(0, Math.min(0.06, (now - last) / 1000 || 0.033)), begin = performance.now();
     last = now;
-    for (const it of items) if (it.visible && it.art && (slow < 40 || it.near)) paint(it, dt);
+    for (const it of items) if (it.visible && it.art && (slow < 40 || it.near) && !it.busy?.()) paint(it, dt);
     if (![...items].some(it => it.visible)) { cancelAnimationFrame(raf); raf = 0; }
     slow = Math.max(0, Math.min(60, slow + (performance.now() - begin > 24 ? 1 : -1)));
   }
@@ -39,8 +39,8 @@ function create() {
   const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); } };
 
   return {
-    add(canvas, name, media, small, onReady) {
-      const it = { canvas, name, onReady, ctx: canvas.getContext('2d'), art: null, age: 0, lift: 0, visible: false, near: false, ready: false };
+    add(canvas, name, media, small, onReady, busy) {
+      const it = { canvas, name, onReady, busy, ctx: canvas.getContext('2d'), art: null, age: 0, lift: 0, visible: false, near: false, ready: false };
       items.add(it);
       engine.load(name, filesOf(name, small).map(media)).then(art => { it.art = art; if (it.visible) wake(); }, () => {});
       return {

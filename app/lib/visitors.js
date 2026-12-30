@@ -7,7 +7,7 @@ import content from './content.js';
 import { usePlatform } from './platform.jsx';
 
 const { counter, before } = content.visitors;
-const MARK = 'visitor-counted';
+const MARK = 'visitor-counted', MINE = 'visitor-number';
 
 /** Search engines, test browsers and previews on a computer are not visitors. */
 const notAVisitor = () => navigator.webdriver
@@ -31,7 +31,13 @@ async function ask() {
     });
     const { value } = await answer.json();
     if (!answer.ok || !Number.isSafeInteger(value) || value < 1) throw new Error('No number');
-    return before + value;
+    const number = before + value;
+    let mine = null;
+    try {
+      if (first) localStorage.setItem(MINE, number);
+      mine = Number(localStorage.getItem(MINE)) || null;
+    } catch { /* then it is just one of the field */ }
+    return { number, mine: mine && mine <= number ? mine : null };
   } catch (e) {
     if (first) localStorage.removeItem(MARK); // count this visitor next time instead
     throw e;
@@ -40,9 +46,11 @@ async function ask() {
 
 let asked; // one question for each page load, however often the footer is drawn
 
-/** The number, or null while it is unknown. The page never waits for it. */
+const UNKNOWN = { number: null, mine: null };
+
+/** How many came, and which one this browser is. `number` is null while it is unknown. The page never waits for it. */
 export function useVisitors() {
-  const { counts } = usePlatform(), [number, setNumber] = useState(null);
+  const { counts } = usePlatform(), [found, setFound] = useState(UNKNOWN);
   useEffect(() => {
     if (!counts) return;
     let on = true;
@@ -50,11 +58,11 @@ export function useVisitors() {
       if (document.visibilityState !== 'visible') return; // a tab nobody has looked at yet
       document.removeEventListener('visibilitychange', look);
       asked ??= ask();
-      asked.then(n => on && setNumber(n), () => {});
+      asked.then(n => on && setFound(n), () => {});
     };
     document.addEventListener('visibilitychange', look);
     look();
     return () => { on = false; document.removeEventListener('visibilitychange', look); };
   }, [counts]);
-  return number;
+  return found;
 }

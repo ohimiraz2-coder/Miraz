@@ -16,6 +16,15 @@ A full stack portfolio. The pages, the living pictures, the forms and the script
 
 **Your own name as the address**, for example mirazibnamin.com, has to be bought from a domain seller and renewed every year. It is then added in the Vercel project under Settings, Domains.
 
+### What visitors can do
+
+* **Your links come first.** LinkedIn, ORCID, email, CV and Share stand under the title. They are `person.links` in `content/content.json`.
+* **Meet me in 30 seconds**: tap the round photo for six full screen cards. The words and pictures are `quick` in `content/content.json`. `{papers}` counts the projects whose status begins with "Under review".
+* **Make your own cross**: a game with two real barley genes, Vrs1 (two or six rows) and Blp1 (gold or black husk). It shows no data from the trial.
+* **A field of visitors** at the bottom, with one barley plant for each visitor. A visitor's own plant is marked.
+* **Save my contact** puts your name, photo, email and links into the visitor's phone. It has no phone number.
+* **On a phone** the menu is at the bottom, projects are swiped, and the photo follows the phone when it is tilted.
+
 ## 2. Reviews and messages
 
 Open the Sheet **Website reviews and messages** in your Google Drive.
@@ -43,6 +52,7 @@ Send Claude the new photo, certificate or news and mention this repository. All 
 | Photos, large and small | `public/media/photos` |
 | Living pictures: the photos that move at the top and on the project cards | `public/media/live`, and the words under `stages` in `content/content.json` |
 | CV | `public/miraz-ibn-amin-cv.pdf`, with pages for the preview in `public/media/cv` |
+| Barley plants of the game and of the visitor field | `public/media/plants` |
 
 ### More notes for Claude
 
@@ -54,7 +64,9 @@ Send Claude the new photo, certificate or news and mention this repository. All 
 * Never publish passport or ID numbers, home addresses, phone numbers, or the emails of referees. The CV here had these removed.
 * Check with `npm run preview:site`, then push `main`. Vercel publishes it in about a minute.
 * Update the two copies as well. For the first address, push the contents of `dist/site` to the `gh-pages` branch and keep the file `vercel.json` there, which tells Vercel to leave that branch alone. For the Claude page, run `npm run preview:page` and publish the folder `dist/page`.
-* If the main address changes, change it in `preview/build.mjs`.
+* If the main address changes, change it in `preview/build.mjs` and in `person.site` in `content/content.json`.
+* **Keep it fast on phones.** The first screen needs about 110 KB, and nothing heavier may be added to it. Every picture exists as AVIF (small) and WebP (for old phones), which `tools/image.py` and `tools/live.py` write. The public website and the Claude page use Preact in place of React, a far smaller library that runs the same code, so test there and not only with `npm run dev`. The styles are written into the page. Phones draw the living pictures with fewer points, thirty times a second, one at a time and not while scrolling, and a phone that is too slow shows the photos without movement (`app/components/live.jsx`).
+* **Font.** `python tools/font.py` makes the two files in `app/fonts` from Archivo. The first one holds the letters of English text, the second one everything with accents. A sign outside the first file, such as a multiplication sign, makes every phone load the second one too.
 * Write plain sentences without dashes.
 
 ## 4. The visitor number
@@ -73,9 +85,9 @@ The architecture follows the open source portfolio hamishw.com by Hamish William
 | Part | hamishw.com | This site |
 | --- | --- | --- |
 | Languages | JavaScript with JSX, CSS, GLSL | JavaScript with JSX, CSS, GLSL |
-| Framework | React with Remix 2 | React with React Router 8, the successor of Remix |
+| Framework | React with Remix 2 | React with React Router 8, the successor of Remix. The public website is built with Preact, the small twin of React |
 | 3D | Three.js, model files | His own photos with depth, wind and light in plain WebGL. Three.js for the projects without a photo |
-| Motion | Framer Motion | Motion, the new name of Framer Motion |
+| Motion | Framer Motion | The browser's own animations, without a library |
 | Theme | Light and dark, saved in a server cookie | The same |
 | Forms | Server action with checks and a hidden robot trap | The same checks and trap, plus reviews and a spam limit |
 | Storage | Cloudflare KV | Google Sheet with a small script (Cloudflare KV in the server version) |
@@ -85,11 +97,13 @@ The architecture follows the open source portfolio hamishw.com by Hamish William
 app/routes     pages and server actions
 app/server     storage, sessions, form handling
 app/sections   the parts of the home page and the case studies
+app/components buttons, pictures, menus, the introduction, the visitor field
 app/live       the living pictures
+app/fonts      the two font files and their license
 app/three      3D drawings for projects without a photo
 content        all text
 google         the script that keeps reviews and messages in the Sheet
 preview        builds the public website and the Claude page
 vercel.json    tells Vercel how to build the public website
-tools          prepares photos, certificates and living pictures
+tools          prepares photos, certificates, living pictures and the font
 ```

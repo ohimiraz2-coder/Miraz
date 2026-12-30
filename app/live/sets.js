@@ -18,4 +18,4 @@ export const sets = {
 };
 
 /** Every file of a picture, the photo of each part followed by its map. */
-export const filesOf = (name, small) => sets[name].parts.flatMap(part => [`media/live/${name}${part}${small ? '-small' : ''}.webp`, `media/live/${name}${part}-map.webp`]);
+export const filesOf = (name, small) => sets[name].parts.flatMap(part => [`media/live/${name}${part}${small ? '-small' : ''}.avif`, `media/live/${name}${part}-map.webp`]);

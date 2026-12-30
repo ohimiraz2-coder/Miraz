@@ -51,7 +51,7 @@ function useSender(kind) {
 const pages = [1, 2, 3].map(n => ({ src: `media/cv/page-${n}.webp`, title: `CV of ${person.name}`, line: `Page ${n} of 3` }));
 
 /** Saves the PDF where the viewer allows it, and shows the pages everywhere else. */
-function CvLink({ className }) {
+function CvLink({ className, children }) {
   const open = useViewer(), [saver, setSaver] = useState(null);
   useEffect(() => { let on = true; window.claude?.use?.('downloads').then(d => on && d && setSaver(() => d), () => {}); return () => { on = false; }; }, []);
   const click = async () => {
@@ -62,7 +62,7 @@ function CvLink({ className }) {
       await saver.save({ filename: person.cvName, data: await file.blob() });
     } catch (e) { if (e?.code !== 'declined') open(pages); }
   };
-  return <button type="button" className={className} onClick={click}>{saver ? 'Download CV' : 'View CV'}</button>;
+  return <button type="button" className={className} onClick={click}>{typeof children !== 'string' ? children : saver ? children : 'View CV'}</button>;
 }
 
 /** Fonts and pictures can still move a page that was opened with a direct link. Goes back to the place once, unless the visitor has started to move. */
@@ -116,7 +116,7 @@ export function App() {
       };
       const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const changes = Boolean(document.querySelector('article.case')) !== Boolean(next) || next;
-      if (!first && changes && document.startViewTransition && !calm) document.startViewTransition(paint); else if (!first || id) paint(); else first = false;
+      if (!first && changes && document.startViewTransition && !calm) document.startViewTransition(paint).ready.catch(() => {}); else if (!first || id) paint(); else first = false;
     };
     addEventListener('hashchange', go);
     go();
