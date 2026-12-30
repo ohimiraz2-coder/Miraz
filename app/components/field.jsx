@@ -47,7 +47,7 @@ export function Field({ count, mine, src }) {
         c.font = '600 13px Archivo, Arial, sans-serif';
         const tw = c.measureText('You').width + 16, tx = Math.min(w - tw - 4, tag.x + 5);
         c.fillStyle = '#2438f5';
-        c.beginPath(); c.roundRect(tx, tag.y - 11, tw, 22, 5); c.fill();
+        c.beginPath(); if (c.roundRect) c.roundRect(tx, tag.y - 11, tw, 22, 5); else c.rect(tx, tag.y - 11, tw, 22); c.fill();
         c.fillStyle = '#fff'; c.textBaseline = 'middle'; c.fillText('You', tx + 8, tag.y + 0.5);
       }
       if (on && (blow > 0 || grown < 1)) raf = requestAnimationFrame(draw); else raf = 0;
