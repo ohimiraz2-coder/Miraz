@@ -1,5 +1,5 @@
 Site of Miraz Ibn Amin, Dhaka, Bangladesh.
-Built with React, React Router (the successor of Remix), WebGL, Three.js and Motion.
+Built with React, Preact, React Router (the successor of Remix), WebGL and Three.js.
 The moving pictures are his own field photos.
 Architecture inspired by the open source portfolio of Hamish Williams, hamishw.com.
 Set in Archivo.
