@@ -12,7 +12,7 @@ import { pages, toggleTheme, useReviews, useSender } from './shared.jsx';
 
 const toHash = to => {
   const [, path, , place] = /^\/([^?#]*)(\?[^#]*)?(?:#(.*))?$/.exec(to);
-  return `#${place || path.split('/').at(-1) || 'top'}`;
+  return `#${place || path.split('/').pop() || 'top'}`;
 };
 const Link = ({ to, ...rest }) => <a href={toHash(to)} {...rest} />;
 /** Which page a #name belongs to, and which place on it. */

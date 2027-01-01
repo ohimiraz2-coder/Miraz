@@ -14,8 +14,8 @@ async function load(src) {
 function lines(c, text, width) {
   const out = [''];
   for (const word of text.split(' ')) {
-    const next = out.at(-1) ? `${out.at(-1)} ${word}` : word;
-    if (c.measureText(next).width > width && out.at(-1)) out.push(word); else out[out.length - 1] = next;
+    const last = out[out.length - 1], next = last ? `${last} ${word}` : word;
+    if (c.measureText(next).width > width && last) out.push(word); else out[out.length - 1] = next;
   }
   return out;
 }

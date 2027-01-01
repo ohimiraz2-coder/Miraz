@@ -7,5 +7,4 @@ const parts = {
   home: () => import('./parts/home.jsx'), cv: () => import('./parts/cv.jsx'), work: () => import('./parts/work.jsx'), lost: () => import('./parts/lost.jsx'),
 };
 const root = document.getElementById('app'), { at } = root.dataset, [kind, slug] = at.split('/');
-const { default: Part } = await parts[kind || 'home']();
-hydrateRoot(root, <Site at={at}><Part slug={slug} /></Site>);
+parts[kind || 'home']().then(({ default: Part }) => hydrateRoot(root, <Site at={at}><Part slug={slug} /></Site>));

@@ -35,7 +35,7 @@ const h = site ? '-[hash]' : '';
 const made = await build({
   ...base,
   build: {
-    outDir: out, emptyOutDir: true, assetsInlineLimit: 0, cssCodeSplit: false, modulePreload: false, chunkSizeWarningLimit: 900, target: 'es2022',
+    outDir: out, emptyOutDir: true, assetsInlineLimit: 0, cssCodeSplit: false, modulePreload: false, chunkSizeWarningLimit: 900, target: 'es2020',
     rolldownOptions: { input: `${root}preview/${kind}-client.jsx`, output: { ...split, entryFileNames: `app${h}.js`, chunkFileNames: `[name]${h}.js`, assetFileNames: a => (a.names?.[0]?.endsWith('.css') ? `app${h}.css` : `[name]${h}[extname]`) } },
   },
 });

@@ -13,7 +13,7 @@ export const SOWN = 16; // plants in one bed
 export const WORDS = { two: 'two rows', six: 'six rows', black: 'black husk', gold: 'gold husk', tall: 'tall straw', short: 'short straw' };
 const brief = { ...WORDS, black: 'black', gold: 'gold', tall: 'tall', short: 'short' };
 export const tell = look => TRAITS.map(t => brief[look[t.id]]).join(', ');
-export const join = list => (list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} and ${list.at(-1)}`);
+export const join = list => (list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} and ${list[list.length - 1]}`);
 
 const coin = pair => pair[Math.random() < 0.5 ? 0 : 1];
 const each = make => Object.fromEntries(TRAITS.map(t => [t.id, make(t)]));
@@ -48,8 +48,21 @@ export function seedBank(wish) {
   return by('tall').flatMap((l, i) => [l, short[i]]);
 }
 
+const any = list => list[Math.floor(Math.random() * list.length)];
+
 /** A new wish, never the one before. */
-export function nextWish(now) {
-  const others = WISHES.filter(w => !same(w, now));
-  return others[Math.floor(Math.random() * others.length)];
+export const nextWish = now => any(WISHES.filter(w => !same(w, now)));
+
+/** Two lines that together have everything, as places in the seed bank. `mother` is one that is already chosen. */
+export function match(lines, wish, mother) {
+  const places = lines.map((_, i) => i), apart = ([a, b]) => TRAITS.filter(t => lines[a][t.id] !== lines[b][t.id]).length;
+  const pairs = (mother === undefined ? places : [mother]).flatMap(a => places.map(b => [a, b])).filter(p => p[0] !== p[1] && !lost(p.map(i => line(lines[i])), wish).length);
+  const least = Math.min(...pairs.map(apart)); // the more they have in common, the sooner the line is stable
+  return any(pairs.filter(p => apart(p) === least));
+}
+
+/** The plant a breeder would keep: it has lost nothing, looks right if any does, and has the most right copies. Undefined if all of them have lost something. */
+export function best(plants, wish) {
+  const rank = p => 10 * missing(look(p), wish).length - score(test(p, wish));
+  return plants.map((_, i) => i).filter(i => !lost([plants[i]], wish).length).sort((a, b) => rank(plants[a]) - rank(plants[b]))[0];
 }

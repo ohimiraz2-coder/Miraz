@@ -30,7 +30,7 @@ Old links such as `/#solar-pumps` or `/#certificates` still work. They lead to t
 
 * **Your links come first.** LinkedIn, ORCID, email, CV and Share stand under the title. They are `person.links` in `content/content.json`.
 * **Meet me in 30 seconds**: tap the round photo for six full screen cards. The words and pictures are `quick` in `content/content.json`. `{papers}` counts the projects whose status begins with "Under review".
-* **Breed your own barley**: a game with three real barley genes. A farmer asks for a plant, the visitor picks two parents out of six lines, crosses them, and keeps the best plant season after season until the line breeds true. A DNA test shows what is hidden in every plant. Then the line gets a name, and its picture can be saved or shared. It shows no data from the trial.
+* **Breed your own barley**: a game with three real barley genes. A farmer asks for a plant, the visitor picks two parents out of six lines, crosses them, and keeps the best plant season after season until the line breeds true. The large button always goes on: what the visitor has not chosen, it chooses. A DNA test shows what is hidden in every plant. Then the line gets a name, and its picture can be saved or shared. It shows no data from the trial.
 * **Ask for a copy** stands at every paper. It opens the contact form with the title already written. Nothing is sent by itself: you get the message and decide.
 * **A field of visitors** at the bottom, with one barley plant for each visitor. Whoever bred a line in the game finds it there, with its name.
 * **Save my contact** puts your name, photo, email and links into the visitor's phone. It has no phone number.

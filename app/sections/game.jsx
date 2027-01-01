@@ -1,7 +1,7 @@
 // Breed your own barley. Two parents are crossed, and the best plant is kept season after
 // season until all of its children look alike. The rules are in app/lib/barley.js.
 import { useEffect, useRef, useState } from 'react';
-import { FIRST_WISH, SOWN, TRAITS, WORDS, join, line, look, lost, missing, nextWish, score, seedBank, sow, stable, tell, test } from '~/lib/barley.js';
+import { FIRST_WISH, SOWN, TRAITS, WORDS, best, join, line, look, lost, match, missing, nextWish, score, seedBank, sow, stable, tell, test } from '~/lib/barley.js';
 import content, { person } from '~/lib/content.js';
 import { useCalm } from '~/lib/hooks.js';
 import { Go, usePlatform } from '~/lib/platform.jsx';
@@ -17,20 +17,24 @@ const fresh = wish => ({ wish, lines: seedBank(wish), pair: [], beds: [], at: 0,
 const noise = n => { const x = Math.sin(n * 91.7 + 4.1) * 15731.7; return x - Math.floor(x); };
 
 /** The words under the bed: what there is to see, and what to do next. */
-function say(s, looks, end, won, copies) {
+function say(s, looks, end, won, copies, move, unfit) {
   const { wish, at } = s, now = s.beds[at - 1], all = list => join(list.map(w => noun[w]));
+  if (move) {
+    if (!move.stay) return now ? 'This one is the best of them. Its seeds go into the soil.' : 'These two fit, because together they have everything.';
+    return now ? 'It pollinates itself, as barley does, and its seeds go into the soil.' : 'Pollen of the father goes to the mother, and her seeds go into the soil.';
+  }
   if (!now) {
     const [m, f] = s.pair.map(i => s.lines[i]);
-    if (!m) return 'Tap two plants to cross. Together they need everything the farmer wants.';
-    if (!f) return `Mother: ${tell(m)}. Now tap a father.`;
-    const no = lost([line(m), line(f)], wish);
-    return no.length ? `Neither of them has ${all(no)}, so their children cannot have it. Tap another father.` : 'Together they have everything. Now cross them.';
+    if (!m) return 'Tap two plants to cross. Or just press the button, and two are chosen for you.';
+    if (!f) return `Mother: ${tell(m)}. Now tap a father, or press the button.`;
+    return unfit.length ? `Neither of them has ${all(unfit)}, so their children cannot have it. They need another father.` : 'Together they have everything. Now cross them.';
   }
+  if (unfit.length && !end) return `${at === 1 ? `All ${SOWN} look the same: ${tell(looks[0])}. ` : ''}None of them can have ${all(unfit)}, because neither parent had it.`;
   if (at === 1 && copies) return 'Three genes in the order of the wish, two copies of each. Blue is what the farmer wants. Six blue dots breed true.';
   if (at === 1) return `The first generation. All ${SOWN} look the same: ${tell(looks[0])}. The rest is only hidden. A DNA test shows it.`;
   if (won) return `All ${SOWN} children look the same, and so will theirs. Your line breeds true after ${at + 1} seasons. Give it a name.`;
   if (s.anyway) return `It is not what the farmer asked for, but it breeds true and it is yours. Give it a name.`;
-  if (end) return `This line breeds true, but the farmer asked for ${all(missing(looks[0], wish))}. Go back a season, or keep it as it is.`;
+  if (end) return `This line breeds true, but the farmer asked for ${all(missing(looks[0], wish))}. ${unfit.length ? 'Choose other parents' : 'Go back a season'}, or keep it as it is.`;
   const no = lost([now.from], wish);
   if (no.length) return `None of them can have ${all(no)}, because the plant you kept had lost it. Go back a season.`;
   if (copies) {
@@ -114,7 +118,7 @@ function fly(box, kind, from, to, { high, time, spread = 0 }) {
       { transform: at(mid, top, turn / 2), opacity: 1, offset: 0.46, easing: 'cubic-bezier(.5, 0, .8, .5)' },
       { transform: at(p.x, p.y, turn), opacity: 1 },
     ], { duration: time, delay: late, fill: 'both' });
-    return run.finished.catch(() => {}).then(() => el.remove());
+    return new Promise(done => { run.onfinish = run.oncancel = done; setTimeout(done, time + late + 300); }).then(() => el.remove());
   });
   return Promise.all(runs);
 }
@@ -166,6 +170,7 @@ export function Game() {
   const now = s.beds[s.at - 1], plants = now ? now.plants : s.lines.map(line), looks = plants.map(look);
   const end = s.at > 1 && stable(now.from), won = end && !missing(looks[0], s.wish).length, named = won || (end && s.anyway);
   const [mother, father] = s.pair, ready = now ? now.keep !== null : s.pair.length === 2;
+  const unfit = ready || now ? lost(s.pair.map(i => line(s.lines[i])), s.wish) : []; // what no child of these parents can have
   const dead = s.at > 1 && !end && lost([now.from], s.wish).length > 0;
   // the soil is fetched when somebody comes near, and the first plants come up when they are here
   useEffect(() => {
@@ -181,6 +186,7 @@ export function Game() {
     if (!s.turn || (now && now !== document.body && !buttons.current.contains(now))) return;
     (s.at > 1 && !end ? bed.current.querySelector('[tabindex="0"]') : buttons.current.querySelector('button'))?.focus({ preventScroll: true });
   }, [s.turn]);
+  const going = move && move.stay;
   quiet.current = Boolean(move);
   useWind(bed, s.turn, calm, quiet);
 
@@ -203,17 +209,16 @@ export function Game() {
 
   /** The old plants go, their seeds fly, and the new ones come up where the seeds fell. */
   const grow = async (from, next, pollen) => {
-    if (move) return;
     setMove({ stay: [from, pollen].filter(i => i !== undefined) });
     let source = null;
-    if (!calm) {
+    if (!calm) try {
       if (pollen !== undefined) { await wait(260); await fly(bed.current, 'dust', spot(pollen, 0.28), Array.from({ length: 16 }, (_, i) => { const p = spot(from, 0.26); return { x: p.x + 18 * (noise(i) - 0.5), y: p.y + 60 * noise(i + 9) }; }), { high: 46, time: 760, spread: 260 }); buzz(10); }
       if (!alive.current) return;
       source = spot(from);
       setMove({ stay: [], from });
       await fly(bed.current, looks[from].husk === 'black' ? 'seed dark' : 'seed', source, places(), { high: 70, time: 720, spread: 160 });
       if (!alive.current) return;
-    }
+    } catch { bed.current?.querySelectorAll('.flying').forEach(el => el.remove()); } // without the flight the seeds still grow
     setOrigin(source);
     setS(v => ({ ...next(v), turn: v.turn + 1 }));
     setFocus(0);
@@ -221,10 +226,40 @@ export function Game() {
   };
   const add = (v, bedded) => ({ ...v, beds: [...v.beds.slice(0, v.at), bedded], at: v.at + 1, anyway: false });
 
-  const cross = () => grow(mother, v => add(v, { from: null, plants: sow(line(v.lines[v.pair[0]]), line(v.lines[v.pair[1]])), keep: null, more: 0 }), father);
-  const next = () => { const i = s.at === 1 ? 7 : now.keep, parent = now.plants[i], children = sow(parent); if (stable(parent)) setTimeout(() => buzz([14, 60, 14, 60, 30]), 900); grow(i, v => add(v, { from: parent, plants: children, keep: null, more: 0 })); };
+  const keep = (v, i) => ({ ...v, beds: v.beds.map((b, k) => (k === v.at - 1 ? { ...b, keep: i } : b)) });
+  /** What is chosen for the visitor is seen for a moment before it goes on. */
+  const show = async (chosen, then) => {
+    buzz(8);
+    setMove({});
+    setS(chosen);
+    await wait(1100);
+    if (alive.current) then();
+  };
+  // the large button always goes on: what nobody has chosen yet, it chooses
+  const cross = () => {
+    if (move) return;
+    const go = pair => grow(pair[0], v => add({ ...v, pair }, { from: null, plants: sow(line(v.lines[pair[0]]), line(v.lines[pair[1]])), keep: null, more: 0 }), pair[1]);
+    if (s.pair.length === 2) return go(s.pair);
+    const pair = match(s.lines, s.wish, mother);
+    show(v => ({ ...v, pair }), () => go(pair));
+  };
+  const next = () => {
+    if (move) return;
+    const go = i => {
+      const parent = now.plants[i];
+      if (stable(parent)) setTimeout(() => buzz([14, 60, 14, 60, 30]), 900);
+      grow(i, v => add(v, { from: parent, plants: sow(parent), keep: null, more: 0 }));
+    };
+    const i = s.at === 1 ? 7 : now.keep ?? best(now.plants, s.wish);
+    if (i === undefined) return more();
+    if (s.at === 1 || now.keep !== null) return go(i);
+    show(v => keep(v, i), () => go(i));
+  };
   const more = () => { if (move) return; setOrigin(null); setS(v => { const b = v.beds[v.at - 1]; return { ...v, beds: [...v.beds.slice(0, v.at - 1), { ...b, plants: sow(b.from), keep: null, more: b.more + 1 }], turn: v.turn + 1 }; }); };
   const to = at => { if (move || at === s.at) return; setOrigin(null); setS(v => ({ ...v, at, turn: v.turn + 1, anyway: false })); };
+  /** Back to choose again: the plant that did not work is not kept any more. */
+  const back = () => { if (move) return; setOrigin(null); setS(v => ({ ...keep({ ...v, at: v.at - 1 }, null), turn: v.turn + 1, anyway: false })); };
+  const otherFather = () => { if (move) return; buzz(8); setS(v => ({ ...v, pair: match(v.lines, v.wish, v.pair[0]) })); };
   const again = () => { setOrigin(null); setName(''); setS(v => ({ ...fresh(nextWish(v.wish)), turn: v.turn + 1 })); };
   const wish = () => { if (!move) again(); };
 
@@ -234,8 +269,7 @@ export function Game() {
     buzz(8);
     setS(v => {
       if (v.at === 0) { const pair = v.pair.includes(i) ? v.pair.filter(x => x !== i) : v.pair.length < 2 ? [...v.pair, i] : [v.pair[0], i]; return { ...v, pair }; }
-      const b = v.beds[v.at - 1];
-      return { ...v, beds: [...v.beds.slice(0, v.at - 1), { ...b, keep: b.keep === i ? null : i }, ...v.beds.slice(v.at)] };
+      return keep(v, v.beds[v.at - 1].keep === i ? null : i);
     });
   };
   const keys = e => {
@@ -261,7 +295,7 @@ export function Game() {
   };
 
   const copies = dna && now ? plants.map(p => test(p, s.wish)) : null;
-  const half = plants.length / 2, words = say(s, looks, end, won, copies);
+  const half = plants.length / 2, words = say(s, looks, end, won, copies, move, unfit);
   const late = i => { if (!origin) return i * 26; const w = bed.current?.clientWidth || 1, x = ((i % half) + 0.5) / half, wide = (bed.current?.querySelector('.plot-row')?.clientWidth || w) < w * 0.8 ? (Math.floor(i / half) + x) / 2 : x; return Math.round(Math.abs(wide * w - origin.x) * 0.55 + 60 * noise(i)); };
   return (
     <section className="band tinted game" id="cross" aria-labelledby="cross-title">
@@ -284,13 +318,13 @@ export function Game() {
               {now && <button type="button" className="dna" aria-pressed={dna} onClick={() => setDna(!dna)}><Icon name="dna" size={16} />DNA test</button>}
             </div>
           </div>
-          <div className="bed" ref={bed} role="group" aria-label={now ? `Bed with ${SOWN} plants, generation F${s.at}` : 'Six barley lines to choose from'} data-at={Math.min(s.at, 2)} data-move={move ? 'yes' : undefined} data-met={met || undefined} data-chosen={(now && now.keep !== null) || undefined} onKeyDown={keys}>
+          <div className="bed" ref={bed} role="group" aria-label={now ? `Bed with ${SOWN} plants, generation F${s.at}` : 'Six barley lines to choose from'} data-at={Math.min(s.at, 2)} data-move={going ? 'yes' : undefined} data-met={met || undefined} data-chosen={(now && now.keep !== null) || undefined} onKeyDown={keys}>
             {[0, 1].map(r => (
               <div className="plot-row" key={r}>
                 {plants.slice(r * half, (r + 1) * half).map((_, k) => {
                   const i = r * half + k, seen = looks[i], tag = now ? (now.keep === i ? 'Kept' : '') : i === mother ? 'Mother' : i === father ? 'Father' : '';
                   return (
-                    <div className="slot" key={`${s.turn} ${i}`} data-goes={(move && !move.stay.includes(i)) || undefined} data-tied={tag ? 'yes' : undefined}>
+                    <div className="slot" key={`${s.turn} ${i}`} data-goes={(going && !going.includes(i)) || undefined} data-tied={tag ? 'yes' : undefined}>
                       <Plant i={i} seen={seen} turn={s.turn} delay={late(i)} pressed={Boolean(tag)} still={s.at === 1 || end} first={i === focus} name={`${now ? 'Plant' : 'Line'} ${i + 1}: ${tell(seen)}${copies ? `. ${count[score(copies[i])]} of six copies are right` : ''}`} onPick={() => pick(i)} />
                       {tag && <span className="tied" aria-hidden="true">{tag}</span>}
                       {copies && <Genes copies={copies[i]} late={late(i) + (origin ? 650 : 0)} />}
@@ -306,13 +340,19 @@ export function Game() {
           <div className="game-foot">
             <p className="say" aria-live="polite">{words}</p>
             <div className="actions" ref={buttons}>
-              {s.at === 0 && <button type="button" className="button" aria-disabled={!ready || undefined} onClick={() => ready && cross()}>Cross them</button>}
-              {s.at === 1 && <button type="button" className="button" onClick={next}>Sow their seeds</button>}
+              {s.at === 0 && !unfit.length && <button type="button" className="button" aria-busy={Boolean(move) || undefined} onClick={cross}>Cross them</button>}
+              {s.at === 0 && unfit.length > 0 && <>
+                <button type="button" className="button" onClick={otherFather}>Find a better father</button>
+                <button type="button" className="button plain" onClick={cross}>Cross anyway</button>
+              </>}
+              {s.at === 1 && !unfit.length && <button type="button" className="button" aria-busy={Boolean(move) || undefined} onClick={next}>Sow their seeds</button>}
+              {s.at > 0 && unfit.length > 0 && !named && <button type="button" className="button" onClick={() => to(0)}>Other parents</button>}
+              {s.at === 1 && unfit.length > 0 && <button type="button" className="button plain" onClick={next}>Sow anyway</button>}
               {s.at > 1 && !end && !dead && <>
-                <button type="button" className="button" aria-disabled={!ready || undefined} onClick={() => ready && next()}>Grow its seeds</button>
+                <button type="button" className="button" aria-busy={Boolean(move) || undefined} onClick={next}>{ready ? 'Grow its seeds' : 'Grow the best one'}</button>
                 <button type="button" className="button plain" onClick={more}>Sow {SOWN} more</button>
               </>}
-              {((dead && !end) || (end && !named)) && <button type="button" className="button" onClick={() => to(s.at - 1)}>Back a season</button>}
+              {!unfit.length && ((dead && !end) || (end && !named)) && <button type="button" className="button" onClick={back}>Back a season</button>}
               {end && !named && <button type="button" className="button plain" onClick={() => setS(v => ({ ...v, anyway: true }))}>Keep it as it is</button>}
               {named && <>
                 {shares ? <button type="button" className="button" aria-busy={busy === 'share' || undefined} onClick={() => picture('share')}><Icon name="share" size={18} />Share it</button> : null}
