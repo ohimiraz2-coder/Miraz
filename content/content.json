@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "visitors": {
     "counter": "miraz-ibn-amin/visitors",
     "since": "2026-12-26",
@@ -632,9 +632,17 @@
     {
       "title": "Youth4Nature Fellowship",
       "when": "2026",
-      "note": "With the Department of Mass Communication and Journalism at the University of Dhaka, Water Watch Penang and INSHA Agro & Research Center.",
-      "image": "youth4nature",
-      "alt": "Youth4Nature Fellowship Program banner with the logos of its partners"
+      "note": "Operated by Bangladesh River Foundation and Mission Green Bangladesh, with the Department of Mass Communication and Journalism at the University of Dhaka and Prokriti O Jibon Foundation. Supported by Water Watch Penang and INSHA Agro & Research Center.",
+      "image": "youth4nature-board",
+      "alt": "Round board of the Youth4Nature Fellowship Program with the logos of its partners",
+      "more": [
+        {
+          "image": "youth4nature-fellows",
+          "ratio": "1800/990",
+          "caption": "Fellows and organizers of the Youth4Nature Fellowship Program",
+          "alt": "A large group standing and sitting on a lawn with trees behind, two of them holding the round board of the Youth4Nature Fellowship Program"
+        }
+      ]
     }
   ],
   "records": [
@@ -1044,6 +1052,12 @@
     }
   ],
   "gallery": [
+    {
+      "image": "youth4nature-fellows",
+      "ratio": "1800/990",
+      "caption": "Fellows and organizers of the Youth4Nature Fellowship Program",
+      "alt": "A large group standing and sitting on a lawn with trees behind, two of them holding the round board of the Youth4Nature Fellowship Program"
+    },
     {
       "image": "jurs-conference",
       "ratio": "1160/915",

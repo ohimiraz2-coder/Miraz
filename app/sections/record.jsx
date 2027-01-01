@@ -35,7 +35,7 @@ export function Awards() {
             const view = c ? fromCertificate(c) : { src: `media/photos/${f.image}.webp`, title: f.title, line: f.when, alt: f.alt };
             return (
               <li key={f.title}>
-                <button type="button" className="thumb" onClick={() => open([view])} aria-label={`Enlarge: ${f.title}`}>
+                <button type="button" className="thumb" onClick={() => open([view, ...(f.more ?? []).map(fromPhoto)])} aria-label={`Enlarge: ${f.title}`}>
                   <Picture folder={c ? 'certificates' : 'photos'} name={c ? c.image : f.image} ratio="4/3" alt={f.alt} sizes="180px" />
                 </button>
                 <div><h3>{f.title}</h3><p>{f.note}</p></div>
