@@ -5,17 +5,18 @@ import { Go, usePlatform } from '~/lib/platform.jsx';
 import { useVisitors } from '~/lib/visitors.js';
 import { Decoder, Icon, Mark } from './bits.jsx';
 
-const NAV = [['work', 'Work'], ['awards', 'Awards'], ['about', 'About'], ['reviews', 'Reviews'], ['contact', 'Contact']];
-const IDS = NAV.map(n => n[0]);
+const NAV = [['/#work', 'Work', 'work'], ['/cv', 'CV', 'paper'], ['/#about', 'About', 'about'], ['/#reviews', 'Reviews', 'reviews'], ['/#contact', 'Contact', 'contact']];
+const IDS = NAV.filter(([to]) => to.startsWith('/#')).map(([to]) => to.slice(2));
+const mark = (to, at, now) => (to === `/${at}` ? 'page' : to === `/#${now}` ? 'true' : undefined);
 
-export function Header({ now }) {
+function Header({ at, now }) {
   const { toggleTheme } = usePlatform();
   return (
     <header className="top">
       <div className="wrap top-row">
         <Go to="/" className="brand"><Mark /><Decoder text={person.name} /></Go>
         <nav aria-label="Main">
-          {NAV.map(([id, label]) => <Go key={id} to={`/#${id}`} aria-current={now === id ? 'true' : undefined}>{label}</Go>)}
+          {NAV.map(([to, label]) => <Go key={to} to={to} aria-current={mark(to, at, now)}>{label}</Go>)}
         </nav>
         <button type="button" className="round bare" onClick={toggleTheme}>
           <span className="to-dark"><Icon name="moon" /><span className="unseen">Use the dark theme</span></span><span className="to-light"><Icon name="sun" /><span className="unseen">Use the light theme</span></span>
@@ -27,19 +28,31 @@ export function Header({ now }) {
 }
 
 /** On phones the menu is always in reach of the thumb. */
-function Dock({ now }) {
+function Dock({ at, now }) {
   return (
     <nav className="dock" aria-label="Sections">
-      {NAV.map(([id, label]) => <Go key={id} to={`/#${id}`} aria-current={now === id ? 'true' : undefined}><Icon name={id} size={23} />{label}</Go>)}
+      {NAV.map(([to, label, icon]) => <Go key={to} to={to} aria-current={mark(to, at, now)}><Icon name={icon} size={23} />{label}</Go>)}
     </nav>
   );
 }
 
 const nice = iso => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
+/** The barley line that this visitor bred in the game, if there is one. */
+function useOwnLine() {
+  const [own, setOwn] = useState(null);
+  useEffect(() => {
+    const look = () => { try { setOwn(JSON.parse(localStorage.getItem('my-barley'))); } catch { /* none */ } };
+    look();
+    addEventListener('my-barley', look);
+    return () => removeEventListener('my-barley', look);
+  }, []);
+  return own;
+}
+
 /** The number of visitors, and a field with one barley plant for each of them. */
 function Visitors() {
-  const { number, mine } = useVisitors(), box = useRef(null), [Field, setField] = useState(null), { media } = usePlatform();
+  const { number, mine } = useVisitors(), own = useOwnLine(), box = useRef(null), [Field, setField] = useState(null), { media } = usePlatform();
   useEffect(() => {
     if (number === null) return;
     const io = new IntersectionObserver(([e]) => {
@@ -48,22 +61,24 @@ function Visitors() {
       import('./field.jsx').then(m => setField(() => m.Field), () => {});
     }, { rootMargin: '500px' });
     io.observe(box.current);
+    // whoever came for the field still sees it when it has grown
+    if (location.hash === '#visitors') box.current.parentElement.scrollIntoView({ block: 'end' });
     return () => io.disconnect();
   }, [number]);
   if (number === null) return null;
-  const count = number.toLocaleString('en-GB');
+  const count = number.toLocaleString('en-GB'), name = typeof own?.name === 'string' ? own.name.slice(0, 18) : '';
   return (
     <div className="visitors" ref={box}>
       <p>
         <b>{count} {number === 1 ? 'visitor' : 'visitors'}</b> since {nice(content.visitors.since)}. {content.visitors.line}
-        {mine && <> <b className="mine">Yours is number {mine.toLocaleString('en-GB')}.</b></>}
+        {mine && <> <b className="mine">{name ? `Your “${name}”` : 'Yours'} is number {mine.toLocaleString('en-GB')}.</b></>}
       </p>
-      <div className="plot">{Field && <Field count={number} mine={mine} src={media('media/plants/field.webp')} />}</div>
+      <div className="plot">{Field && <Field count={number} mine={mine} look={own?.look} name={name} src={media('media/plants/visitors.webp')} />}</div>
     </div>
   );
 }
 
-export function Footer() {
+function Footer() {
   return (
     <footer className="foot" id="visitors">
       <div className="wrap foot-row">
@@ -79,15 +94,17 @@ export function Footer() {
   );
 }
 
-export function Page({ home = false, children }) {
-  const now = useSection(IDS, home);
+/** `at` is the page: home, cv, or work for a project. */
+export function Page({ at = 'home', children }) {
+  const now = useSection(IDS, at === 'home'), main = useRef(null);
+  const skip = e => { e.preventDefault(); main.current.focus({ preventScroll: true }); main.current.scrollIntoView(); };
   return (
     <>
-      <a className="skip" href="#main">Skip to the main content</a>
-      <Header now={now} />
-      <main id="main" tabIndex={-1}>{children}</main>
+      <a className="skip" href="#main" onClick={skip}>Skip to the main content</a>
+      <Header at={at} now={now} />
+      <main id="main" tabIndex={-1} ref={main}>{children}</main>
       <Footer />
-      <Dock now={now} />
+      <Dock at={at} now={now} />
     </>
   );
 }

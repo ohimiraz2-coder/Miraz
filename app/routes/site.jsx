@@ -14,7 +14,13 @@ function useSender(kind) {
   return { Form: fetcher.Form, props: { method: 'post', action: '/?index' }, busy: fetcher.state !== 'idle', result };
 }
 
-const PageLink = ({ to, ...rest }) => <Link to={to} viewTransition={to.startsWith('/work/') || to === '/' || undefined} prefetch="intent" {...rest} />;
+const PageLink = ({ to, ...rest }) => <Link to={to} viewTransition={!to.startsWith('/#') || undefined} prefetch="intent" {...rest} />;
+
+function saveFile(file) {
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(file), download: file.name });
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+}
 
 export default function Site({ loaderData }) {
   const root = useRouteLoaderData('root'), themer = useFetcher({ key: 'theme' });
@@ -24,6 +30,6 @@ export default function Site({ loaderData }) {
     const now = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     themer.submit({ theme: now === 'dark' ? 'light' : 'dark' }, { method: 'post', action: '/api/theme' });
   };
-  const value = { Link: PageLink, media: p => `/${p}`, useSender, theme, toggleTheme, reviews: [...content.reviews.items, ...[...(loaderData?.reviews ?? [])].reverse()], counts: true };
-  return <Platform.Provider value={value}><ViewerProvider><Page home={pathname === '/'}><Outlet /></Page></ViewerProvider></Platform.Provider>;
+  const value = { Link: PageLink, media: p => `/${p}`, useSender, theme, toggleTheme, reviews: [...content.reviews.items, ...[...(loaderData?.reviews ?? [])].reverse()], counts: true, saveFile, here: pathname };
+  return <Platform.Provider value={value}><ViewerProvider><Page at={pathname === '/' ? 'home' : pathname.split('/')[1]}><Outlet /></Page></ViewerProvider></Platform.Provider>;
 }

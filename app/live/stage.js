@@ -18,7 +18,7 @@ export async function createStage(canvas, { media, start, small = false, light =
   const open = async name => ({ name, set: sets[name], art: await load(name), age: 0 });
   try { now = await open(start); } catch (e) { engine.dispose(); throw e; }
 
-  const camera = p => { const [x, y, z] = path(p.age); return [x + lookX * 0.013 * reach + pull, y + lookY * 0.007 * reach, z]; };
+  const camera = p => { const [x, y, z] = path(p.age), k = p.set.turn ?? 1; return [(x + lookX * 0.013 * reach + pull) * k, (y + lookY * 0.007 * reach) * k, z / k]; };
 
   return {
     async go(name) {

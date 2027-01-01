@@ -1,5 +1,6 @@
 // One viewer for certificates, posters and photos.
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { createContext, useCallback, useContext, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { certificate } from '~/lib/content.js';
 import { usePlatform } from '~/lib/platform.jsx';
 import { Icon } from './bits.jsx';
@@ -14,10 +15,9 @@ export function ViewerProvider({ children }) {
   const { media } = usePlatform();
   const dialog = useRef(null);
   const [set, setSet] = useState(null);
-  const open = useCallback((items, index = 0) => setSet({ items, index }), []);
+  const open = useCallback((items, index = 0) => { flushSync(() => setSet({ items, index })); if (!dialog.current.open) dialog.current.showModal(); }, []);
   const close = useCallback(() => dialog.current?.close(), []);
   const move = useCallback(by => setSet(s => (s ? { ...s, index: (s.index + by + s.items.length) % s.items.length } : s)), []);
-  useEffect(() => { const d = dialog.current; if (set && !d.open) d.showModal(); }, [set]);
   const item = set?.items[set.index], many = (set?.items.length ?? 0) > 1;
   return (
     <Viewer.Provider value={open}>

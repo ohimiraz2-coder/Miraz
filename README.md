@@ -16,12 +16,23 @@ A full stack portfolio. The pages, the living pictures, the forms and the script
 
 **Your own name as the address**, for example mirazibnamin.com, has to be bought from a domain seller and renewed every year. It is then added in the Vercel project under Settings, Domains.
 
+### The pages
+
+| Page | What it shows |
+| --- | --- |
+| `/` | Who you are, six projects, the breeding game, awards, photos, a few lines about you, reviews and the contact form |
+| `/cv/` | Your whole record: study, papers, conferences, awards, experience, skills, training, workshops and all certificates |
+| `/work/solar-pumps/` and five more | One page for each project, with its own address, its own title in Google and its own picture when somebody shares the link |
+
+Old links such as `/#solar-pumps` or `/#certificates` still work. They lead to the new pages.
+
 ### What visitors can do
 
 * **Your links come first.** LinkedIn, ORCID, email, CV and Share stand under the title. They are `person.links` in `content/content.json`.
 * **Meet me in 30 seconds**: tap the round photo for six full screen cards. The words and pictures are `quick` in `content/content.json`. `{papers}` counts the projects whose status begins with "Under review".
-* **Make your own cross**: a game with two real barley genes, Vrs1 (two or six rows) and Blp1 (gold or black husk). It shows no data from the trial.
-* **A field of visitors** at the bottom, with one barley plant for each visitor. A visitor's own plant is marked.
+* **Breed your own barley**: a game with three real barley genes. A farmer asks for a plant, the visitor picks two parents out of six lines, crosses them, and keeps the best plant season after season until the line breeds true. A DNA test shows what is hidden in every plant. Then the line gets a name, and its picture can be saved or shared. It shows no data from the trial.
+* **Ask for a copy** stands at every paper. It opens the contact form with the title already written. Nothing is sent by itself: you get the message and decide.
+* **A field of visitors** at the bottom, with one barley plant for each visitor. Whoever bred a line in the game finds it there, with its name.
 * **Save my contact** puts your name, photo, email and links into the visitor's phone. It has no phone number.
 * **On a phone** the menu is at the bottom, projects are swiped, and the photo follows the phone when it is tilted.
 
@@ -50,7 +61,8 @@ Send Claude the new photo, certificate or news and mention this repository. All 
 | All words, dates, links and lists | `content/content.json` |
 | Certificates, large and small | `public/media/certificates` |
 | Photos, large and small | `public/media/photos` |
-| Living pictures: the photos that move at the top and on the project cards | `public/media/live`, and the words under `stages` in `content/content.json` |
+| Living pictures: the photos and models that move at the top and on the project cards | `public/media/live`, and the words under `stages` in `content/content.json` |
+| Pictures that show when a link is shared | `public/og.jpg` for the first page, `public/og` for the projects |
 | CV | `public/miraz-ibn-amin-cv.pdf`, with pages for the preview in `public/media/cv` |
 | Barley plants of the game and of the visitor field | `public/media/plants` |
 
@@ -59,12 +71,16 @@ Send Claude the new photo, certificate or news and mention this repository. All 
 * Claude page to update in place: https://claude.ai/artifact/TUbQe4FNfNHECR7XEFWFXK
 * Cut certificates out of phone screenshots before adding them: `python tools/image.py INPUT certificates NAME --crop left,top,right,bottom`
 * **Living pictures.** A photo and a map of its depth become a small 3D scene in WebGL: `app/live/engine.js` draws it, `app/live/sets.js` says how each one moves, `tools/live.py` makes the files from a photo (its first lines explain how). They are his own field photos. Never let the wind bend a hand, a stake or a building, and never add anything to a photo that was not there.
-* A project card shows a living picture when its `scene` in `content/content.json` is a name from `app/live/sets.js`. The other names are drawings from `app/three`, for projects without a photo. When the last one has a photo, delete that folder and the package `three`.
+* **Scale models.** A project without a photo shows a model made in Blender: white for everything that is built, colour only for what lives, flows or shines. `tools/models/render.py` draws them and `tools/models/finish.py` makes the files for the website. Their first lines explain how. They are pictures of an idea and show no data. When such a project gets a real photo, use the photo.
+* Every project has a `scene` in `content/content.json`. It is a name from `app/live/sets.js`. A new project also needs `alt` (what the picture shows), and `paper` with its kind, state and venue if there is one. Make its sharing picture, 1200 by 630, in `public/og`.
+* **The game.** The rules are in `app/lib/barley.js` and the page is `app/sections/game.jsx`. Vrs1 on chromosome 2H (two rows are dominant over six), Blp1 on 1H (the black husk is dominant over gold) and sdw1 on 3H (tall is dominant over short) are passed on independently of each other. Sources: [Komatsuda and others 2007](https://pmc.ncbi.nlm.nih.gov/articles/PMC1783110), [Jia and others 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5557779), [Kuczyńska and others 2013](https://pmc.ncbi.nlm.nih.gov/articles/PMC3825292).
 * Add the certificate to `certificates` in `content/content.json` and put its `id` in the `certificate` field of the matching award, course or conference. Keep lists newest first and change `updated`.
 * Never publish passport or ID numbers, home addresses, phone numbers, or the emails of referees. The CV here had these removed.
 * Check with `npm run preview:site`, then push `main`. Vercel publishes it in about a minute.
 * Update the two copies as well. For the first address, push the contents of `dist/site` to the `gh-pages` branch and keep the file `vercel.json` there, which tells Vercel to leave that branch alone. For the Claude page, run `npm run preview:page` and publish the folder `dist/page`.
 * If the main address changes, change it in `preview/build.mjs` and in `person.site` in `content/content.json`.
+* Files in `public/media` stay in the memory of a visitor's browser for a day. Give a changed picture a new file name.
+* Coauthors are not named on the website. Ask Miraz before adding a name.
 * **Keep it fast on phones.** The first screen needs about 110 KB, and nothing heavier may be added to it. Every picture exists as AVIF (small) and WebP (for old phones), which `tools/image.py` and `tools/live.py` write. The public website and the Claude page use Preact in place of React, a far smaller library that runs the same code, so test there and not only with `npm run dev`. The styles are written into the page. Phones draw the living pictures with fewer points, thirty times a second, one at a time and not while scrolling, and a phone that is too slow shows the photos without movement (`app/components/live.jsx`).
 * **Font.** `python tools/font.py` makes the two files in `app/fonts` from Archivo. The first one holds the letters of English text, the second one everything with accents. A sign outside the first file, such as a multiplication sign, makes every phone load the second one too.
 * Write plain sentences without dashes.
@@ -86,7 +102,7 @@ The architecture follows the open source portfolio hamishw.com by Hamish William
 | --- | --- | --- |
 | Languages | JavaScript with JSX, CSS, GLSL | JavaScript with JSX, CSS, GLSL |
 | Framework | React with Remix 2 | React with React Router 8, the successor of Remix. The public website is built with Preact, the small twin of React |
-| 3D | Three.js, model files | His own photos with depth, wind and light in plain WebGL. Three.js for the projects without a photo |
+| 3D | Three.js, model files | His own photos with depth, wind and light in plain WebGL, and scale models made in Blender for the projects without a photo. No 3D library |
 | Motion | Framer Motion | The browser's own animations, without a library |
 | Theme | Light and dark, saved in a server cookie | The same |
 | Forms | Server action with checks and a hidden robot trap | The same checks and trap, plus reviews and a spam limit |
@@ -96,14 +112,13 @@ The architecture follows the open source portfolio hamishw.com by Hamish William
 ```
 app/routes     pages and server actions
 app/server     storage, sessions, form handling
-app/sections   the parts of the home page and the case studies
+app/sections   the parts of the first page, the game, the CV and the project pages
 app/components buttons, pictures, menus, the introduction, the visitor field
-app/live       the living pictures
+app/live       the living pictures and scale models
 app/fonts      the two font files and their license
-app/three      3D drawings for projects without a photo
 content        all text
 google         the script that keeps reviews and messages in the Sheet
 preview        builds the public website and the Claude page
 vercel.json    tells Vercel how to build the public website
-tools          prepares photos, certificates, living pictures and the font
+tools          prepares photos, certificates, living pictures, scale models and the font
 ```

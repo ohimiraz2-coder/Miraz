@@ -22,7 +22,7 @@ function Slide({ s, on }) {
           <img src={`${src}.webp`} alt="" draggable="false" style={s.ratio && { aspectRatio: s.ratio }} />
         </picture>
       )}
-      {s.kind === 'end' && <picture><source type="image/avif" srcSet={media('media/plants/two-gold.avif')} /><img src={media('media/plants/two-gold.webp')} alt="" draggable="false" /></picture>}
+      {s.kind === 'end' && <picture><source type="image/avif" srcSet={media('media/plants/barley-two-gold.avif')} /><img src={media('media/plants/barley-two-gold.webp')} alt="" draggable="false" /></picture>}
       <div className="quick-text">
         <p className="quick-title">{text(s.title)}</p>
         <p>{text(s.text)}</p>

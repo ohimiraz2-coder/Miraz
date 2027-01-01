@@ -107,7 +107,7 @@ function Story() {
 
 export function Hero() {
   return (
-    <section className="hero wrap" id="top" aria-labelledby="hero-title">
+    <section className="hero" id="top" aria-labelledby="hero-title">
       <Hello />
       <h1 id="hero-title">{person.headline}</h1>
       <QuickLinks />

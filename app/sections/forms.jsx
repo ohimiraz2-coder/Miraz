@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import content, { person } from '~/lib/content.js';
+import { asked } from '~/lib/ask.js';
+import content, { person, project } from '~/lib/content.js';
 import { checks, countWords, read } from '~/lib/forms.js';
 import { Go, usePlatform } from '~/lib/platform.jsx';
 import { CopyEmail, Icon } from '~/components/bits.jsx';
@@ -89,10 +90,11 @@ export function Reviews() {
   const { reviews: list, instant } = usePlatform(), f = useForm('review'), r = content.reviews;
   const [words, setWords] = useState(0), [all, setAll] = useState(false), [write, setWrite] = useState(false), quotes = useRef(null);
   const mine = f.sent?.review?.id, number = mine ? list.findIndex(q => q.id === mine) + 1 : 0;
-  // on a phone the form is folded away until somebody wants to write
+  // the form is folded away until somebody wants to write
   const unfold = () => {
     flushSync(() => setWrite(true));
-    document.getElementById('write-review').scrollIntoView();
+    f.form.current?.elements.name.focus({ preventScroll: true });
+    if (matchMedia('(max-width: 899px)').matches) document.getElementById('write-review').scrollIntoView();
   };
   useEffect(() => {
     const look = () => { if (location.hash === '#write-review') setWrite(true); };
@@ -118,7 +120,7 @@ export function Reviews() {
         <div className="panel" id="write-review" data-folded={!write || undefined}>
           <div className="fold">
             <h3>Have we worked together?</h3>
-            <p>{r.text}</p>
+            <p>{r.short}</p>
             <button type="button" className="button wide" onClick={unfold}>Write a review</button>
           </div>
           {f.sent && (
@@ -152,6 +154,18 @@ export function Reviews() {
 
 export function Contact() {
   const { media, counts } = usePlatform(), f = useForm('message'), c = content.contact;
+  // whoever asked for a paper finds the words already written
+  useEffect(() => {
+    const look = () => {
+      const p = project(new URLSearchParams(location.search).get('about') ?? asked.slug), form = f.form.current?.elements;
+      if (!p?.paper || !form || form.message.value) return;
+      form.type.value = c.types.find(t => t.includes('paper'));
+      form.message.value = c.about.replace('{title}', p.fullTitle.replaceAll('*', ''));
+    };
+    look();
+    addEventListener('asked', look);
+    return () => removeEventListener('asked', look);
+  }, []);
   return (
     <section className="band contact" id="contact" aria-labelledby="contact-title">
       <div className="wrap">

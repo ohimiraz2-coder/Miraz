@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "visitors": {
     "counter": "miraz-ibn-amin/visitors",
     "since": "2026-12-26",
@@ -180,6 +180,12 @@
         "ratio": "1448/1086",
         "alt": "Green and white signboard of the barley trial in front of netted field plots at Sher-e-Bangla Agricultural University",
         "caption": "The trial plot and its signboard at Sher-e-Bangla Agricultural University, Dhaka"
+      },
+      "alt": "My barley trial, with clear bags over the crossed ears and a numbered stake in front",
+      "paper": {
+        "kind": "M.Sc. thesis",
+        "state": "Defended December 2026",
+        "venue": "Sher-e-Bangla Agricultural University"
       }
     },
     {
@@ -232,11 +238,17 @@
             "The paper is under review. I am the first author, and it grew out of the same interest in barley that drives my thesis."
           ]
         }
-      ]
+      ],
+      "alt": "Ripe barley under a bird net on the university campus",
+      "paper": {
+        "kind": "Journal paper",
+        "state": "Under review",
+        "venue": "International Journal of Climate Science and Policy"
+      }
     },
     {
       "slug": "heat-and-rain",
-      "scene": "weatherRisk",
+      "scene": "rice-and-maize",
       "title": "Heat at flowering, rain at harvest",
       "fullTitle": "Heat at Flowering and Rain at Harvest: Contrasting Weather Risks for Boro Rice (*Oryza sativa* L.) and Maize (*Zea mays* L.) in Northern Bangladesh",
       "category": "Climate and crops",
@@ -283,11 +295,17 @@
             "The paper is under review, with me as first author."
           ]
         }
-      ]
+      ],
+      "alt": "Scale model of a maize plot and a flooded rice plot under a sun and a rain cloud",
+      "paper": {
+        "kind": "Journal paper",
+        "state": "Under review",
+        "venue": "Journal of Agricultural Sciences, Sri Lanka"
+      }
     },
     {
       "slug": "solar-pumps",
-      "scene": "solarPump",
+      "scene": "solar-pump",
       "title": "Solar pumps for Boro rice",
       "fullTitle": "Matching Solar Pump Hours to Boro Rice Irrigation Demand: Evidence from Field Irradiance and a Farmer Survey in Patgram, Bangladesh",
       "category": "Climate and crops",
@@ -296,7 +314,7 @@
       ],
       "year": "2026",
       "summary": "Checks whether the hours a solar pump can run line up with the water Boro rice needs.",
-      "status": "Under review, Journal of Bangladesh Academy of Sciences",
+      "status": "In revision for a new submission",
       "facts": [
         {
           "label": "Role",
@@ -312,7 +330,7 @@
         },
         {
           "label": "Status",
-          "value": "Under review at the Journal of Bangladesh Academy of Sciences (JBAS)"
+          "value": "In revision for a new submission"
         }
       ],
       "story": [
@@ -331,14 +349,20 @@
         {
           "heading": "Where it stands",
           "text": [
-            "The paper is under review, with me as first author."
+            "I am revising the paper before I send it to a journal again. I am its first author."
           ]
         }
-      ]
+      ],
+      "alt": "Scale model of a solar panel that drives a pump, with water running into a rice field",
+      "paper": {
+        "kind": "Journal paper",
+        "state": "In revision",
+        "venue": ""
+      }
     },
     {
       "slug": "miyawaki-forests",
-      "scene": "miyawaki",
+      "scene": "city-forest",
       "title": "Miyawaki forests in Greater Dhaka",
       "fullTitle": "Miyawaki Forests for Urban Climate Adaptation in Greater Dhaka, Bangladesh: A GIS and Knowledge, Attitude and Practice (KAP) Assessment",
       "category": "Cities and waste",
@@ -387,7 +411,13 @@
             "A related abstract went to the International Conference on Rigvedic Himalaya in December 2026, and the full paper is under review."
           ]
         }
-      ]
+      ],
+      "alt": "Scale model of a small dense forest between white apartment buildings",
+      "paper": {
+        "kind": "Journal paper",
+        "state": "Under review",
+        "venue": "Environment and Urbanization ASIA"
+      }
     },
     {
       "slug": "bokashi-bd",
@@ -438,13 +468,15 @@
             "In November 2026 I presented the project online at Jawaharlal Nehru University, New Delhi, under the title “From Kitchen Scraps to Black Gold: Bokashi BD as a Youth Led Social Enterprise for Urban Organic Waste in Bangladesh”."
           ]
         }
-      ]
+      ],
+      "alt": "Scale model of an opened bucket with layers of kitchen scraps and bran, next to a young plant in a pot"
     }
   ],
   "cross": {
-    "title": "Make your own cross",
-    "text": "Choose two parents, cross them, and see what their children look like. This is my work in the field, in half a minute.",
-    "note": "Two real barley genes decide here: Vrs1 sets the number of rows and Blp1 the black husk. Chance does the rest, so every try is different. It is a game and shows no data from my trial."
+    "title": "Breed your own barley",
+    "text": "Find two parents, cross them, and keep the best plant every season until all of its children look alike. That is plant breeding, in one minute.",
+    "field": "In Bangladesh barley grows once a year, in winter, so in the field this line would take {n} years.",
+    "note": "Three real barley genes decide here: Vrs1 sets the number of rows, Blp1 the black husk and sdw1 the height of the straw. Chance does the rest. It is a game and shows no data from my trial."
   },
   "about": {
     "photo": "media/miraz-ibn-amin.webp",
@@ -459,7 +491,6 @@
       "Tolerance to heat, drought and salinity",
       "Crop choice and irrigation under climate change"
     ],
-    "skillsTitle": "Skills, in the order a season runs",
     "skills": [
       {
         "stage": "Grow",
@@ -505,13 +536,7 @@
         "name": "English",
         "level": "IELTS Academic 6.5, reading at C1 and all other skills at B2"
       }
-    ],
-    "field": {
-      "image": "barley-trial-tall",
-      "ratio": "1328/1660",
-      "alt": "Signboard of Miraz Ibn Amin’s barley trial in front of the netted plots, with trees behind",
-      "caption": "My barley trial at Sher-e-Bangla Agricultural University"
-    }
+    ]
   },
   "education": [
     {
@@ -613,7 +638,8 @@
       "when": "2026 to 2027",
       "note": "Top 2% of applicants. Organized by World’s Youth for Climate Justice and Youth Action for Sustainable and Eco Nepal (YASEN).",
       "image": "climate-justice-fellows",
-      "alt": "Poster introducing six South Asian Climate Justice fellows, including Miraz Ibn Amin of Bangladesh"
+      "alt": "Poster introducing six South Asian Climate Justice fellows, including Miraz Ibn Amin of Bangladesh",
+      "show": "poster"
     },
     {
       "title": "One Million Leaders Asia (OMLAS) Fellowship",
@@ -627,7 +653,8 @@
       "when": "2026",
       "note": "Representing Lakshmipur. Organized by BRAC University and Greenman.",
       "image": "coastal-youth-fellows",
-      "alt": "Poster introducing forty Coastal Youth fellows, including Miraz Ibn Amin for Lakshmipur"
+      "alt": "Poster introducing forty Coastal Youth fellows, including Miraz Ibn Amin for Lakshmipur",
+      "show": "poster"
     },
     {
       "title": "Youth4Nature Fellowship",
@@ -642,7 +669,8 @@
           "caption": "Fellows and organizers of the Youth4Nature Fellowship Program",
           "alt": "A large group standing and sitting on a lawn with trees behind, two of them holding the round board of the Youth4Nature Fellowship Program"
         }
-      ]
+      ],
+      "show": "photos"
     }
   ],
   "records": [
@@ -670,7 +698,8 @@
           "title": "International Conference on Rigvedic Himalaya (ICRH-2026)",
           "role": "Coauthor",
           "place": "Theme: Himalayan Biodiversity and Climate Change",
-          "paper": "Cooling the Himalayan Foreland: A KAP and GIS Assessment of Miyawaki Urban Forests as a Nature Based Response to Rising Urban Heat in Dhaka, Gazipur and Narayanganj, Bangladesh"
+          "paper": "Cooling the Himalayan Foreland: A KAP and GIS Assessment of Miyawaki Urban Forests as a Nature Based Response to Rising Urban Heat in Dhaka, Gazipur and Narayanganj, Bangladesh",
+          "project": "miyawaki-forests"
         },
         {
           "when": "25 Nov 2026",
@@ -684,7 +713,8 @@
           "role": "Online presentation",
           "place": "Atal Bihari Vajpayee School of Management and Entrepreneurship, Jawaharlal Nehru University, New Delhi",
           "paper": "From Kitchen Scraps to Black Gold: Bokashi BD as a Youth Led Social Enterprise for Urban Organic Waste in Bangladesh",
-          "certificate": "jnu"
+          "certificate": "jnu",
+          "project": "bokashi-bd"
         },
         {
           "when": "Oct 2026",
@@ -699,7 +729,8 @@
           "role": "Presenting author",
           "place": "Jahangirnagar University",
           "paper": "Knowledge, Attitude and Practices regarding Nature-based Solutions for Urban Climate Change Adaptation in Dhaka, Bangladesh",
-          "certificate": "jurs"
+          "certificate": "jurs",
+          "project": "miyawaki-forests"
         },
         {
           "when": "14 Dec 2025",
@@ -1120,10 +1151,12 @@
     "types": [
       "PhD position",
       "Research collaboration",
+      "A copy of a paper",
       "Conference or talk",
       "Writing or editing",
       "Something else"
-    ]
+    ],
+    "about": "Dear Miraz, could you please send me the manuscript “{title}”?"
   },
   "reviews": {
     "title": "What people say",
@@ -1175,6 +1208,15 @@
         "review": "Just went through Miraz's new portfolio website, and honestly it is one of the cleanest academic sites I have seen. Every project, award and certificate is laid out so neatly that you can understand his whole journey in a few minutes.\nI have known Miraz as a coauthor and academic senior at Sher-e-Bangla Agricultural University, and he is one of the most hardworking and curious researchers around me. From barley breeding for a hotter climate to urban forests and composting, he turns every idea into real work, and I am proud to see it all in one place."
       }
     ],
-    "askTitle": "Have we worked together?"
+    "askTitle": "Have we worked together?",
+    "short": "A few honest words from you help people who have not met me yet."
+  },
+  "cv": {
+    "title": "Curriculum vitae",
+    "text": "Everything in one place, newest first. Certificates open when you tap them.",
+    "papers": {
+      "title": "Papers",
+      "text": "I am the first author of every paper here. The manuscripts are not public yet, so please ask me for a copy."
+    }
   }
 }

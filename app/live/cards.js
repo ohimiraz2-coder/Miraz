@@ -30,7 +30,7 @@ function create(light) {
     if (!w || !h) return;
     it.age += dt;
     it.lift += ((it.near ? 1 : 0) - it.lift) * (1 - Math.pow(0.04, dt));
-    const eye = path(it.age, 1 + 0.5 * it.lift);
+    const k = sets[it.name].turn ?? 1, [ex, ey, ez] = path(it.age, 1 + 0.5 * it.lift), eye = [ex * k, ey * k, ez / k];
     engine.draw([{ art: it.art, set: sets[it.name], time: it.age + 3, eye, zoom: ZOOM, breeze: Math.min(1, it.age / 1.8) }], w, h);
     it.ctx.clearRect(0, 0, w, h);
     it.ctx.drawImage(gl, 0, 0);

@@ -1,9 +1,10 @@
-// Living pictures and 3D scenes. A still picture is always there first, so nothing waits
-// for WebGL, and the picture simply stays if a device cannot run the scene.
+// Living pictures: photos from the trial, and scale models for the projects without a photo.
+// A still picture is always there first, so nothing waits for WebGL, and it simply stays if a
+// device cannot do more.
 import { useEffect, useRef, useState } from 'react';
 import { useCalm, whenIdle } from '~/lib/hooks.js';
 import { usePlatform } from '~/lib/platform.jsx';
-import { sets } from '~/live/sets.js';
+import { sets, tall } from '~/live/sets.js';
 
 const saver = () => navigator.connection?.saveData === true;
 /** Phones and tablets draw a lighter version, thirty times a second, and never while the page is being scrolled. */
@@ -103,26 +104,15 @@ function useDrag(api, onSwipe) {
   };
 }
 
-/** The photo as it was taken, cropped exactly like its living version. */
-function Still({ name, card = false, ...rest }) {
+/** The picture as it is, cropped exactly like its living version. */
+export function Still({ name, card = false, ...rest }) {
   const { media } = usePlatform(), [x, y] = sets[name].at, base = media(`media/live/${name}`);
   return (
     <picture>
       {card && <source media="(max-width: 639px)" type="image/avif" srcSet={`${base}-card.avif`} />}
       {card && <source media="(max-width: 639px)" srcSet={`${base}-card.webp`} />}
       <source type="image/avif" srcSet={`${base}-still.avif`} />
-      <img className="still photo" src={`${base}-still.webp`} alt="" style={{ objectPosition: `${x * 100}% ${y * 100}%` }} {...rest} />
-    </picture>
-  );
-}
-
-/** The picture of a drawn 3D scene. */
-function Drawn({ name, sizes, ...rest }) {
-  const { media } = usePlatform(), base = media(`media/scenes/${name}`);
-  return (
-    <picture>
-      <source type="image/avif" srcSet={`${base}-small.avif 720w, ${base}.avif 1400w`} sizes={sizes} />
-      <img className="still" src={`${base}.webp`} alt="" width="1400" height="1050" {...rest} />
+      <img className="still" src={`${base}-still.webp`} alt="" style={{ objectPosition: `${x * 100}% ${y * 100}%` }} {...rest} />
     </picture>
   );
 }
@@ -182,34 +172,31 @@ export function HeroStage({ state, next, label, onSwipe, onShow }) {
   );
 }
 
-/** Large scene at the top of a case study. On a phone a drawn scene starts with a tap, because it is heavy. */
-export function SceneStage({ name, label }) {
-  const { media } = usePlatform();
-  const calm = useCalm(), photo = name in sets, [wanted, setWanted] = useState(photo), [phone, setPhone] = useState(false);
-  useEffect(() => { const p = onPhone(); setPhone(p); if (!p) setWanted(true); }, []);
+/** The large picture at the top of a project. */
+export function ProjectStage({ name: scene, label }) {
+  const { media } = usePlatform(), calm = useCalm(), name = tall(scene);
   const { box, canvas, api, live, rest } = useLive({
-    calm, off: (calm && photo) || !wanted, asked: phone && !photo, deps: [name, calm, wanted],
-    make: async (c, light) => (photo ? (await import('~/live/stage.js')).createStage(c, { media, start: name, small: light || innerWidth < 700, light }) : (await import('~/three/diorama.js')).stageScene(c, name, { still: calm })),
+    off: calm, deps: [name, calm],
+    make: async (c, light) => (await import('~/live/stage.js')).createStage(c, { media, start: name, small: light || innerWidth < 700, light }),
   });
   useLook(box, api);
   const drag = useDrag(api);
   return (
-    <div className="stage" ref={box} role="img" aria-label={label} data-live={live} data-photo={photo || undefined} {...drag}>
-      {photo ? <Still name={name} fetchPriority="high" /> : <Drawn name={name} sizes="(min-width: 1000px) 900px, 100vw" fetchPriority="high" />}
+    <div className="stage" ref={box} role="img" aria-label={label} data-live={live} data-rest={rest || undefined} data-model={sets[name].model} {...drag}>
+      <Still name={name} fetchPriority="high" draggable="false" />
       <canvas ref={canvas} aria-hidden="true" />
-      {phone && !photo && !live && !rest && <button type="button" className="button small spin" disabled={wanted} onClick={() => setWanted(true)}>{wanted ? 'One moment' : 'Turn it in 3D'}</button>}
     </div>
   );
 }
 
-/** Small scene on a project card. All cards share one renderer. On phones only the photos move, one at a time. */
+/** The picture on a project card. All cards share one renderer, and on phones one of them moves at a time. */
 export function CardScene({ name }) {
   const { media } = usePlatform();
-  const calm = useCalm(), box = useRef(null), canvas = useRef(null), photo = name in sets;
+  const calm = useCalm(), box = useRef(null), canvas = useRef(null);
   const [live, setLive] = useState(false);
   useEffect(() => {
     const easy = onPhone();
-    if (calm || saver() || tired() || (easy && !photo)) return;
+    if (calm || saver() || tired()) return;
     let handle = null, gone = false, seen = false, asked = false, wait = 0;
     const size = () => {
       const r = box.current?.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 1.5);
@@ -218,9 +205,9 @@ export function CardScene({ name }) {
     const start = () => {
       if (asked || !seen || gone) return;
       asked = true;
-      (photo ? import('~/live/cards.js') : import('~/three/diorama.js')).then(({ show }) => {
+      import('~/live/cards.js').then(({ show }) => {
         if (gone) return;
-        const wide = !easy && box.current.clientWidth * Math.min(devicePixelRatio || 1, 1.5) > 760; // the large card needs the large photo
+        const wide = !easy && !sets[name].model && box.current.clientWidth * Math.min(devicePixelRatio || 1, 1.5) > 760; // the large card needs the large photo
         handle = show(canvas.current, name, { media, small: !wide, light: easy, busy: () => easy && scrolling(), onReady: () => !gone && setLive(true) });
         size();
         handle.visible = seen;
@@ -240,8 +227,8 @@ export function CardScene({ name }) {
     return () => { gone = true; clearTimeout(wait); io.disconnect(); ro.disconnect(); el.removeEventListener('pointerenter', on); el.removeEventListener('pointerleave', off); handle?.remove(); setLive(false); };
   }, [name, calm]);
   return (
-    <div className="stage" ref={box} data-live={live} data-photo={photo || undefined}>
-      {photo ? <Still name={name} card loading="lazy" decoding="async" /> : <Drawn name={name} sizes="(min-width: 640px) 33vw, 84vw" loading="lazy" decoding="async" />}
+    <div className="stage" ref={box} data-live={live} data-model={sets[name].model}>
+      <Still name={name} card loading="lazy" decoding="async" />
       <canvas ref={canvas} aria-hidden="true" />
     </div>
   );
